@@ -1,12 +1,306 @@
 ---
 import BaseLayout from '@/layouts/base-layout.astro';
-import { logger } from '@logger';
-logger.info('index.astro', 'Hello World');
+import '@/styles/home.css';
+import { withBase } from '@/utils/url';
 ---
 
-<BaseLayout>
-  <div class="container">
-    <h1>Hello World</h1>
-    <p>This is a test page.</p>
+<BaseLayout title="ZTEAM | Human-centered AI product systems" hideDefaultNav>
+  <div class="page-shell">
+    <header class="site-header" aria-label="Primary">
+      <div class="site-header-shell">
+        <a class="brand" href={withBase('/')} aria-label="ZTEAM home">ZTEAM</a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#product">Product</a>
+          <a href="#notes">Field Notes</a>
+          <a href="#team">Team</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-field" aria-hidden="true">
+          <div class="field-surface">
+            <div class="shader-layer" data-webgl-layer></div>
+            <div class="field-veil"></div>
+            <div class="flow flow--top" data-depth="0.42">
+              <div class="flow-visual flow-visual--top"></div>
+            </div>
+            <div class="flow flow--mid" data-depth="0.58">
+              <div class="flow-visual flow-visual--mid"></div>
+            </div>
+            <div class="flow flow--low" data-depth="0.74">
+              <div class="flow-visual flow-visual--low"></div>
+            </div>
+            <div class="flow flow--tail" data-depth="0.5">
+              <div class="flow-visual flow-visual--tail"></div>
+            </div>
+
+            <div class="lattice lattice--top" data-depth="0.3">
+              <div class="lattice-lines"></div>
+            </div>
+            <div class="lattice lattice--bottom" data-depth="0.34">
+              <div class="lattice-lines"></div>
+            </div>
+
+            <div class="mist mist--warm-left" data-depth="1.05">
+              <div class="mist-visual mist-visual--warm-left"></div>
+            </div>
+            <div class="mist mist--central" data-depth="0.72">
+              <div class="mist-visual mist-visual--central"></div>
+            </div>
+            <div class="mist mist--top-veil" data-depth="0.4">
+              <div class="mist-visual mist-visual--top-veil"></div>
+            </div>
+            <div class="mist mist--cool-right" data-depth="1.15">
+              <div class="mist-visual mist-visual--cool-right"></div>
+            </div>
+            <div class="mist mist--warm-right" data-depth="0.62">
+              <div class="mist-visual mist-visual--warm-right"></div>
+            </div>
+            <div class="mist mist--green-floor" data-depth="0.55">
+              <div class="mist-visual mist-visual--green-floor"></div>
+            </div>
+            <div class="mist mist--blue-floor" data-depth="0.85">
+              <div class="mist-visual mist-visual--blue-floor"></div>
+            </div>
+
+            <div class="cursor-cloud cursor-cloud--primary"></div>
+            <div class="cursor-cloud cursor-cloud--secondary"></div>
+            <div class="grain"></div>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <div class="hero-copy-shell">
+            <p class="eyebrow" data-reveal>HUMAN-CENTERED SYSTEMS / PRODUCT DELIVERY</p>
+            <h1 data-reveal>
+              <span>Build what AI</span>
+              <span>makes possible.</span>
+            </h1>
+            <p class="lede" data-reveal>
+               
+            </p>
+
+            <div class="hero-actions" data-reveal>
+              <a class="button button--primary" data-magnetic href="#product">
+                <span>See selected work</span>
+                <span class="button-icon" aria-hidden="true">&#8599;</span>
+              </a>
+              <a class="button button--secondary" data-magnetic href="#notes">
+                <span>Field notes</span>
+                <span class="button-icon" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+
+            <ul class="hero-notes" data-reveal>
+              <li>Human-centered systems</li>
+              <li>Product-shaped delivery</li>
+              <li>Field-tested workflows</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hero-baseline" aria-hidden="true"></div>
+      </section>
+
+      <section class="project-field" id="product" aria-labelledby="project-title">
+        <div class="project-pinned">
+          <div class="project-atmosphere" aria-hidden="true">
+            <div class="project-haze project-haze--warm"></div>
+            <div class="project-haze project-haze--cool"></div>
+            <div class="project-haze project-haze--white"></div>
+            <div class="project-orbit project-orbit--left"></div>
+            <div class="project-orbit project-orbit--right"></div>
+          </div>
+
+          <div class="project-intro">
+            <p class="project-kicker">PROJECT INDEX / STUDIO WORK</p>
+            <div class="project-intro-grid">
+              <h2 id="project-title">Four ways we turn AI into usable product systems.</h2>
+              <p class="project-copy">
+                From knowledge infrastructure to digital presence, each project is designed as a visible system: clear
+                enough to understand, refined enough to trust, and practical enough to ship.
+              </p>
+            </div>
+          </div>
+
+          <article class="project-stage project-stage--model-index" aria-label="Studio project index">
+            <div class="project-stage-glow" aria-hidden="true"></div>
+
+            <div class="project-preview project-preview--model">
+              <div class="project-preview-shell model-index-shell">
+                <div class="model-index-stack" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+
+                <div class="model-index" aria-label="Studio project index">
+                  <article class="model-entry model-entry--knowledge">
+                    <div class="model-entry-visual model-entry-visual--knowledge" aria-hidden="true">
+                      <span class="knowledge-line knowledge-line--one"></span>
+                      <span class="knowledge-line knowledge-line--two"></span>
+                      <span class="knowledge-line knowledge-line--three"></span>
+                      <span class="knowledge-node knowledge-node--core"></span>
+                      <span class="knowledge-node knowledge-node--source"></span>
+                      <span class="knowledge-node knowledge-node--answer"></span>
+                    </div>
+                    <div class="model-entry-heading">
+                      <p class="model-entry-number">01 / KNOWLEDGE MEMORY</p>
+                      <h3>AI 知识库</h3>
+                      <p class="model-entry-role">Knowledge base</p>
+                    </div>
+                    <div class="model-entry-copy">
+                      <p>把资料、流程和团队经验沉淀成可追问、可引用、可持续迭代的知识系统。</p>
+                      <div class="model-entry-meta">
+                        <ul class="model-entry-tags" aria-label="AI knowledge base deliverables">
+                          <li>资料摄取</li>
+                          <li>语义检索</li>
+                          <li>引用溯源</li>
+                        </ul>
+                        <a
+                          class="project-more-link"
+                          href={withBase('/projects/ai-knowledge-base/')}
+                          aria-label="了解 AI 知识库"
+                        >
+                          了解更多
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="model-entry model-entry--avatar">
+                    <div class="model-entry-visual model-entry-visual--avatar" aria-hidden="true">
+                      <span class="avatar-orb"></span>
+                      <span class="avatar-face"></span>
+                      <span class="avatar-wave avatar-wave--one"></span>
+                      <span class="avatar-wave avatar-wave--two"></span>
+                      <span class="avatar-caption"></span>
+                    </div>
+                    <div class="model-entry-heading">
+                      <p class="model-entry-number">02 / DIGITAL PERSONA</p>
+                      <h3>AI 数字人</h3>
+                      <p class="model-entry-role">Digital human</p>
+                    </div>
+                    <div class="model-entry-copy">
+                      <p>让品牌拥有一个稳定、可对话、可承接咨询和服务场景的智能入口。</p>
+                      <div class="model-entry-meta">
+                        <ul class="model-entry-tags" aria-label="AI digital human deliverables">
+                          <li>人格脚本</li>
+                          <li>语音视频</li>
+                          <li>知识接入</li>
+                        </ul>
+                        <a
+                          class="project-more-link"
+                          href={withBase('/projects/ai-digital-human/')}
+                          aria-label="了解 AI 数字人"
+                        >
+                          了解更多
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="model-entry model-entry--zelpis">
+                    <div class="model-entry-visual model-entry-visual--zelpis" aria-hidden="true">
+                      <span class="zelpis-rail zelpis-rail--one"></span>
+                      <span class="zelpis-rail zelpis-rail--two"></span>
+                      <span class="zelpis-block zelpis-block--agent"></span>
+                      <span class="zelpis-block zelpis-block--memory"></span>
+                      <span class="zelpis-block zelpis-block--tool"></span>
+                      <span class="zelpis-block zelpis-block--eval"></span>
+                    </div>
+                    <div class="model-entry-heading">
+                      <p class="model-entry-number">03 / AGENT FRAMEWORK</p>
+                      <h3>Zelpis 框架</h3>
+                      <p class="model-entry-role">Agent framework</p>
+                    </div>
+                    <div class="model-entry-copy">
+                      <p>为 Agent 应用提供工具调用、记忆、评测和部署约束的工程底座。</p>
+                      <div class="model-entry-meta">
+                        <ul class="model-entry-tags" aria-label="Zelpis framework deliverables">
+                          <li>运行时</li>
+                          <li>记忆模块</li>
+                          <li>工具调用</li>
+                        </ul>
+                        <a
+                          class="project-more-link"
+                          href={withBase('/projects/zelpis-framework/')}
+                          aria-label="了解 Zelpis 框架"
+                        >
+                          了解更多
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="model-entry model-entry--website">
+                    <div class="model-entry-visual model-entry-visual--website" aria-hidden="true">
+                      <span class="website-window"></span>
+                      <span class="website-hero"></span>
+                      <span class="website-line website-line--one"></span>
+                      <span class="website-line website-line--two"></span>
+                      <span class="website-pill"></span>
+                    </div>
+                    <div class="model-entry-heading">
+                      <p class="model-entry-number">04 / AI WEB PRESENCE</p>
+                      <h3>AI 官网</h3>
+                      <p class="model-entry-role">AI website</p>
+                    </div>
+                    <div class="model-entry-copy">
+                      <p>用视觉、动效和信息架构，把复杂 AI 能力转化为可信的第一印象。</p>
+                      <div class="model-entry-meta">
+                        <ul class="model-entry-tags" aria-label="AI website deliverables">
+                          <li>首屏动效</li>
+                          <li>设计系统</li>
+                          <li>静态构建</li>
+                        </ul>
+                        <a class="project-more-link" href={withBase('/projects/ai-website/')} aria-label="了解 AI 官网">
+                          了解更多
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <div class="project-tail">
+            <p class="project-tail-label">NEXT / PROJECT SIGNAL</p>
+            <p class="project-tail-copy">
+              Each project can expand into a selected case without introducing a hard section break: the index becomes a
+              calm navigation layer for deeper work.
+            </p>
+            <div class="project-links" id="notes">
+              <span>01 AI 知识库</span>
+              <span>02 AI 数字人</span>
+              <span>03 Zelpis 框架</span>
+              <span>04 AI 官网</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-field" id="team" aria-labelledby="team-title">
+        <p class="project-tail-label">TEAM / OPERATING MODEL</p>
+        <h2 id="team-title">Small senior teams for product-shaped AI work.</h2>
+      </section>
+
+      <section class="closing-field closing-field--contact" id="contact" aria-labelledby="contact-title">
+        <p class="project-tail-label">CONTACT / NEXT STEP</p>
+        <h2 id="contact-title">Bring the messy possibility. We will shape the first useful version.</h2>
+        <a class="button button--primary" data-magnetic href="#contact">
+          <span>Start a project</span>
+          <span class="button-icon" aria-hidden="true">&#8599;</span>
+        </a>
+      </section>
+    </main>
   </div>
+
+  <script>
+    import '@/scripts/home-motion.js';
+  </script>
 </BaseLayout>

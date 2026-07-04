@@ -28,18 +28,18 @@ pnpm dev
 
 ## 🧞 Commands
 
-| Command | Action |
-| :--- | :--- |
-| `pnpm install` | 安装依赖 |
-| `pnpm dev` | 启动开发服务器 `localhost:4321` |
-| `pnpm build` | 构建生产产物到 `./dist/` |
-| `pnpm preview` | 本地预览构建产物 |
-| `pnpm lint` | 运行 oxlint 代码检查 |
-| `pnpm lint:fix` | 自动修复 lint 问题 |
-| `pnpm fmt` | 格式化所有文件（oxfmt + Prettier） |
-| `pnpm fmt:code` | 仅格式化 JS/TS 等（oxfmt） |
+| Command          | Action                             |
+| :--------------- | :--------------------------------- |
+| `pnpm install`   | 安装依赖                           |
+| `pnpm dev`       | 启动开发服务器 `localhost:4321`    |
+| `pnpm build`     | 构建生产产物到 `./dist/`           |
+| `pnpm preview`   | 本地预览构建产物                   |
+| `pnpm lint`      | 运行 oxlint 代码检查               |
+| `pnpm lint:fix`  | 自动修复 lint 问题                 |
+| `pnpm fmt`       | 格式化所有文件（oxfmt + Prettier） |
+| `pnpm fmt:code`  | 仅格式化 JS/TS 等（oxfmt）         |
 | `pnpm fmt:astro` | 仅格式化 `.astro` 文件（Prettier） |
-| `pnpm fmt:check` | 检查格式是否正确（不修改文件） |
+| `pnpm fmt:check` | 检查格式是否正确（不修改文件）     |
 
 ## 📁 项目结构
 
@@ -66,15 +66,15 @@ src/
 
 每个组件通过文件后缀区分框架实现：
 
-| 后缀 | 框架 | 说明 |
-| :--- | :--- | :--- |
-| `.astro` | Astro | 服务端渲染 |
-| `.preact.tsx` | Preact | 轻量 React 替代 |
-| `.react.tsx` | React | 通过 `@preact/compat` 兼容 |
-| `.solid.tsx` | Solid.js | 细粒度响应式 |
-| `.svelte` | Svelte 5 | 编译时框架 |
-| `.vue` | Vue 3 | 组合式 API |
-| `.alpine.astro` | Alpine.js | 轻量交互（通过 Astro） |
+| 后缀            | 框架      | 说明                       |
+| :-------------- | :-------- | :------------------------- |
+| `.astro`        | Astro     | 服务端渲染                 |
+| `.preact.tsx`   | Preact    | 轻量 React 替代            |
+| `.react.tsx`    | React     | 通过 `@preact/compat` 兼容 |
+| `.solid.tsx`    | Solid.js  | 细粒度响应式               |
+| `.svelte`       | Svelte 5  | 编译时框架                 |
+| `.vue`          | Vue 3     | 组合式 API                 |
+| `.alpine.astro` | Alpine.js | 轻量交互（通过 Astro）     |
 
 > **注意**：React 通过 `package.json` 中的 `overrides` 别名到 `@preact/compat`，无需安装真实的 `react` / `react-dom`。
 
@@ -86,18 +86,18 @@ src/
 
 ### Formatting
 
-| 工具 | 配置文件 | 负责范围 |
-| :--- | :--- | :--- |
-| [oxfmt](https://oxc.rs/docs/guide/usage/formatter) | `.oxfmtrc.json` | JS / TS / TSX / JSX / Svelte 等 |
-| [Prettier](https://prettier.io) | `.prettierrc` | `.astro` 文件（通过 `prettier-plugin-astro`） |
+| 工具                                               | 配置文件        | 负责范围                                      |
+| :------------------------------------------------- | :-------------- | :-------------------------------------------- |
+| [oxfmt](https://oxc.rs/docs/guide/usage/formatter) | `.oxfmtrc.json` | JS / TS / TSX / JSX / Svelte 等               |
+| [Prettier](https://prettier.io)                    | `.prettierrc`   | `.astro` 文件（通过 `prettier-plugin-astro`） |
 
 ### Git Hooks
 
-| Hook | 触发时机 | 行为 |
-| :--- | :--- | :--- |
-| `pre-commit` | 提交前 | lint-staged 自动格式化 + lint |
-| `commit-msg` | 提交时 | commitlint 校验 [Conventional Commits](https://www.conventionalcommits.org/) |
-| `pre-push` | 推送前 | 构建检查 |
+| Hook         | 触发时机 | 行为                                                                         |
+| :----------- | :------- | :--------------------------------------------------------------------------- |
+| `pre-commit` | 提交前   | lint-staged 自动格式化 + lint                                                |
+| `commit-msg` | 提交时   | commitlint 校验 [Conventional Commits](https://www.conventionalcommits.org/) |
+| `pre-push`   | 推送前   | 构建检查                                                                     |
 
 ## 📚 参考
 

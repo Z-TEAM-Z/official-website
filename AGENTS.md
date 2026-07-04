@@ -14,19 +14,20 @@ This is an Astro multi-framework template project that demonstrates how to use *
 
 Components are organized by **framework directory** under `src/components/`:
 
-| Directory | Framework | File Extension | Include Pattern |
-|---|---|---|---|
-| `astro/` | Astro (server-rendered) | `.astro` | N/A |
-| `preact/` | Preact | `.tsx` | `**/components/preact/**` |
-| `react/` | React (aliased to @preact/compat) | `.tsx` | `**/components/react/**` |
-| `solid/` | Solid.js | `.tsx` | `**/components/solid/**` |
-| `svelte/` | Svelte 5 | `.svelte` | All `*.svelte` files |
-| `vue/` | Vue 3 | `.vue` | `**/components/vue/**` |
-| `alpine/` | Alpine.js (via Astro) | `.astro` | N/A |
+| Directory | Framework                         | File Extension | Include Pattern           |
+| --------- | --------------------------------- | -------------- | ------------------------- |
+| `astro/`  | Astro (server-rendered)           | `.astro`       | N/A                       |
+| `preact/` | Preact                            | `.tsx`         | `**/components/preact/**` |
+| `react/`  | React (aliased to @preact/compat) | `.tsx`         | `**/components/react/**`  |
+| `solid/`  | Solid.js                          | `.tsx`         | `**/components/solid/**`  |
+| `svelte/` | Svelte 5                          | `.svelte`      | All `*.svelte` files      |
+| `vue/`    | Vue 3                             | `.vue`         | `**/components/vue/**`    |
+| `alpine/` | Alpine.js (via Astro)             | `.astro`       | N/A                       |
 
 **Directory structure**: `src/components/{framework}/{component-name}/index.{ext}`
 
 Example:
+
 ```
 src/components/
 ├── react/button/index.tsx
@@ -68,10 +69,10 @@ src/components/
 
 Two formatters with distinct responsibilities:
 
-| Tool | Config | Scope |
-|---|---|---|
-| **oxfmt** | `.oxfmtrc.json` | JS/TS/TSX/JSX/Svelte etc. |
-| **Prettier** | `.prettierrc` | `.astro` files only (via `prettier-plugin-astro`) |
+| Tool         | Config          | Scope                                             |
+| ------------ | --------------- | ------------------------------------------------- |
+| **oxfmt**    | `.oxfmtrc.json` | JS/TS/TSX/JSX/Svelte etc.                         |
+| **Prettier** | `.prettierrc`   | `.astro` files only (via `prettier-plugin-astro`) |
 
 - `pnpm run fmt` — format all files (runs both)
 - `pnpm run fmt:code` — oxfmt only
@@ -102,28 +103,28 @@ Two formatters with distinct responsibilities:
 
 Framework components default to **static HTML** (no JS). Add a `client:*` directive to make them interactive:
 
-| Directive | When JS loads | Use case |
-|---|---|---|
-| _(none)_ | Never | Static content, no interactivity |
-| `client:load` | Immediately on page load | Must be interactive ASAP (CTA buttons, nav) |
-| `client:idle` | After page idle (`requestIdleCallback`) | Medium-priority (comments, sidebar) |
-| `client:idle={{ timeout: N }}` | After idle or N ms, whichever first | Time-bounded idle hydration |
-| `client:visible` | When entering viewport (`IntersectionObserver`) | Below-the-fold content (carousels, footers) |
-| `client:visible={{ rootMargin: 'Npx' }}` | When within N px of viewport | Preload heavy components slightly early |
-| `client:media="(query)"` | When CSS media query matches | Mobile-only toggles, responsive widgets |
-| `client:only="framework"` | Immediately, **skips SSR entirely** | Components using browser APIs (`window`, `document`) |
+| Directive                                | When JS loads                                   | Use case                                             |
+| ---------------------------------------- | ----------------------------------------------- | ---------------------------------------------------- |
+| _(none)_                                 | Never                                           | Static content, no interactivity                     |
+| `client:load`                            | Immediately on page load                        | Must be interactive ASAP (CTA buttons, nav)          |
+| `client:idle`                            | After page idle (`requestIdleCallback`)         | Medium-priority (comments, sidebar)                  |
+| `client:idle={{ timeout: N }}`           | After idle or N ms, whichever first             | Time-bounded idle hydration                          |
+| `client:visible`                         | When entering viewport (`IntersectionObserver`) | Below-the-fold content (carousels, footers)          |
+| `client:visible={{ rootMargin: 'Npx' }}` | When within N px of viewport                    | Preload heavy components slightly early              |
+| `client:media="(query)"`                 | When CSS media query matches                    | Mobile-only toggles, responsive widgets              |
+| `client:only="framework"`                | Immediately, **skips SSR entirely**             | Components using browser APIs (`window`, `document`) |
 
 ### `client:only` Framework Values
 
 The value must match the **integration name**, not the file suffix:
 
-| Framework | Value |
-|---|---|
-| Preact (`.preact.tsx`) | `client:only="preact"` |
-| React (`.react.tsx`) | `client:only="react"` |
-| Solid (`.solid.tsx`) | `client:only="solid-js"` |
-| Vue (`.vue`) | `client:only="vue"` |
-| Svelte (`.svelte`) | `client:only="svelte"` |
+| Framework              | Value                    |
+| ---------------------- | ------------------------ |
+| Preact (`.preact.tsx`) | `client:only="preact"`   |
+| React (`.react.tsx`)   | `client:only="react"`    |
+| Solid (`.solid.tsx`)   | `client:only="solid-js"` |
+| Vue (`.vue`)           | `client:only="vue"`      |
+| Svelte (`.svelte`)     | `client:only="svelte"`   |
 
 `client:only` supports a `slot="fallback"` for loading placeholder:
 
@@ -308,13 +309,13 @@ Defined in `src/content.config.ts`. Currently one collection:
 
 Astro's type-safe `env` schema is defined in `astro.config.mjs` under `env.schema`. Development values live in `.env.development`.
 
-| Variable | Type | Example |
-|---|---|---|
-| `EXAMPLE_STR` | string | `"EXAMPLE_STR"` |
-| `EXAMPLE_INT` | number | `1` |
-| `EXAMPLE_FLOAT` | number | `1.2` |
-| `EXAMPLE_BOOL` | boolean | `true` |
-| `EXAMPLE_ENUM` | `"test" \| "test2"` | `"test"` |
+| Variable        | Type                | Example         |
+| --------------- | ------------------- | --------------- |
+| `EXAMPLE_STR`   | string              | `"EXAMPLE_STR"` |
+| `EXAMPLE_INT`   | number              | `1`             |
+| `EXAMPLE_FLOAT` | number              | `1.2`           |
+| `EXAMPLE_BOOL`  | boolean             | `true`          |
+| `EXAMPLE_ENUM`  | `"test" \| "test2"` | `"test"`        |
 
 All are `public`, `server`-context, `optional`. Types are also declared in `src/env.d.ts` under `ImportMetaEnv`.
 
@@ -350,6 +351,7 @@ The custom logger implementation lives in `src/libs/logger/` and is importable v
 4. Import using the `@/components/{framework}/{component-name}` path pattern (for tsx), or `@/components/{framework}/{component-name}/index.{ext}` (for `.vue`, `.svelte`, `.astro`)
 
 <!-- CODEGRAPH_START -->
+
 ## CodeGraph
 
 This project has a CodeGraph MCP server (`codegraph_*` tools) configured. CodeGraph is a tree-sitter-parsed knowledge graph of every symbol, edge, and file. Reads are sub-millisecond and return structural information grep cannot.
@@ -358,18 +360,18 @@ This project has a CodeGraph MCP server (`codegraph_*` tools) configured. CodeGr
 
 Use codegraph for **structural** questions — what calls what, what would break, where is X defined, what is X's signature. Use native grep/read only for **literal text** queries (string contents, comments, log messages) or after you already have a specific file open.
 
-| Question | Tool |
-|---|---|
-| "Where is X defined?" / "Find symbol named X" | `codegraph_search` |
-| "What calls function Y?" | `codegraph_callers` |
-| "What does Y call?" | `codegraph_callees` |
+| Question                                                  | Tool                                                                                 |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| "Where is X defined?" / "Find symbol named X"             | `codegraph_search`                                                                   |
+| "What calls function Y?"                                  | `codegraph_callers`                                                                  |
+| "What does Y call?"                                       | `codegraph_callees`                                                                  |
 | "How does X reach/become Y? / trace the flow from X to Y" | `codegraph_trace` (one call = the whole path, incl. callback/React/JSX dynamic hops) |
-| "What would break if I changed Z?" | `codegraph_impact` |
-| "Show me Y's signature / source / docstring" | `codegraph_node` |
-| "Give me focused context for a task/area" | `codegraph_context` |
-| "See several related symbols' source at once" | `codegraph_explore` |
-| "What files exist under path/" | `codegraph_files` |
-| "Is the index healthy?" | `codegraph_status` |
+| "What would break if I changed Z?"                        | `codegraph_impact`                                                                   |
+| "Show me Y's signature / source / docstring"              | `codegraph_node`                                                                     |
+| "Give me focused context for a task/area"                 | `codegraph_context`                                                                  |
+| "See several related symbols' source at once"             | `codegraph_explore`                                                                  |
+| "What files exist under path/"                            | `codegraph_files`                                                                    |
+| "Is the index healthy?"                                   | `codegraph_status`                                                                   |
 
 ### Rules of thumb
 
@@ -382,5 +384,6 @@ Use codegraph for **structural** questions — what calls what, what would break
 
 ### If `.codegraph/` doesn't exist
 
-The MCP server returns "not initialized." Ask the user: *"I notice this project doesn't have CodeGraph initialized. Want me to run `codegraph init -i` to build the index?"*
+The MCP server returns "not initialized." Ask the user: _"I notice this project doesn't have CodeGraph initialized. Want me to run `codegraph init -i` to build the index?"_
+
 <!-- CODEGRAPH_END -->

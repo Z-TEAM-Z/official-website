@@ -8,7 +8,7 @@ import svelte from '@astrojs/svelte';
 import vue from '@astrojs/vue';
 import { defineConfig, envField } from 'astro/config';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 // import node from '@astrojs/node';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -48,7 +48,7 @@ export default defineConfig({
 
   experimental: {
     logger: {
-      entrypoint: path.resolve(__dirname, 'src', 'libs', 'logger', 'index.js'),
+      entrypoint: pathToFileURL(path.resolve(__dirname, 'src', 'libs', 'logger', 'index.js')).href,
       config: {
         level: 'info',
       },

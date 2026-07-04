@@ -1,0 +1,139 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro';
+import '@/styles/screen2-motion-directions.css';
+import { withBase } from '@/utils/url';
+
+const variants = [
+  {
+    id: 'stack-flip',
+    key: 'A',
+    label: 'Stack-to-System Flip',
+    kicker: 'OPTION A / FLIP REVEAL',
+    title: 'A compact stack opens into the operating model.',
+    body: 'The four entries begin as one quiet system layer, then unfold with a restrained 3D turn during the hero handoff.',
+    tone: 'Closest to the playing-card idea, but calmer and more official.',
+  },
+  {
+    id: 'lens-reveal',
+    key: 'B',
+    label: 'Lens Reveal',
+    kicker: 'OPTION B / FOG REVEAL',
+    title: 'The model is already there, then the fog makes it legible.',
+    body: 'Cards stay almost still. A soft passing lens reveals hierarchy, copy, and signal marks without making the section feel segmented.',
+    tone: 'The most microsoft.ai-like direction: subtle, clean, and integrated.',
+  },
+  {
+    id: 'depth-shelf',
+    key: 'C',
+    label: 'Depth Shelf',
+    kicker: 'OPTION C / SPATIAL SYSTEM',
+    title: 'The entries surface from depth instead of sliding in.',
+    body: 'Each capability resolves from a different spatial plane, creating a more architectural second screen with less card-grid feeling.',
+    tone: 'The most cinematic direction, good if we want the section to feel more like a system diagram.',
+  },
+];
+
+const cards = [
+  {
+    number: '01',
+    title: 'Frame the opportunity',
+    body: 'Research, product angle, feasibility edges.',
+    key: 'frame',
+  },
+  {
+    number: '02',
+    title: 'Shape the interface',
+    body: 'Flows, screens, interaction moments.',
+    key: 'shape',
+  },
+  {
+    number: '03',
+    title: 'Build the AI layer',
+    body: 'Prompts, tools, evals, retrieval, memory.',
+    key: 'build',
+  },
+  {
+    number: '04',
+    title: 'Ship with review',
+    body: 'Fallbacks, monitoring, human-in-loop paths.',
+    key: 'ship',
+  },
+];
+---
+
+<BaseLayout title="Screen 2 Motion Directions | ZTEAM" hideDefaultNav>
+  <main class="motion-page">
+    <nav class="motion-nav" aria-label="Motion direction navigation">
+      <a class="motion-brand" href={withBase('/')}>ZTEAM</a>
+      <div class="motion-nav-links">
+        {variants.map((variant) => <a href={`#${variant.id}`}>{variant.key}</a>)}
+      </div>
+    </nav>
+
+    <section class="motion-hero" aria-labelledby="motion-page-title">
+      <p class="motion-eyebrow">SCREEN TWO MOTION STUDIES</p>
+      <h1 id="motion-page-title">Pick the handoff language.</h1>
+      <p>
+        Three scroll prototypes for the second screen. Each keeps the first screen clean, then uses the transition zone
+        to reveal the four product-system entries.
+      </p>
+    </section>
+
+    {
+      variants.map((variant) => (
+        <section class={`motion-demo motion-demo--${variant.id}`} id={variant.id} data-motion-variant={variant.id}>
+          <div class="motion-canvas">
+            <div class="motion-atmosphere" aria-hidden="true">
+              <div class="motion-haze motion-haze--warm" />
+              <div class="motion-haze motion-haze--cool" />
+              <div class="motion-haze motion-haze--white" />
+              <div class="motion-sweep" />
+              <div class="motion-depth-lines">
+                <span />
+                <span />
+                <span />
+              </div>
+            </div>
+
+            <div class="motion-copy">
+              <p class="motion-kicker">{variant.kicker}</p>
+              <div class="motion-copy-grid">
+                <h2>{variant.title}</h2>
+                <div>
+                  <p>{variant.body}</p>
+                  <span>{variant.tone}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="motion-model" aria-label={`${variant.label} capability cards`}>
+              <div class="motion-model-stack" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+
+              {cards.map((card, index) => (
+                <article class={`motion-card motion-card--${card.key}`} style={`--card-index: ${index}`}>
+                  <div class="motion-card-visual" aria-hidden="true">
+                    <span class="motion-orb motion-orb--warm" />
+                    <span class="motion-orb motion-orb--cool" />
+                    <span class="motion-card-line motion-card-line--one" />
+                    <span class="motion-card-line motion-card-line--two" />
+                  </div>
+                  <p class="motion-card-number">{card.number}</p>
+                  <h3>{card.title}</h3>
+                  <p>{card.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </main>
+
+  <script>
+    import '@/scripts/screen2-motion-directions.js';
+  </script>
+</BaseLayout>
