@@ -1,0 +1,304 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/base-layout.astro';
+import '@/styles/field-note-detail.css';
+import {
+  canReadFullFieldNote,
+  getFieldNoteAccess,
+  getFieldNoteAccessMeta,
+  getFieldNotePreviewParagraphs,
+  getVisibleFieldNotes,
+} from '@/utils/field-note-access';
+import {
+  formatFieldNoteDate,
+  getFieldNoteFormatMeta,
+  getFieldNoteHref,
+  getFieldNoteLevelLabel,
+  getFieldNoteReadingTime,
+  getFieldNoteSummary,
+  getFieldNoteTopicMeta,
+  getFieldNotes,
+  getRelatedFieldNotes,
+} from '@/utils/field-notes';
+import { withBase } from '@/utils/url';
+
+export const getStaticPaths = (async () => {
+  const notes = getVisibleFieldNotes(await getFieldNotes());
+
+  return notes.map((note) => ({
+    params: { id: note.id },
+    props: { note },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { note } = Astro.props as Props;
+const allNotes = getVisibleFieldNotes(await getFieldNotes());
+const relatedNotes = getRelatedFieldNotes(allNotes, note).slice(0, 3);
+const signature = withBase('/assets/zteam-signature-transparent.png');
+const formatMeta = getFieldNoteFormatMeta(note);
+const topicMeta = getFieldNoteTopicMeta(note);
+const accessKey = getFieldNoteAccess(note);
+const accessMeta = getFieldNoteAccessMeta(note);
+const canReadFullNote = canReadFullFieldNote(note);
+const previewParagraphs = getFieldNotePreviewParagraphs(note);
+const rendered = canReadFullNote ? await render(note) : null;
+const Content = rendered?.Content;
+const headings = rendered?.headings ?? [];
+const showOutline = canReadFullNote && note.data.toc !== false && headings.length > 0;
+const layoutKey = note.data.layout ?? 'essay';
+const isProcessNote = layoutKey === 'process-note';
+let learningPathItems = note.data.learningPath ?? [];
+
+if (learningPathItems.length === 0) {
+  learningPathItems = canReadFullNote
+    ? headings.slice(0, 5).map((heading) => heading.text)
+    : (note.data.takeaways ?? []);
+}
+const outcomeItems =
+  note.data.resultPreview?.items && note.data.resultPreview.items.length > 0
+    ? note.data.resultPreview.items
+    : (note.data.outcomes ?? note.data.takeaways ?? []);
+const resultPreviewTitle = note.data.resultPreview?.title ?? '完成后，你将掌握';
+const resultPreviewDescription =
+  note.data.resultPreview?.description ?? '将它作为完成检查，再把这套方法放进自己的项目。';
+---
+
+<BaseLayout title={`${note.data.title} | 观察笔记`} description={note.data.description} hideDefaultNav lang="zh-CN">
+  <div
+    class="field-note-detail-page"
+    data-accent={topicMeta.accent}
+    data-layout={layoutKey}
+    data-hero-style={note.data.heroStyle ?? 'title-only'}
+  >
+    <header class="field-note-detail-header" aria-label="观察笔记导航">
+      <div class="field-note-detail-header-shell">
+        <a class="field-note-detail-brand" href={withBase('/')} aria-label="ZTEAM 首页"> ZTEAM </a>
+
+        <nav class="field-note-detail-nav" aria-label="主导航">
+          <a href={withBase('/')}>首页</a>
+          <a href={withBase('/#product')}>产品</a>
+          <a href={withBase('/field-notes/')}>观察笔记</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="field-note-hero" aria-labelledby="field-note-title">
+        <a class="field-note-back-link" href={withBase('/field-notes/')}>返回笔记归档</a>
+        <p class="field-note-kicker">{formatMeta.eyebrow} / {topicMeta.eyebrow}</p>
+        <h1 id="field-note-title">{note.data.title}</h1>
+        <p class="field-note-subtitle">{getFieldNoteSummary(note)}</p>
+
+        <div class="field-note-meta">
+          <span>{note.data.author}</span>
+          <span>{formatFieldNoteDate(note.data.pubDate)}</span>
+          <span>{topicMeta.label}</span>
+          <span>{getFieldNoteLevelLabel(note)}</span>
+          <span>{getFieldNoteReadingTime(note)} 分钟阅读</span>
+          <span class="field-note-access-badge" data-access={accessKey}>
+            {accessMeta.label}
+          </span>
+        </div>
+
+        {
+          !canReadFullNote && (
+            <section class="field-note-access-strip" aria-labelledby="field-note-access-title">
+              <div class="field-note-access-strip-copy">
+                <p class="field-note-kicker">{accessMeta.eyebrow} / 公开预览</p>
+                <h2 id="field-note-access-title">{accessMeta.singular}</h2>
+                <p>{accessMeta.description}</p>
+              </div>
+
+              <div class="field-note-access-strip-actions">
+                <a class="field-note-detail-footer-link" href={withBase('/#contact')}>
+                  申请阅读权限
+                </a>
+                <a class="field-note-detail-footer-link" href={withBase('/field-notes/')}>
+                  浏览公开笔记
+                </a>
+              </div>
+            </section>
+          )
+        }
+
+        {
+          isProcessNote && (
+            <section class="field-note-learning-strip" aria-label="阅读定位">
+              <div>
+                <span>形式</span>
+                <strong>{formatMeta.singular}</strong>
+              </div>
+              <div>
+                <span>难度</span>
+                <strong>{getFieldNoteLevelLabel(note)}</strong>
+              </div>
+              <div>
+                <span>学习路径</span>
+                <strong>{learningPathItems.length} 个关键节点</strong>
+              </div>
+            </section>
+          )
+        }
+
+        {
+          note.data.tags && note.data.tags.length > 0 && (
+            <div class="field-note-tag-strip" aria-label="笔记标签">
+              <span>标签：</span>
+              <div class="field-note-labels">
+                {note.data.tags.slice(0, 4).map((tag) => (
+                  <span>{tag}</span>
+                ))}
+              </div>
+            </div>
+          )
+        }
+
+        {
+          note.data.takeaways && note.data.takeaways.length > 0 && (
+            <section class="field-note-takeaways" aria-labelledby="field-note-takeaways-title">
+              <div class="field-note-takeaways-heading">
+                <p class="field-note-kicker">要点 / 阅读指引</p>
+                <h2 id="field-note-takeaways-title">读完这篇，你会带走什么。</h2>
+              </div>
+              <ul>
+                {note.data.takeaways.map((takeaway) => (
+                  <li>{takeaway}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </section>
+
+      <section class="field-note-body-shell">
+        <article class="field-note-article">
+          {
+            canReadFullNote ? (
+              <>
+                {isProcessNote && outcomeItems.length > 0 && (
+                  <section class="field-note-result-preview" aria-labelledby="field-note-result-preview-title">
+                    <p class="field-note-kicker">结果 / 预览</p>
+                    <h2 id="field-note-result-preview-title">{resultPreviewTitle}</h2>
+                    <p>{resultPreviewDescription}</p>
+                    <ul>
+                      {outcomeItems.map((item) => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+
+                <div class="field-note-content">
+                  <Content />
+                </div>
+              </>
+            ) : (
+              <section class="field-note-preview-panel" aria-labelledby="field-note-preview-title">
+                <p class="field-note-kicker">公开预览</p>
+                <h2 id="field-note-preview-title">{note.data.title}</h2>
+                <div class="field-note-preview-copy">
+                  {previewParagraphs.map((paragraph) => (
+                    <p>{paragraph}</p>
+                  ))}
+                </div>
+                <div class="field-note-preview-actions">
+                  <a class="field-note-detail-footer-link" href={withBase('/#contact')}>
+                    申请阅读权限
+                  </a>
+                  <span class="field-note-preview-hint">完整的实践记录、代码片段和更深入的案例细节仅对成员开放。</span>
+                </div>
+              </section>
+            )
+          }
+
+          {
+            relatedNotes.length > 0 && (
+              <section class="field-note-related" aria-labelledby="field-note-related-title">
+                <p class="field-note-kicker">下一篇 / 继续阅读</p>
+                <h2 id="field-note-related-title">沿着相关笔记继续。</h2>
+                <div class="field-note-related-list">
+                  {relatedNotes.map((related) => (
+                    <article class="field-note-related-card">
+                      <p class="field-note-related-meta">
+                        <span>{getFieldNoteFormatMeta(related).singular}</span>
+                        <span>{getFieldNoteTopicMeta(related).label}</span>
+                        <span>{formatFieldNoteDate(related.data.pubDate)}</span>
+                      </p>
+                      <h3>
+                        <a href={withBase(getFieldNoteHref(related))}>{related.data.title}</a>
+                      </h3>
+                      <p>{related.data.description}</p>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            )
+          }
+        </article>
+
+        <aside class="field-note-rail" aria-label="笔记信息">
+          {
+            showOutline && (
+              <div class="field-note-rail-card field-note-rail-card--outline">
+                <p class="field-note-kicker">目录 / 本文</p>
+                <nav class="field-note-outline" aria-label="本页内容">
+                  {headings.map((heading) => (
+                    <a href={`#${heading.slug}`}>{heading.text}</a>
+                  ))}
+                </nav>
+              </div>
+            )
+          }
+
+          <div class="field-note-rail-card">
+            <p class="field-note-kicker">笔记 / 信息</p>
+            <dl class="field-note-rail-meta">
+              <div>
+                <dt>形式</dt>
+                <dd>{formatMeta.singular}</dd>
+              </div>
+              <div>
+                <dt>主题</dt>
+                <dd>{topicMeta.label}</dd>
+              </div>
+              <div>
+                <dt>难度</dt>
+                <dd>{getFieldNoteLevelLabel(note)}</dd>
+              </div>
+              <div>
+                <dt>发布于</dt>
+                <dd>{formatFieldNoteDate(note.data.pubDate)}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="field-note-rail-card">
+            <p class="field-note-kicker">归档 / 下一步</p>
+            <a class="field-note-rail-link" href={withBase('/field-notes/')}>浏览全部笔记</a>
+            <a class="field-note-rail-link" href={withBase('/#product')}>返回产品</a>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="field-note-detail-footer">
+        <div class="field-note-detail-footer-copy">
+          <p class="field-note-kicker">学习 / 系统</p>
+          <h2>一篇笔记，应该让下一步更容易被找到。</h2>
+          <p>
+            这正是随手堆放笔记与学习界面的差别。归档能按形式、主题与难度带着读者往前走，同时不丢失上下文，才会真正有用。
+          </p>
+        </div>
+
+        <div class="field-note-detail-footer-side">
+          <a class="field-note-detail-footer-link" href={withBase('/field-notes/')}>查看全部观察笔记</a>
+          <div class="field-note-detail-signature" aria-label="ZTEAM 签名">
+            <img src={signature} alt="ZTEAM 手写签名" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+</BaseLayout>
