@@ -1,11 +1,11 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { render } from 'astro:content';
+import SiteFooter from '@/components/astro/site-footer/index.astro';
 import BaseLayout from '@/layouts/base-layout.astro';
 import '@/styles/field-note-detail.css';
 import {
   canReadFullFieldNote,
-  getFieldNoteAccess,
   getFieldNoteAccessMeta,
   getFieldNotePreviewParagraphs,
   getVisibleFieldNotes,
@@ -37,10 +37,8 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { note } = Astro.props as Props;
 const allNotes = getVisibleFieldNotes(await getFieldNotes());
 const relatedNotes = getRelatedFieldNotes(allNotes, note).slice(0, 3);
-const signature = withBase('/assets/zteam-signature-transparent.png');
 const formatMeta = getFieldNoteFormatMeta(note);
 const topicMeta = getFieldNoteTopicMeta(note);
-const accessKey = getFieldNoteAccess(note);
 const accessMeta = getFieldNoteAccessMeta(note);
 const canReadFullNote = canReadFullFieldNote(note);
 const previewParagraphs = getFieldNotePreviewParagraphs(note);
@@ -95,26 +93,14 @@ const resultPreviewDescription =
       <section class="field-note-hero" aria-labelledby="field-note-title">
         <div class="field-note-hero-top">
           <div class="field-note-hero-primary">
-            <a class="field-note-back-link" href={withBase('/field-notes/')}>
+            <!-- <a class="field-note-back-link" href={withBase('/field-notes/')}>
               <svg class="field-note-back-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 12H5M12 19l-7-7 7-7" />
+                <path d="M19 12H5M12 19l-7-7 7-7"></path>
               </svg>
               返回笔记
-            </a>
-            <p class="field-note-kicker">{formatMeta.eyebrow} / {topicMeta.eyebrow}</p>
+            </a> -->
             <h1 id="field-note-title">{note.data.title}</h1>
             <p class="field-note-subtitle">{getFieldNoteSummary(note)}</p>
-
-            <div class="field-note-meta">
-              <span>{note.data.author}</span>
-              <span>{formatFieldNoteDate(note.data.pubDate)}</span>
-              <span>{topicMeta.label}</span>
-              <span>{getFieldNoteLevelLabel(note)}</span>
-              <span>{getFieldNoteReadingTime(note)} 分钟阅读</span>
-              <span class="field-note-access-badge" data-access={accessKey}>
-                {accessMeta.label}
-              </span>
-            </div>
           </div>
 
           <aside class="field-note-folio" aria-label="笔记快速信息">
@@ -220,12 +206,6 @@ const resultPreviewDescription =
                     <p>{paragraph}</p>
                   ))}
                 </div>
-                <div class="field-note-preview-actions">
-                  <a class="field-note-detail-footer-link" href={withBase('/#contact')}>
-                    申请阅读权限
-                  </a>
-                  <span class="field-note-preview-hint">完整的实践记录、代码片段和更深入的案例细节仅对成员开放。</span>
-                </div>
               </section>
             )
           }
@@ -299,22 +279,7 @@ const resultPreviewDescription =
         </aside>
       </section>
 
-      <footer class="field-note-detail-footer">
-        <div class="field-note-detail-footer-copy">
-          <p class="field-note-kicker">学习 / 系统</p>
-          <h2>一篇笔记，应该让下一步更容易被找到。</h2>
-          <p>
-            这正是随手堆放笔记与学习界面的差别。归档能按形式、主题与难度带着读者往前走，同时不丢失上下文，才会真正有用。
-          </p>
-        </div>
-
-        <div class="field-note-detail-footer-side">
-          <a class="field-note-detail-footer-link" href={withBase('/field-notes/')}>查看全部观察笔记</a>
-          <div class="field-note-detail-signature" aria-label="ZTEAM 签名">
-            <img src={signature} alt="ZTEAM 手写签名" loading="lazy" decoding="async" />
-          </div>
-        </div>
-      </footer>
+      <SiteFooter separateFromContent />
     </main>
   </div>
 </BaseLayout>
