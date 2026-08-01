@@ -1,5 +1,11 @@
+/* eslint-disable max-lines */
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { playHomeIntro, removeHomeIntro } from './home-intro.js';
+import { buildPhilosophyMotion } from './home-motion-philosophy.js';
+import { buildTeamMotion, primeTeamMotion } from './home-motion-team.js';
+import { bindSteadyNav } from './home-nav-motion.js';
+import { buildScrollTextReveal } from './home-scroll-text.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,13 +18,24 @@ const projectPreviewShell = document.querySelector('.project-preview-shell');
 const projectTail = document.querySelector('.project-tail');
 const projectStageGlow = document.querySelector('.project-stage-glow');
 const projectAtmosphere = gsap.utils.toArray('.project-haze, .project-orbit');
+const teamField = document.querySelector('.team-field');
+const teamIntro = document.querySelector('.team-intro');
+const teamGalleryStage = document.querySelector('.team-gallery-stage');
+const teamAtmosphere = gsap.utils.toArray('.team-haze, .team-orbit');
+const philosophyField = document.querySelector('.philosophy-field');
+const philosophyPanels = gsap.utils.toArray('.philosophy-field [data-philosophy-panel]');
 const modelEntries = gsap.utils.toArray('.model-entry');
 const modelEntryHeadings = gsap.utils.toArray('.model-entry-heading');
+const heroTitleLines = gsap
+  .utils.toArray('.hero-title-line')
+  .filter((line) => globalThis.getComputedStyle(line).display !== 'none');
 const modelEntryCopies = gsap.utils.toArray('.model-entry-copy');
 const modelEntryMetaItems = gsap.utils.toArray('.model-entry-tags li, .project-more-link');
 const modelVisuals = gsap.utils.toArray('.model-entry-visual');
 const modelStackLayers = gsap.utils.toArray('.model-index-stack span');
 const reduceMotion = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
+let homeMotionInitializationQueued = false;
+let homeMotionInitialized = false;
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const alternatingProjectOffset = (index, distance) => (index % 2 === 0 ? -distance : distance);
@@ -37,9 +54,7 @@ const restingPointerOpacity = (target, primary, secondary) => {
 
 const restoreHero = () => {
   gsap.set('.hero-copy-shell', { x: 0, y: 0, scale: 1, opacity: 1 });
-  gsap.set('.hero-baseline', { scaleX: 1, opacity: 1 });
-  gsap.set('.hero-notes', { y: 0, opacity: 1 });
-  gsap.set('.hero-actions, .hero-actions .button', { clearProps: 'opacity,visibility,transform' });
+  gsap.set('.hero-chapter-cue', { y: 0, opacity: 1 });
   gsap.set(fieldSurface, { x: 0, y: 0, scale: 1, opacity: 0 });
   gsap.set(projectField, { '--handoff-fog-opacity': 0 });
 };
@@ -90,40 +105,6 @@ const bindHeroPointer = () => {
   });
 };
 
-const bindMagneticButtons = () => {
-  for (const button of gsap.utils.toArray('[data-magnetic]')) {
-    const label = button.querySelector('span');
-    const icon = button.querySelector('.button-icon');
-    const buttonX = gsap.quickTo(button, 'x', { duration: 0.12, ease: 'power3.out' });
-    const buttonY = gsap.quickTo(button, 'y', { duration: 0.12, ease: 'power3.out' });
-    const labelX = label ? gsap.quickTo(label, 'x', { duration: 0.1, ease: 'power3.out' }) : null;
-    const iconX = icon ? gsap.quickTo(icon, 'x', { duration: 0.1, ease: 'power3.out' }) : null;
-
-    button.addEventListener('pointerenter', () => {
-      gsap.to(button, { scale: 1.045, duration: 0.18, ease: 'power3.out', overwrite: 'auto' });
-    });
-
-    button.addEventListener('pointermove', (event) => {
-      const bounds = button.getBoundingClientRect();
-      const dx = event.clientX - bounds.left - bounds.width / 2;
-      const dy = event.clientY - bounds.top - bounds.height / 2;
-
-      buttonX(dx * 0.16);
-      buttonY(dy * 0.24);
-      labelX?.(dx * 0.045);
-      iconX?.(dx * 0.08);
-    });
-
-    button.addEventListener('pointerleave', () => {
-      buttonX(0);
-      buttonY(0);
-      labelX?.(0);
-      iconX?.(0);
-      gsap.to(button, { scale: 1, duration: 0.24, ease: 'power3.out', overwrite: 'auto' });
-    });
-  }
-};
-
 const bindProjectEntryHover = () => {
   for (const entry of modelEntries) {
     entry.addEventListener('pointerenter', () => entry.classList.add('is-hovered'));
@@ -132,14 +113,30 @@ const bindProjectEntryHover = () => {
 };
 
 const revealHero = () => {
-  gsap.from('[data-reveal]', {
+  gsap.from('[data-reveal]:not(h1)', {
     y: 18,
+    autoAlpha: 0,
     duration: 0.72,
     ease: 'power3.out',
     stagger: 0.08,
-    clearProps: 'transform',
+    clearProps: 'transform,opacity,visibility',
   });
-  gsap.from('.site-header', { y: -14, duration: 0.62, ease: 'power3.out', clearProps: 'transform' });
+  gsap.from(heroTitleLines, {
+    yPercent: 104,
+    autoAlpha: 0,
+    clipPath: 'inset(100% 0 0 0)',
+    duration: 0.82,
+    ease: 'power4.out',
+    stagger: 0.11,
+    clearProps: 'transform,opacity,visibility,clipPath',
+  });
+  gsap.from('.site-header', {
+    y: -14,
+    autoAlpha: 0,
+    duration: 0.62,
+    ease: 'power3.out',
+    clearProps: 'transform,opacity,visibility',
+  });
 };
 
 const buildScrollMotion = () => {
@@ -190,6 +187,7 @@ const buildScrollMotion = () => {
   });
   gsap.set(projectTail, { y: 42, opacity: 0.12 });
   gsap.set(projectStageGlow, { opacity: 0.48, scale: 0.86 });
+  primeTeamMotion({ teamAtmosphere, teamField, teamIntro, teamGalleryStage });
 
   gsap
     .timeline({
@@ -204,8 +202,7 @@ const buildScrollMotion = () => {
       },
     })
     .to('.hero-copy-shell', { y: -82, scale: 0.92, opacity: 0.14 }, 0)
-    .to('.hero-baseline', { scaleX: 0.86, opacity: 0.12 }, 0)
-    .to('.hero-notes', { y: -14, opacity: 0.06 }, 0)
+    .to('.hero-chapter-cue', { y: -12, opacity: 0.12 }, 0)
     .to(fieldSurface, { scale: 1.012, y: -24, opacity: 0.72 }, 0)
     .to(projectField, { '--handoff-fog-opacity': 0.86 }, 0.02)
     .to(projectAtmosphere, { opacity: 0.88, stagger: 0.04 }, 0.04)
@@ -256,16 +253,79 @@ const buildScrollMotion = () => {
     .to('.project-haze--warm', { x: 28, y: -18, scale: 1.06 }, 0)
     .to('.project-haze--cool', { x: -32, y: 16, scale: 1.08 }, 0)
     .to('.project-haze--white', { y: -22, scale: 1.04 }, 0);
+
+  buildTeamMotion({
+    projectAtmosphere,
+    projectField,
+    projectIntro,
+    projectPreviewShell,
+    projectStage,
+    projectStageGlow,
+    teamAtmosphere,
+    teamField,
+    teamGalleryStage,
+    teamIntro,
+  });
+  buildPhilosophyMotion({
+    philosophyField,
+    philosophyPanels,
+    reduceMotion: reduceMotion.matches,
+  });
+  buildScrollTextReveal({ reduceMotion: reduceMotion.matches });
 };
 
-if (reduceMotion.matches) {
-  restoreHero();
-} else {
-  revealHero();
+const initializeHomeMotion = () => {
+  if (homeMotionInitialized) {
+    return;
+  }
+
+  homeMotionInitialized = true;
   bindHeroPointer();
-  bindMagneticButtons();
   bindProjectEntryHover();
   buildScrollMotion();
+  bindSteadyNav();
+};
+
+const queueHomeMotionInitialization = () => {
+  if (homeMotionInitializationQueued) {
+    return;
+  }
+
+  homeMotionInitializationQueued = true;
+
+  const startInitialization = () => globalThis.requestAnimationFrame(initializeHomeMotion);
+
+  if (document.readyState === 'complete') {
+    startInitialization();
+    return;
+  }
+
+  globalThis.addEventListener('load', startInitialization, { once: true });
+};
+
+const startHomeMotion = () => {
+  const introEnabled = document.documentElement.classList.contains('home-intro-enabled');
+
+  if (reduceMotion.matches || !introEnabled) {
+    removeHomeIntro();
+    restoreHero();
+    revealHero();
+    queueHomeMotionInitialization();
+    return;
+  }
+
+  playHomeIntro({
+    onComplete: queueHomeMotionInitialization,
+    onReveal: revealHero,
+  });
+};
+
+if (document.readyState === 'loading') {
+  globalThis.addEventListener('DOMContentLoaded', () => globalThis.requestAnimationFrame(startHomeMotion), {
+    once: true,
+  });
+} else {
+  globalThis.requestAnimationFrame(startHomeMotion);
 }
 
 reduceMotion.addEventListener('change', () => globalThis.location.reload());

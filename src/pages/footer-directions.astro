@@ -1,0 +1,136 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro';
+import '@/styles/footer-directions.css';
+import { withBase } from '@/utils/url';
+
+const signature = withBase('/assets/zteam-signature-transparent.png');
+const year = new Date().getFullYear();
+---
+
+<BaseLayout title="Footer Directions | ZTEAM" hideDefaultNav>
+  <main class="footer-lab">
+    <header class="footer-lab-intro" aria-labelledby="footer-lab-title">
+      <p>Footer directions / ZTEAM</p>
+      <h1 id="footer-lab-title">Three footer systems for the official site.</h1>
+    </header>
+
+    <section class="footer-option footer-option--quiet" aria-labelledby="footer-a-title">
+      <div class="footer-option-label">
+        <span>A</span>
+        <p id="footer-a-title">Quiet index</p>
+      </div>
+
+      <footer class="z-footer z-footer--quiet" aria-label="Footer option A">
+        <div class="quiet-statement">
+          <a class="footer-brand" href={withBase('/')}>ZTEAM</a>
+          <p>Human-centered AI product systems, shaped with care from idea to usable interface.</p>
+        </div>
+
+        <nav class="footer-link-grid" aria-label="Footer navigation">
+          <div>
+            <h2>Product</h2>
+            <a href={withBase('/#product')}>Overview</a>
+            <a href={withBase('/#notes')}>FAQ</a>
+          </div>
+          <div>
+            <h2>Company</h2>
+            <a href={withBase('/#contact')}>Contact</a>
+            <a href={withBase('/#notes')}>Notes</a>
+            <a href={withBase('/#team')}>Team</a>
+          </div>
+          <div>
+            <h2>Connect</h2>
+            <a href="mailto:hello@zteam.ai">Email</a>
+            <a href="https://github.com/Z-TEAM-Z">GitHub</a>
+            <a href={withBase('/#contact')}>小红书</a>
+          </div>
+        </nav>
+
+        <div class="footer-signature footer-signature--right" aria-label="ZTEAM handwritten signature">
+          <img src={signature} alt="ZTEAM handwritten signature" />
+        </div>
+
+        <div class="footer-legal">
+          <span>© {year} ZTEAM. All rights reserved.</span>
+          <a href={withBase('/#contact')}>Start a project</a>
+        </div>
+      </footer>
+    </section>
+
+    <section class="footer-option footer-option--signature" aria-labelledby="footer-b-title">
+      <div class="footer-option-label">
+        <span>B</span>
+        <p id="footer-b-title">Signature first</p>
+      </div>
+
+      <footer class="z-footer z-footer--signature" aria-label="Footer option B">
+        <div class="signature-panel" aria-label="ZTEAM handwritten signature">
+          <img src={signature} alt="ZTEAM handwritten signature" />
+        </div>
+
+        <div class="signature-copy">
+          <p class="footer-kicker">Built by a small studio</p>
+          <h2>AI systems should feel understandable before they feel impressive.</h2>
+          <a class="footer-pill-link" href={withBase('/#contact')}>Contact the team</a>
+        </div>
+
+        <nav class="footer-tree" aria-label="Footer navigation">
+          <div>
+            <h3>Product</h3>
+            <a href={withBase('/#product')}>Overview</a>
+            <a href={withBase('/#notes')}>FAQ</a>
+          </div>
+          <div>
+            <h3>Company</h3>
+            <a href={withBase('/#contact')}>Contact</a>
+            <a href={withBase('/#notes')}>Notes</a>
+            <a href={withBase('/#team')}>Team</a>
+          </div>
+        </nav>
+
+        <div class="signature-bottom">
+          <span>© {year} ZTEAM</span>
+          <span>hello@zteam.ai</span>
+          <span>GitHub / 小红书</span>
+        </div>
+      </footer>
+    </section>
+
+    <section class="footer-option footer-option--contact" aria-labelledby="footer-c-title">
+      <div class="footer-option-label">
+        <span>C</span>
+        <p id="footer-c-title">Contact field</p>
+      </div>
+
+      <footer class="z-footer z-footer--contact" aria-label="Footer option C">
+        <div class="contact-main">
+          <p class="footer-kicker">Next step</p>
+          <h2>Bring the messy possibility. We will shape the first useful version.</h2>
+        </div>
+
+        <div class="contact-actions">
+          <a class="contact-mail" href="mailto:hello@zteam.ai">hello@zteam.ai</a>
+          <div class="contact-socials" aria-label="Social links">
+            <a href="https://github.com/Z-TEAM-Z">GitHub</a>
+            <a href={withBase('/#contact')}>小红书</a>
+            <a href={withBase('/#notes')}>Notes</a>
+          </div>
+        </div>
+
+        <nav class="contact-nav" aria-label="Footer navigation">
+          <a href={withBase('/#product')}>Product</a>
+          <a href={withBase('/#notes')}>FAQ</a>
+          <a href={withBase('/#contact')}>Contact</a>
+          <a href={withBase('/#team')}>Team</a>
+        </nav>
+
+        <img class="contact-signature" src={signature} alt="ZTEAM handwritten signature" />
+
+        <div class="contact-legal">
+          <span>© {year} ZTEAM. All rights reserved.</span>
+          <span>Human-centered AI product systems.</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+</BaseLayout>

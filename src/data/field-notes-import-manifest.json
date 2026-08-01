@@ -1,0 +1,66 @@
+{
+  "assetsDir": "C:\\Users\\admin\\Desktop\\official-website-hero-motion\\src\\assets\\field-notes",
+  "files": [
+    {
+      "copiedImages": [
+        {
+          "originalPath": "https://cdn.nlark.com/yuque/0/2023/png/39312781/1698040431011-00877b92-0fa5-4b4d-8752-2ad9c45c7641.png",
+          "storedPath": "C:\\Users\\admin\\Desktop\\official-website-hero-motion\\src\\assets\\field-notes\\git\\remote-image-1.png",
+          "url": "../assets/field-notes/git/remote-image-1.png"
+        },
+        {
+          "originalPath": "https://cdn.nlark.com/yuque/0/2023/png/39312781/1698040470222-638384dc-167a-47c8-a0f4-854a4b7e61c6.png",
+          "storedPath": "C:\\Users\\admin\\Desktop\\official-website-hero-motion\\src\\assets\\field-notes\\git\\remote-image-2.png",
+          "url": "../assets/field-notes/git/remote-image-2.png"
+        },
+        {
+          "originalPath": "https://cdn.nlark.com/yuque/0/2023/png/39312781/1698040477813-f41ba96e-6ba3-4885-b06b-0f9cb84e3459.png",
+          "storedPath": "C:\\Users\\admin\\Desktop\\official-website-hero-motion\\src\\assets\\field-notes\\git\\remote-image-4.png",
+          "url": "../assets/field-notes/git/remote-image-4.png"
+        },
+        {
+          "originalPath": "https://cdn.nlark.com/yuque/0/2023/png/39312781/1698040483661-693cc3e9-d70b-4764-8305-1d706dfa7e42.png",
+          "storedPath": "C:\\Users\\admin\\Desktop\\official-website-hero-motion\\src\\assets\\field-notes\\git\\remote-image-5.png",
+          "url": "../assets/field-notes/git/remote-image-5.png"
+        }
+      ],
+      "inputFile": "C:\\Users\\admin\\Desktop\\official-website-hero-motion\\.tmp\\git-yuque-source\\Git.md",
+      "leadImageCandidate": {
+        "alt": "",
+        "url": "../assets/field-notes/git/remote-image-1.png"
+      },
+      "nextActions": [
+        "Review format, topic, level, and project defaults.",
+        "Add learningPath, prerequisites, outcomes, and resultPreview when this is a process-note.",
+        "Tighten summary and description for public reading.",
+        "Confirm the right layout and heroStyle preset.",
+        "Confirm the public author name.",
+        "Decide whether the first image should stay inline or become the lead asset.",
+        "Resolve remote or missing image references listed in the manifest."
+      ],
+      "outputFile": "C:\\Users\\admin\\Desktop\\official-website-hero-motion\\src\\field-notes\\git.md",
+      "slug": "git",
+      "title": "Git",
+      "unresolvedImages": [
+        {
+          "alt": "",
+          "reason": "missing-local-asset",
+          "src": "Git%200d39478cfc8445429d433fadf0bacb84/image34.png"
+        },
+        {
+          "alt": "",
+          "reason": "missing-local-asset",
+          "src": "Git%200d39478cfc8445429d433fadf0bacb84/image35.png"
+        },
+        {
+          "alt": "",
+          "reason": "missing-local-asset",
+          "src": "Git%200d39478cfc8445429d433fadf0bacb84/image1.png"
+        }
+      ]
+    }
+  ],
+  "generatedAt": "2026-07-12T13:40:11.669Z",
+  "outputDir": "C:\\Users\\admin\\Desktop\\official-website-hero-motion\\src\\field-notes",
+  "sourceDir": "C:\\Users\\admin\\Desktop\\official-website-hero-motion\\.tmp\\git-yuque-source"
+}

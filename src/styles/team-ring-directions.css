@@ -1,0 +1,236 @@
+:root {
+  color-scheme: light;
+  --team-ring-paper: #cbcabe;
+  --team-ring-ink: #545050;
+  --team-ring-ink-soft: rgba(84, 80, 80, 0.66);
+  --team-ring-ui: 'Arial', 'Helvetica Neue', Helvetica, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--team-ring-paper);
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  overflow: hidden;
+  color: var(--team-ring-ink);
+  background: var(--team-ring-paper);
+  font-family: var(--team-ring-ui);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  position: absolute !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.team-ring-page {
+  width: 100%;
+  min-height: 100svh;
+}
+
+.team-ring-scene {
+  width: 100vw;
+  min-height: 100svh;
+  position: relative;
+  overflow: hidden;
+  background: var(--team-ring-paper);
+}
+
+.team-ring-frame {
+  inset: 0;
+  z-index: 20;
+  padding: 2rem;
+  position: absolute;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: space-between;
+  pointer-events: none;
+}
+
+.team-ring-frame__title-wrap,
+.team-ring-frame__links {
+  pointer-events: auto;
+}
+
+.team-ring-tagline,
+.team-ring-frame__links a {
+  font-size: 0.938rem;
+  line-height: 1.45;
+}
+
+.team-ring-heading {
+  margin: 0;
+  font-size: 0.938rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.team-ring-tagline {
+  max-width: 24rem;
+  margin: 0.9rem 0 0;
+  color: var(--team-ring-ink-soft);
+}
+
+.team-ring-frame__links {
+  display: flex;
+  gap: 1rem;
+  justify-self: end;
+  align-self: start;
+  flex-wrap: wrap;
+}
+
+.team-ring-frame__links a,
+.team-ring-frame__links a {
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+}
+
+.team-ring-frame__links a::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 180ms ease-out;
+}
+
+.team-ring-frame__links a:hover::after,
+.team-ring-frame__links a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.team-ring-gallery {
+  position: absolute;
+  inset: 0;
+}
+
+.circular-gallery-shell {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: visible;
+  cursor: grab;
+  outline: none;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.circular-gallery-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.circular-gallery-label {
+  position: absolute;
+  display: grid;
+  gap: 0.18rem;
+  text-align: center;
+  color: var(--team-ring-ink);
+  text-shadow: 0 12px 28px rgba(255, 255, 255, 0.34);
+  text-wrap: balance;
+  transform-origin: 50% 0;
+  will-change: transform, opacity;
+}
+
+.circular-gallery-role,
+.circular-gallery-name {
+  margin: 0;
+}
+
+.circular-gallery-role {
+  font-size: clamp(1rem, 1.06vw, 1.12rem);
+  line-height: 1.16;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0.72;
+  text-transform: none;
+}
+
+.circular-gallery-name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.45rem, 3.05vw, 3.35rem);
+  line-height: 0.88;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.circular-gallery-shell:active {
+  cursor: grabbing;
+}
+
+.circular-gallery-shell:focus-visible {
+  outline: 2px solid var(--team-ring-ink);
+  outline-offset: -8px;
+}
+
+.circular-gallery-shell canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  opacity: 0;
+  transition: opacity 960ms ease;
+}
+
+.circular-gallery-shell[data-ready='true'] canvas {
+  opacity: 1;
+}
+
+@media (max-width: 53em) {
+  .team-ring-frame {
+    padding: 1.25rem 1.25rem 1rem;
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+    align-content: start;
+  }
+
+  .team-ring-tagline {
+    max-width: 18rem;
+  }
+
+  .team-ring-frame__links {
+    justify-self: start;
+    gap: 0.75rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circular-gallery-shell canvas,
+  .team-ring-frame__links a::after {
+    transition-duration: 0.01ms !important;
+  }
+}

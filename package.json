@@ -15,6 +15,7 @@
     "fmt:check": "oxfmt --no-error-on-unmatched-pattern --check && prettier --check \"**/*.astro\"",
     "astro": "astro",
     "astro:upgrade": "pnpm dlx @astrojs/upgrade",
+    "field-notes:import": "node ./scripts/import-yuque-field-notes.mjs",
     "prepare": "husky"
   },
   "dependencies": {
@@ -22,6 +23,7 @@
     "alpinejs": "^3.15.12",
     "astro": "^6.4.2",
     "gsap": "^3.15.0",
+    "ogl": "^1.0.11",
     "preact": "^10.29.2",
     "react": "npm:@preact/compat@latest",
     "react-dom": "npm:@preact/compat@latest",

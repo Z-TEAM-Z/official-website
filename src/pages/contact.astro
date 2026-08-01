@@ -1,0 +1,238 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro';
+import SiteFooter from '@/components/astro/site-footer/index.astro';
+import '@/styles/home.css';
+import '@/styles/contact.css';
+import { withBase } from '@/utils/url';
+---
+
+<BaseLayout
+  title="联系 ZTEAM | 新项目咨询"
+  description="和 ZTEAM 讨论新的 AI 产品、品牌体验或数字系统项目。"
+  hideDefaultNav
+  lang="zh-CN"
+>
+  <div class="page-shell contact-page">
+    <header class="site-header" aria-label="主导航">
+      <div class="site-header-shell">
+        <a class="brand" href={withBase('/')} aria-label="返回 ZTEAM 首页">ZTEAM</a>
+        <nav class="main-nav" aria-label="主要导航">
+          <a href={withBase('/#product')}>产品</a>
+          <a href={withBase('/field-notes/')}>笔记</a>
+          <a href={withBase('/#team')}>团队</a>
+          <a class="is-active" href={withBase('/contact/')} aria-current="page">联系</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="contact-hero" aria-labelledby="contact-title">
+        <!-- <p class="contact-eyebrow">00 / CONTACT</p> -->
+        <div class="contact-hero-layout">
+          <h1 id="contact-title">从一个清晰的问题开始。</h1>
+          <div class="contact-hero-copy">
+            <p>
+              无论你已经有完整的项目简述，还是还在摸索一个值得解决的问题，都可以从这里开始。我们会亲自阅读每一条咨询。
+            </p>
+            <p class="contact-response-note">通常在 1-2 个工作日内回复。</p>
+          </div>
+        </div>
+
+        <div class="contact-route-list" aria-label="联系路径">
+          <a class="contact-route contact-route--primary" href="#brief" data-contact-intent="email">
+            <span>填写项目简述</span>
+            <span aria-hidden="true">↘</span>
+          </a>
+          <!-- <a class="contact-route" href="#brief" data-contact-intent="call">
+            <span>预约 30 分钟探索通话</span>
+            <span aria-hidden="true">↘</span>
+          </a> -->
+          <a class="contact-route" href="mailto:hello@zteam.ai">
+            <span>hello@zteam.ai</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- <section class="contact-direct-line" aria-labelledby="direct-line-title">
+        <div>
+          <p class="contact-section-index">01 / DIRECT LINE</p>
+          <h2 id="direct-line-title">没有转接，也没有自动回复。</h2>
+        </div>
+        <div class="contact-direct-copy">
+          <p>
+            你的邮件与项目 brief 会由真正参与项目的人阅读。若我们适合一起推进，会先通过邮件确认背景，再安排一次 30
+            分钟的探索通话。
+          </p>
+          <a class="text-arrow-link" href="mailto:hello@zteam.ai">直接写邮件 <span aria-hidden="true">↗</span></a>
+        </div>
+      </section> -->
+
+      <section class="contact-brief" id="brief" aria-labelledby="brief-title">
+        <div class="contact-brief-intro">
+          <h2 id="brief-title">先告诉我们，你想推动什么。</h2>
+          <p>不需要把所有问题都想清楚。你的称呼、工作邮箱和几句话的项目描述，已经足够让一次有意义的对话开始。</p>
+        </div>
+
+        <div class="contact-form-area">
+          <p class="contact-intent-note" data-contact-intent-note aria-live="polite">
+            你可以先从邮件开始，我们会把下一步写清楚。
+          </p>
+
+          <form class="contact-form" data-contact-form novalidate>
+            <input type="hidden" name="replyPreference" value="email" data-contact-preference />
+
+            <div class="contact-form-fields">
+              <div class="contact-form-field">
+                <label for="contact-name">你的称呼 <span aria-hidden="true">*</span></label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="怎么称呼你"
+                  required
+                />
+              </div>
+
+              <div class="contact-form-field">
+                <label for="contact-email">工作邮箱 <span aria-hidden="true">*</span></label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  placeholder="name@company.com"
+                  required
+                />
+              </div>
+
+              <div class="contact-form-field contact-form-field--message">
+                <label for="contact-brief">项目简述 <span aria-hidden="true">*</span></label>
+                <textarea
+                  id="contact-brief"
+                  name="brief"
+                  rows="5"
+                  placeholder="你们正在面对什么问题，想做出怎样的改变？任何阶段的想法都可以。"
+                  required></textarea>
+              </div>
+            </div>
+
+            <div class="contact-form-details">
+              <button
+                class="contact-detail-toggle"
+                type="button"
+                aria-controls="contact-extra-details"
+                aria-expanded="false"
+                data-contact-detail-toggle
+              >
+                <span>补充项目背景（可选）</span>
+                <span class="contact-detail-toggle-mark" aria-hidden="true">+</span>
+              </button>
+
+              <div class="contact-extra-details" id="contact-extra-details" hidden data-contact-extra-details>
+                <fieldset class="contact-service-fieldset">
+                  <legend>这次更接近哪一类工作？</legend>
+                  <div class="contact-service-options">
+                    <label>
+                      <input type="radio" name="service" value="ai-product" />
+                      <span>AI 产品与服务</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="service" value="digital-experience" />
+                      <span>数字体验与网站</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="service" value="brand-system" />
+                      <span>品牌与表达系统</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="service" value="exploring" />
+                      <span>还不确定</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="contact-select-grid">
+                  <label class="contact-form-field" for="contact-timeline">
+                    <span>希望什么时候开始？</span>
+                    <select id="contact-timeline" name="timeline">
+                      <option value="">还不确定</option>
+                      <option value="soon">1 个月内</option>
+                      <option value="quarter">本季度</option>
+                      <option value="next-quarter">下个季度</option>
+                    </select>
+                  </label>
+                  <label class="contact-form-field" for="contact-company">
+                    <span>公司 / 团队（可选）</span>
+                    <input
+                      id="contact-company"
+                      name="company"
+                      type="text"
+                      autocomplete="organization"
+                      placeholder="公司或团队名称"
+                    />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-form-footer">
+              <!-- <p>提交后，我们只会围绕这次项目和你沟通。</p> -->
+              <button class="contact-submit" type="submit" data-contact-submit>
+                <span>发送项目咨询</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="contact-success" hidden data-contact-success aria-live="polite">
+            <p class="contact-section-index">已收到 / 感谢来信</p>
+            <h3>信息已经准备好发往 ZTEAM。</h3>
+            <p data-contact-success-copy>我们会在 1-2 个工作日内通过你留下的邮箱回复。</p>
+            <button class="text-arrow-link contact-restart" type="button" data-contact-restart
+              >再写一条 <span aria-hidden="true">↗</span></button
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- <section class="contact-next" aria-labelledby="contact-next-title">
+        <div class="contact-next-heading">
+          <p class="contact-section-index">03 / WHAT HAPPENS NEXT</p>
+          <h2 id="contact-next-title">给一次对话一个明确的去向。</h2>
+        </div>
+        <ol class="contact-next-list">
+          <li>
+            <span>01</span>
+            <div>
+              <h3>我们先读完你的 brief。</h3>
+              <p>先理解问题、目标和现有线索，而不是直接把你送进销售流程。</p>
+            </div>
+          </li>
+          <li>
+            <span>02</span>
+            <div>
+              <h3>一起确认是否值得继续。</h3>
+              <p>如果方向合适，我们会约一次 30 分钟探索通话，把问题和可能性摆到桌面上。</p>
+            </div>
+          </li>
+          <li>
+            <span>03</span>
+            <div>
+              <h3>用清楚的范围开始合作。</h3>
+              <p>我们会把可交付内容、节奏和合作方式写成可讨论的下一步，而不是模糊的承诺。</p>
+            </div>
+          </li>
+        </ol>
+      </section> -->
+    </main>
+
+    <SiteFooter activePage="contact" />
+  </div>
+
+  <script>
+    import '@/scripts/contact.js';
+  </script>
+</BaseLayout>

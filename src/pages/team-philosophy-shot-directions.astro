@@ -1,0 +1,96 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro';
+import '@/styles/team-philosophy-shot-directions.css';
+import { teamPhilosophyPrinciples } from '@/data/team-philosophy-demo';
+import { withBase } from '@/utils/url';
+---
+
+<BaseLayout title="Shot Narrative Direction | ZTEAM" hideDefaultNav>
+  <main class="shot-demo">
+    <nav class="demo-nav" aria-label="Shot demo navigation">
+      <a class="demo-brand" href={withBase('/team-philosophy-showcase/')}>ZTEAM</a>
+      <div class="demo-switch">
+        <a href={withBase('/team-philosophy-manifesto-directions/')}>Manifesto</a>
+        <a class="is-active" href={withBase('/team-philosophy-shot-directions/')}>Shot</a>
+        <a href={withBase('/team-philosophy-world-directions/')}>World</a>
+      </div>
+    </nav>
+
+    <header class="shot-hero">
+      <p class="shot-kicker">SHOT NARRATIVE / APPLE-ISH DIRECTION</p>
+      <h1>Each principle arrives like a directed reveal, not a card in a sequence.</h1>
+      <p class="shot-lede">
+        A team philosophy page treated more like a premium launch story than a manifesto document.
+      </p>
+    </header>
+
+    <section class="shot-field" data-shot-field aria-label="Shot narrative principles">
+      <div class="shot-stage">
+        <div class="shot-atmosphere" aria-hidden="true">
+          <span class="shot-halo shot-halo--warm" data-shot-halo="warm"></span>
+          <span class="shot-halo shot-halo--cool" data-shot-halo="cool"></span>
+          <span class="shot-halo shot-halo--white" data-shot-halo="white"></span>
+          <span class="shot-grid"></span>
+        </div>
+
+        <ol class="shot-progress">
+          {
+            teamPhilosophyPrinciples.map((principle) => (
+              <li data-shot-progress={principle.id}>
+                <span>{principle.short}</span>
+              </li>
+            ))
+          }
+          <li data-shot-progress="summary">
+            <span>Summary</span>
+          </li>
+        </ol>
+
+        <div class="shot-copy-stack">
+          {
+            teamPhilosophyPrinciples.map((principle) => (
+              <article class="shot-copy-panel" data-shot-panel={principle.id}>
+                <p class="shot-panel-id">
+                  Principle {principle.id} / {principle.short}
+                </p>
+                <h2>{principle.title}</h2>
+                <p class="shot-panel-body">{principle.body}</p>
+                <p class="shot-panel-note">{principle.note}</p>
+                <p class="shot-panel-signal">{principle.signal}</p>
+              </article>
+            ))
+          }
+
+          <article class="shot-copy-panel shot-copy-panel--summary" data-shot-panel="summary">
+            <p class="shot-panel-id">Summary / Shared rhythm</p>
+            <h2>Structure the philosophy like a premium reveal.</h2>
+            <p class="shot-panel-body">
+              This direction turns each principle into a shot with a clear hero moment, supporting copy, and a visual
+              handoff to the next one.
+            </p>
+          </article>
+        </div>
+
+        <div class="shot-object-stage">
+          <div class="shot-artifact" data-shot-artifact>
+            <div class="artifact-orbit artifact-orbit--outer"></div>
+            <div class="artifact-orbit artifact-orbit--inner"></div>
+            <div class="artifact-core" data-artifact-core></div>
+            <div class="artifact-detail artifact-detail--top" data-artifact-top></div>
+            <div class="artifact-detail artifact-detail--bottom" data-artifact-bottom></div>
+            <div class="artifact-tag" data-artifact-tag>Human</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="shot-steps" aria-hidden="true">
+        {teamPhilosophyPrinciples.map((principle) => <div class="shot-step" data-shot-step={principle.id} />)}
+        <div class="shot-step" data-shot-step="summary"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    import '@/scripts/team-philosophy-shot-directions.js';
+  </script>
+</BaseLayout>

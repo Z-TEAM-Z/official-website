@@ -1,19 +1,192 @@
 ---
 import BaseLayout from '@/layouts/base-layout.astro';
+import SiteFooter from '@/components/astro/site-footer/index.astro';
+import TeamCircularGallery from '@/components/vue/team-circular-gallery/index.vue';
+import {
+  homeIntroSignatureGroupTransform,
+  homeIntroSignaturePaths,
+  homeIntroSignatureViewBox,
+} from '@/data/home-intro-signature';
+import { teamPhilosophyPrinciples } from '@/data/team-philosophy-demo';
 import '@/styles/home.css';
 import { withBase } from '@/utils/url';
+
+const teamArtwork = {
+  liwenbo: withBase('/assets/team/liwenbo-color-v2.webp'),
+  sam: withBase('/assets/team/sam-color-v2.webp'),
+};
+const projectArtwork = {
+  knowledge: withBase('/assets/projects/ai-knowledge-base.webp'),
+  persona: withBase('/assets/projects/ai-digital-human.webp'),
+  framework: withBase('/assets/projects/zelpis-framework.webp'),
+  website: withBase('/assets/projects/ai-website.webp'),
+};
+const teamMembers = [
+  {
+    id: '01',
+    image: teamArtwork.liwenbo,
+    name: 'Aya Mori',
+    role: '创意方向',
+  },
+  {
+    id: '02',
+    image: teamArtwork.sam,
+    name: 'Noah Reid',
+    role: '空间界面负责人',
+  },
+  {
+    id: '03',
+    image: teamArtwork.liwenbo,
+    name: 'Lina Park',
+    role: '动效叙事',
+  },
+  {
+    id: '04',
+    image: teamArtwork.sam,
+    name: 'Mateo Silva',
+    role: '原型工程',
+  },
+  {
+    id: '05',
+    image: teamArtwork.liwenbo,
+    name: 'Rina Ko',
+    role: '视觉语言',
+  },
+  {
+    id: '06',
+    image: teamArtwork.sam,
+    name: 'Elias West',
+    role: '沉浸式前端',
+  },
+  {
+    id: '07',
+    image: teamArtwork.liwenbo,
+    name: 'Juno Hale',
+    role: '品牌动效',
+  },
+  {
+    id: '08',
+    image: teamArtwork.sam,
+    name: 'Kai Nolan',
+    role: 'AI 产品叙事',
+  },
+];
 ---
 
-<BaseLayout title="ZTEAM | Human-centered AI product systems" hideDefaultNav>
+<BaseLayout title="ZTEAM | 以人为本的 AI 产品系统" hideDefaultNav lang="zh-CN">
+  <script is:inline>
+    (() => {
+      const root = document.documentElement;
+      const sessionKey = 'zteam-home-intro-seen';
+      const reduceMotion = globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduceMotion) {
+        return;
+      }
+
+      try {
+        if (globalThis.sessionStorage.getItem(sessionKey)) {
+          return;
+        }
+        globalThis.sessionStorage.setItem(sessionKey, '1');
+      } catch {
+        // Storage can be unavailable in strict privacy modes; the intro still remains optional.
+      }
+
+      root.classList.add('home-intro-enabled');
+      const skipKeys = new Set(['Enter', ' ', 'Escape']);
+      const skipController = new AbortController();
+
+      const clearIntro = () => {
+        if (!root.classList.contains('home-intro-enabled')) {
+          skipController.abort();
+          return;
+        }
+
+        root.classList.remove('home-intro-enabled');
+        document.querySelector('[data-home-intro]')?.remove();
+
+        const pageShell = document.querySelector('.page-shell');
+        pageShell?.style.removeProperty('opacity');
+        pageShell?.style.removeProperty('visibility');
+        pageShell?.style.removeProperty('transform');
+
+        skipController.abort();
+      };
+      const handleKeydown = (event) => {
+        if (skipKeys.has(event.key)) {
+          clearIntro();
+        }
+      };
+
+      document.addEventListener('pointerdown', clearIntro, {
+        once: true,
+        capture: true,
+        signal: skipController.signal,
+      });
+      document.addEventListener('keydown', handleKeydown, { capture: true, signal: skipController.signal });
+      globalThis.addEventListener('wheel', clearIntro, {
+        once: true,
+        passive: true,
+        capture: true,
+        signal: skipController.signal,
+      });
+      globalThis.setTimeout(clearIntro, 1800);
+    })();
+  </script>
+
+  <div class="home-intro" data-home-intro aria-hidden="true">
+    <div class="home-intro-wash"></div>
+    <div class="home-intro-mark">
+      <svg
+        class="home-intro-signature-trace"
+        viewBox={homeIntroSignatureViewBox}
+        role="presentation"
+        shape-rendering="geometricPrecision"
+      >
+        <defs>
+          <linearGradient id="home-intro-ink" x1="70" y1="120" x2="430" y2="220" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#82c7c5"></stop>
+            <stop offset="46%" stop-color="#7aaac3"></stop>
+            <stop offset="100%" stop-color="#7a84c7"></stop>
+          </linearGradient>
+        </defs>
+
+        <g transform={homeIntroSignatureGroupTransform}>
+          <g
+            class="home-intro-ink-strokes"
+            fill="none"
+            stroke="url(#home-intro-ink)"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            {
+              homeIntroSignaturePaths.map((path) => (
+                <path
+                  class={`home-intro-ink-path ${path.name}`}
+                  d={path.d}
+                  data-stroke-duration={path.duration}
+                  data-stroke-ease={path.ease}
+                  data-stroke-name={path.name}
+                  stroke-width={path.width}
+                />
+              ))
+            }
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
   <div class="page-shell">
     <header class="site-header" aria-label="Primary">
       <div class="site-header-shell">
-        <a class="brand" href={withBase('/')} aria-label="ZTEAM home">ZTEAM</a>
+        <a class="brand" href={withBase('/')} aria-label="返回 ZTEAM 首页">ZTEAM</a>
         <nav class="main-nav" aria-label="Main navigation">
-          <a href="#product">Product</a>
-          <a href="#notes">Field Notes</a>
-          <a href="#team">Team</a>
-          <a href="#contact">Contact</a>
+          <a href="#product">产品</a>
+          <a href={withBase('/field-notes/')}>笔记</a>
+          <a href="#team">团队</a>
+          <a href={withBase('/contact/')}>联系</a>
         </nav>
       </div>
     </header>
@@ -74,35 +247,26 @@ import { withBase } from '@/utils/url';
 
         <div class="hero-copy">
           <div class="hero-copy-shell">
-            <p class="eyebrow" data-reveal>HUMAN-CENTERED SYSTEMS / PRODUCT DELIVERY</p>
-            <h1 data-reveal>
-              <span>Build what AI</span>
-              <span>makes possible.</span>
+            <p class="eyebrow" data-reveal>以业务目标为起点的 AI 产品工作室</p>
+            <h1 data-reveal aria-label="将 AI 能力转化为人们真正用得上的产品">
+              <span class="hero-title-line hero-title-line--desktop" aria-hidden="true">将 AI 能力转化为</span>
+              <span class="hero-title-line hero-title-line--desktop" aria-hidden="true">人们真正用得上的产品</span>
+              <span class="hero-title-line hero-title-line--mobile" aria-hidden="true">将 AI 能力</span>
+              <span class="hero-title-line hero-title-line--mobile" aria-hidden="true">转化为人们真正</span>
+              <span class="hero-title-line hero-title-line--mobile" aria-hidden="true">用得上的产品</span>
             </h1>
-            <p class="lede" data-reveal>
-               
-            </p>
-
-            <div class="hero-actions" data-reveal>
-              <a class="button button--primary" data-magnetic href="#product">
-                <span>See selected work</span>
-                <span class="button-icon" aria-hidden="true">&#8599;</span>
-              </a>
-              <a class="button button--secondary" data-magnetic href="#notes">
-                <span>Field notes</span>
-                <span class="button-icon" aria-hidden="true">&#8599;</span>
-              </a>
-            </div>
-
-            <ul class="hero-notes" data-reveal>
-              <li>Human-centered systems</li>
-              <li>Product-shaped delivery</li>
-              <li>Field-tested workflows</li>
-            </ul>
+            <p class="lede" data-reveal>我们用 AI 回应真实业务挑战，打造兼具品质与长期价值的产品服务。</p>
           </div>
         </div>
 
-        <div class="hero-baseline" aria-hidden="true"></div>
+        <!-- <div class="hero-chapter-cue" aria-hidden="true">
+          <div class="hero-chapter-cue-content">
+            <span>01 / Selected systems</span>
+            <span class="hero-chapter-cue-arrow">&#8595;</span>
+          </div>
+          <div class="hero-chapter-cue-rule"></div>
+          <div class="hero-chapter-cue-preview"></div>
+        </div> -->
       </section>
 
       <section class="project-field" id="product" aria-labelledby="project-title">
@@ -116,17 +280,16 @@ import { withBase } from '@/utils/url';
           </div>
 
           <div class="project-intro">
-            <p class="project-kicker">PROJECT INDEX / STUDIO WORK</p>
+            <p class="project-kicker">产品索引 / 工作室作品</p>
             <div class="project-intro-grid">
-              <h2 id="project-title">Four ways we turn AI into usable product systems.</h2>
-              <p class="project-copy">
-                From knowledge infrastructure to digital presence, each project is designed as a visible system: clear
-                enough to understand, refined enough to trust, and practical enough to ship.
-              </p>
+              <h2 id="project-title" data-scroll-reveal="headline">我们的产品</h2>
+              <!-- <p class="project-copy" data-scroll-reveal>
+                从知识基础设施到数字入口，每一个项目都被设计为清晰可理解、值得信赖且能够落地的系统。
+              </p> -->
             </div>
           </div>
 
-          <article class="project-stage project-stage--model-index" aria-label="Studio project index">
+          <article class="project-stage project-stage--model-index" aria-label="工作室产品索引">
             <div class="project-stage-glow" aria-hidden="true"></div>
 
             <div class="project-preview project-preview--model">
@@ -137,25 +300,28 @@ import { withBase } from '@/utils/url';
                   <span></span>
                 </div>
 
-                <div class="model-index" aria-label="Studio project index">
+                <div class="model-index" aria-label="工作室产品索引">
                   <article class="model-entry model-entry--knowledge">
                     <div class="model-entry-visual model-entry-visual--knowledge" aria-hidden="true">
-                      <span class="knowledge-line knowledge-line--one"></span>
-                      <span class="knowledge-line knowledge-line--two"></span>
-                      <span class="knowledge-line knowledge-line--three"></span>
-                      <span class="knowledge-node knowledge-node--core"></span>
-                      <span class="knowledge-node knowledge-node--source"></span>
-                      <span class="knowledge-node knowledge-node--answer"></span>
+                      <img
+                        class="model-entry-art"
+                        src={projectArtwork.knowledge}
+                        alt=""
+                        width="720"
+                        height="720"
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
                     <div class="model-entry-heading">
-                      <p class="model-entry-number">01 / KNOWLEDGE MEMORY</p>
+                      <p class="model-entry-number">01 / 知识系统</p>
                       <h3>AI 知识库</h3>
-                      <p class="model-entry-role">Knowledge base</p>
+                      <p class="model-entry-role">知识系统</p>
                     </div>
                     <div class="model-entry-copy">
                       <p>把资料、流程和团队经验沉淀成可追问、可引用、可持续迭代的知识系统。</p>
                       <div class="model-entry-meta">
-                        <ul class="model-entry-tags" aria-label="AI knowledge base deliverables">
+                        <ul class="model-entry-tags" aria-label="AI 知识库交付内容">
                           <li>资料摄取</li>
                           <li>语义检索</li>
                           <li>引用溯源</li>
@@ -173,21 +339,25 @@ import { withBase } from '@/utils/url';
 
                   <article class="model-entry model-entry--avatar">
                     <div class="model-entry-visual model-entry-visual--avatar" aria-hidden="true">
-                      <span class="avatar-orb"></span>
-                      <span class="avatar-face"></span>
-                      <span class="avatar-wave avatar-wave--one"></span>
-                      <span class="avatar-wave avatar-wave--two"></span>
-                      <span class="avatar-caption"></span>
+                      <img
+                        class="model-entry-art"
+                        src={projectArtwork.persona}
+                        alt=""
+                        width="720"
+                        height="720"
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
                     <div class="model-entry-heading">
-                      <p class="model-entry-number">02 / DIGITAL PERSONA</p>
+                      <p class="model-entry-number">02 / 数字人</p>
                       <h3>AI 数字人</h3>
-                      <p class="model-entry-role">Digital human</p>
+                      <p class="model-entry-role">对话式数字人</p>
                     </div>
                     <div class="model-entry-copy">
                       <p>让品牌拥有一个稳定、可对话、可承接咨询和服务场景的智能入口。</p>
                       <div class="model-entry-meta">
-                        <ul class="model-entry-tags" aria-label="AI digital human deliverables">
+                        <ul class="model-entry-tags" aria-label="AI 数字人交付内容">
                           <li>人格脚本</li>
                           <li>语音视频</li>
                           <li>知识接入</li>
@@ -205,22 +375,25 @@ import { withBase } from '@/utils/url';
 
                   <article class="model-entry model-entry--zelpis">
                     <div class="model-entry-visual model-entry-visual--zelpis" aria-hidden="true">
-                      <span class="zelpis-rail zelpis-rail--one"></span>
-                      <span class="zelpis-rail zelpis-rail--two"></span>
-                      <span class="zelpis-block zelpis-block--agent"></span>
-                      <span class="zelpis-block zelpis-block--memory"></span>
-                      <span class="zelpis-block zelpis-block--tool"></span>
-                      <span class="zelpis-block zelpis-block--eval"></span>
+                      <img
+                        class="model-entry-art"
+                        src={projectArtwork.framework}
+                        alt=""
+                        width="720"
+                        height="720"
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
                     <div class="model-entry-heading">
-                      <p class="model-entry-number">03 / AGENT FRAMEWORK</p>
+                      <p class="model-entry-number">03 / 智能体框架</p>
                       <h3>Zelpis 框架</h3>
-                      <p class="model-entry-role">Agent framework</p>
+                      <p class="model-entry-role">智能体框架</p>
                     </div>
                     <div class="model-entry-copy">
                       <p>为 Agent 应用提供工具调用、记忆、评测和部署约束的工程底座。</p>
                       <div class="model-entry-meta">
-                        <ul class="model-entry-tags" aria-label="Zelpis framework deliverables">
+                        <ul class="model-entry-tags" aria-label="Zelpis 框架交付内容">
                           <li>运行时</li>
                           <li>记忆模块</li>
                           <li>工具调用</li>
@@ -238,21 +411,25 @@ import { withBase } from '@/utils/url';
 
                   <article class="model-entry model-entry--website">
                     <div class="model-entry-visual model-entry-visual--website" aria-hidden="true">
-                      <span class="website-window"></span>
-                      <span class="website-hero"></span>
-                      <span class="website-line website-line--one"></span>
-                      <span class="website-line website-line--two"></span>
-                      <span class="website-pill"></span>
+                      <img
+                        class="model-entry-art"
+                        src={projectArtwork.website}
+                        alt=""
+                        width="720"
+                        height="720"
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </div>
                     <div class="model-entry-heading">
-                      <p class="model-entry-number">04 / AI WEB PRESENCE</p>
+                      <p class="model-entry-number">04 / AI 官网</p>
                       <h3>AI 官网</h3>
-                      <p class="model-entry-role">AI website</p>
+                      <p class="model-entry-role">官网体验</p>
                     </div>
                     <div class="model-entry-copy">
                       <p>用视觉、动效和信息架构，把复杂 AI 能力转化为可信的第一印象。</p>
                       <div class="model-entry-meta">
-                        <ul class="model-entry-tags" aria-label="AI website deliverables">
+                        <ul class="model-entry-tags" aria-label="AI 官网交付内容">
                           <li>首屏动效</li>
                           <li>设计系统</li>
                           <li>静态构建</li>
@@ -268,7 +445,7 @@ import { withBase } from '@/utils/url';
             </div>
           </article>
 
-          <div class="project-tail">
+          <!-- <div class="project-tail">
             <p class="project-tail-label">NEXT / PROJECT SIGNAL</p>
             <p class="project-tail-copy">
               Each project can expand into a selected case without introducing a hard section break: the index becomes a
@@ -280,23 +457,126 @@ import { withBase } from '@/utils/url';
               <span>03 Zelpis 框架</span>
               <span>04 AI 官网</span>
             </div>
+          </div> -->
+        </div>
+      </section>
+
+      <section class="team-field" id="team" aria-labelledby="team-title">
+        <div class="team-pin-stage">
+          <div class="team-field-shell">
+            <div class="team-atmosphere" aria-hidden="true">
+              <div class="team-haze team-haze--warm"></div>
+              <div class="team-haze team-haze--cool"></div>
+              <div class="team-haze team-haze--white"></div>
+              <div class="team-orbit team-orbit--left"></div>
+              <div class="team-orbit team-orbit--right"></div>
+              <div class="team-grain"></div>
+            </div>
+
+            <div class="team-intro">
+              <h2 id="team-title">我们的团队</h2>
+              <a class="team-directory-link" href={withBase('/team-directory-demo/')}>查看完整团队</a>
+            </div>
+
+            <div class="team-gallery-stage">
+              <div class="team-notes-anchor" id="notes" aria-hidden="true"></div>
+
+              <div class="team-gallery-shell">
+                <div class="team-gallery-sr">
+                  <h3>画廊中的团队成员示例</h3>
+                  <ul>
+                    {
+                      teamMembers.map((member) => (
+                        <li>
+                          {member.name} - {member.role}
+                        </li>
+                      ))
+                    }
+                  </ul>
+                </div>
+
+                <TeamCircularGallery items={teamMembers} bend={3.2} scrollSpeed={2.1} scrollEase={0.055} client:load />
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="closing-field" id="team" aria-labelledby="team-title">
-        <p class="project-tail-label">TEAM / OPERATING MODEL</p>
-        <h2 id="team-title">Small senior teams for product-shaped AI work.</h2>
+      <section class="philosophy-field" id="philosophy" aria-labelledby="philosophy-title">
+        <div class="philosophy-stage" aria-hidden="true">
+          <div class="philosophy-line"></div>
+          <div class="philosophy-word" data-philosophy-word>理念</div>
+        </div>
+
+        <div class="philosophy-layout">
+          <nav class="philosophy-progress" aria-label="团队方法阅读进度">
+            <p class="philosophy-progress-count">
+              <span data-philosophy-current>01</span><span aria-hidden="true"> / </span><span>04</span>
+            </p>
+            <ol>
+              {
+                teamPhilosophyPrinciples.map((principle, index) => (
+                  <li>
+                    <a
+                      href={`#principle-${principle.id}`}
+                      data-philosophy-progress-index={principle.id}
+                      aria-current={index === 0 ? 'step' : undefined}
+                    >
+                      <span class="philosophy-progress-label">
+                        原则 {principle.id}：{principle.short}
+                      </span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ol>
+          </nav>
+
+          <div class="philosophy-stack">
+            <article class="philosophy-panel philosophy-panel--hero">
+              <div class="philosophy-panel-shell">
+                <!-- <p class="philosophy-kicker">团队limi / 四项原则</p> -->
+                <h2 id="philosophy-title">我们的理念</h2>
+                <p class="philosophy-lede">四项理念，把 AI 能力转化为人们看得懂、用得上并能持续改进的系统。</p>
+              </div>
+            </article>
+
+            {
+              teamPhilosophyPrinciples.map((principle, index) => (
+                <article
+                  class="philosophy-panel"
+                  id={`principle-${principle.id}`}
+                  aria-labelledby={`principle-${principle.id}-title`}
+                  data-philosophy-panel
+                  data-word={principle.short}
+                  data-accent={principle.accent}
+                  data-index={principle.id}
+                >
+                  <div class="philosophy-panel-shell">
+                    <p class="philosophy-panel-id">
+                      原则 {principle.id} / {principle.short}
+                    </p>
+                    <h3 id={`principle-${principle.id}-title`}>{principle.title}</h3>
+                    <p class="philosophy-panel-body">{principle.body}</p>
+                    <div class="philosophy-evidence">
+                      <p>我们的做法</p>
+                      <p>{principle.evidence}</p>
+                    </div>
+                    <p class="philosophy-panel-note">{principle.note}</p>
+                    {index === teamPhilosophyPrinciples.length - 1 && (
+                      <a class="philosophy-notes-link" href={withBase('/field-notes/')}>
+                        阅读笔记
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
       </section>
 
-      <section class="closing-field closing-field--contact" id="contact" aria-labelledby="contact-title">
-        <p class="project-tail-label">CONTACT / NEXT STEP</p>
-        <h2 id="contact-title">Bring the messy possibility. We will shape the first useful version.</h2>
-        <a class="button button--primary" data-magnetic href="#contact">
-          <span>Start a project</span>
-          <span class="button-icon" aria-hidden="true">&#8599;</span>
-        </a>
-      </section>
+      <SiteFooter scrollReveal />
     </main>
   </div>
 

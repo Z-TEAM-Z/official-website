@@ -1,0 +1,260 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro';
+import '@/styles/team-directions.css';
+import { withBase } from '@/utils/url';
+
+const signature = withBase('/assets/zteam-signature-transparent.png');
+
+const members = [
+  {
+    id: '01',
+    initials: 'K',
+    name: 'Knowledge Lead',
+    role: 'AI 知识库',
+    focus: 'Knowledge systems',
+    line: '把内容、检索、记忆和真实工作流整理成可持续迭代的知识产品。',
+    tone: 'gold',
+    x: 17,
+    y: 32,
+    depth: 0.4,
+    links: ['strategy', 'knowledge'],
+  },
+  {
+    id: '02',
+    initials: 'D',
+    name: 'Digital Human Lead',
+    role: 'AI 数字人',
+    focus: 'Persona interface',
+    line: '塑造可被信任的人格、语气、交互节奏和多模态表达。',
+    tone: 'cyan',
+    x: 40,
+    y: 18,
+    depth: 0.58,
+    links: ['persona', 'design'],
+  },
+  {
+    id: '03',
+    initials: 'Z',
+    name: 'Zelpis Architect',
+    role: 'Zelpis 框架',
+    focus: 'AI framework',
+    line: '沉淀 agent、RAG、工具调用和评测链路，让项目从 demo 走向系统。',
+    tone: 'green',
+    x: 66,
+    y: 31,
+    depth: 0.48,
+    links: ['framework', 'engineering'],
+  },
+  {
+    id: '04',
+    initials: 'W',
+    name: 'Website Motion Lead',
+    role: 'AI 官网',
+    focus: 'Brand motion',
+    line: '把品牌叙事、动效、界面密度和工程实现压进同一个首屏体验。',
+    tone: 'blue',
+    x: 79,
+    y: 59,
+    depth: 0.36,
+    links: ['website', 'design'],
+  },
+  {
+    id: '05',
+    initials: 'P',
+    name: 'Product Shaper',
+    role: '产品策略',
+    focus: 'Product direction',
+    line: '拆解模糊需求、定义阶段目标，并把小团队的注意力集中到最关键的问题。',
+    tone: 'rose',
+    x: 50,
+    y: 70,
+    depth: 0.5,
+    links: ['strategy', 'knowledge', 'website'],
+  },
+  {
+    id: '06',
+    initials: 'E',
+    name: 'Engineering Maker',
+    role: '工程实现',
+    focus: 'Frontend system',
+    line: '负责页面工程、组件质量、性能和可交付的产品化细节。',
+    tone: 'sand',
+    x: 25,
+    y: 68,
+    depth: 0.44,
+    links: ['engineering', 'framework', 'website'],
+  },
+];
+
+const capabilities = [
+  {
+    key: 'strategy',
+    label: 'Strategy',
+    title: '产品判断',
+    x: 17,
+    y: 12,
+  },
+  {
+    key: 'knowledge',
+    label: 'Knowledge',
+    title: '知识系统',
+    x: 11,
+    y: 52,
+  },
+  {
+    key: 'persona',
+    label: 'Persona',
+    title: '数字人格',
+    x: 43,
+    y: 6,
+  },
+  {
+    key: 'design',
+    label: 'Design',
+    title: '界面动效',
+    x: 87,
+    y: 25,
+  },
+  {
+    key: 'framework',
+    label: 'Framework',
+    title: 'AI 框架',
+    x: 70,
+    y: 10,
+  },
+  {
+    key: 'engineering',
+    label: 'Engineering',
+    title: '工程交付',
+    x: 83,
+    y: 78,
+  },
+  {
+    key: 'website',
+    label: 'Website',
+    title: '官网体验',
+    x: 52,
+    y: 88,
+  },
+];
+
+const threads = [
+  { from: 'strategy', to: 'knowledge' },
+  { from: 'persona', to: 'design' },
+  { from: 'framework', to: 'engineering' },
+  { from: 'design', to: 'website' },
+  { from: 'knowledge', to: 'website' },
+  { from: 'strategy', to: 'framework' },
+  { from: 'persona', to: 'website' },
+];
+---
+
+<BaseLayout title="Team Field Direction | ZTEAM" hideDefaultNav>
+  <main class="team-directions">
+    <nav class="team-nav" aria-label="Team direction navigation">
+      <a class="team-brand" href={withBase('/')}>ZTEAM</a>
+      <a class="team-return" href={withBase('/')}>Back to home</a>
+    </nav>
+
+    <section class="team-field" data-team-field aria-labelledby="team-field-title">
+      <div class="team-atmosphere" aria-hidden="true">
+        <span class="mist mist--warm"></span>
+        <span class="mist mist--cool"></span>
+        <span class="mist mist--white"></span>
+        <span class="grain"></span>
+      </div>
+
+      <div class="team-copy" data-team-copy>
+        <p class="team-eyebrow">TEAM / OPERATING FIELD</p>
+        <h1 id="team-field-title">A small team, arranged like a working system.</h1>
+        <p>
+          Six makers are enough when the structure is clear. Product, design, AI and engineering do not sit in separate
+          boxes here; they surface as one field around the work.
+        </p>
+      </div>
+
+      <div class="team-system" data-team-system aria-label="ZTEAM operating system prototype">
+        <img class="team-signature" src={signature} alt="" loading="lazy" decoding="async" />
+
+        <svg class="team-thread-lines" viewBox="0 0 1000 720" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="team-thread-gradient" x1="0%" x2="100%" y1="0%" y2="100%">
+              <stop offset="0%" stop-color="rgba(226, 186, 93, 0.08)"></stop>
+              <stop offset="45%" stop-color="rgba(87, 151, 160, 0.46)"></stop>
+              <stop offset="100%" stop-color="rgba(226, 186, 93, 0.1)"></stop>
+            </linearGradient>
+          </defs>
+          {
+            threads.map((thread) => {
+              const from = capabilities.find((capability) => capability.key === thread.from);
+              const to = capabilities.find((capability) => capability.key === thread.to);
+
+              if (!from || !to) {
+                return null;
+              }
+
+              const fromX = from.x * 10;
+              const fromY = from.y * 7.2;
+              const toX = to.x * 10;
+              const toY = to.y * 7.2;
+              const midX = (fromX + toX) / 2;
+              const midY = (fromY + toY) / 2 - 74;
+
+              return (
+                <path
+                  data-thread={`${thread.from} ${thread.to}`}
+                  d={`M ${fromX} ${fromY} C ${midX} ${midY}, ${midX} ${midY + 120}, ${toX} ${toY}`}
+                />
+              );
+            })
+          }
+        </svg>
+
+        <div class="system-core" data-system-core>
+          <span>6</span>
+          <strong>core makers</strong>
+        </div>
+
+        {
+          capabilities.map((capability) => (
+            <button
+              class="capability-node"
+              type="button"
+              data-capability={capability.key}
+              style={`--x: ${capability.x}%; --y: ${capability.y}%;`}
+            >
+              <span>{capability.label}</span>
+              <strong>{capability.title}</strong>
+            </button>
+          ))
+        }
+
+        {
+          members.map((member) => (
+            <article
+              class={`member-node member-node--${member.tone}`}
+              data-member
+              data-links={member.links.join(' ')}
+              data-depth={member.depth}
+              style={`--x: ${member.x}%; --y: ${member.y}%;`}
+            >
+              <button class="member-orb" type="button" aria-label={`${member.role} member profile`}>
+                <span class="member-id">{member.id}</span>
+                <span class="member-initials">{member.initials}</span>
+              </button>
+              <div class="member-readout">
+                <span>{member.focus}</span>
+                <strong>{member.role}</strong>
+                <p>{member.line}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+
+  <script>
+    import '@/scripts/team-directions.js';
+  </script>
+</BaseLayout>

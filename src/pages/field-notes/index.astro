@@ -1,0 +1,255 @@
+---
+import SiteFooter from '@/components/astro/site-footer/index.astro';
+import BaseLayout from '@/layouts/base-layout.astro';
+import '@/styles/field-notes.css';
+import { getVisibleFieldNotes } from '@/utils/field-note-access';
+import {
+  formatFieldNoteDate,
+  getFeaturedFieldNote,
+  getFieldNoteFormatMeta,
+  getFieldNoteHref,
+  getFieldNoteLevelLabel,
+  getFieldNoteProjectLabel,
+  getFieldNoteReadingTime,
+  getFieldNoteSummary,
+  getFieldNoteTopicMeta,
+  getFieldNotes,
+  getTopicGroups,
+} from '@/utils/field-notes';
+import { withBase } from '@/utils/url';
+
+const notes = getVisibleFieldNotes(await getFieldNotes());
+const featured = getFeaturedFieldNote(notes);
+const topicGroups = getTopicGroups(notes);
+const latestDate = formatFieldNoteDate(notes[0].data.pubDate);
+const requestedTopic = Astro.url.searchParams.get('topic') ?? '';
+const selectedTopic = topicGroups.some((group) => group.key === requestedTopic) ? requestedTopic : '';
+const matchesSelectedTopic = (note: (typeof notes)[number]) => !selectedTopic || note.data.topic === selectedTopic;
+const matchingNoteCount = notes.filter(matchesSelectedTopic).length;
+
+const getTopicFilterHref = (value: string) => {
+  const searchParams = new URLSearchParams(Astro.url.searchParams);
+
+  searchParams.delete('format');
+  searchParams.delete('topic');
+
+  if (value) {
+    searchParams.set('topic', value);
+  }
+
+  const query = searchParams.toString();
+  return withBase('/field-notes/') + (query ? '?' + query : '');
+};
+---
+
+<BaseLayout
+  title="观察笔记 | ZTEAM"
+  description="ZTEAM 关于智能体实践、工作流、知识系统、前端交付与产品设计的学习笔记。"
+  hideDefaultNav
+  lang="zh-CN"
+>
+  <div class="field-notes-page">
+    <header class="field-notes-header" aria-label="观察笔记导航">
+      <div class="field-notes-header-shell">
+        <a class="field-notes-brand" href={withBase('/')} aria-label="ZTEAM 首页"> ZTEAM </a>
+
+        <nav class="field-notes-nav" aria-label="主导航">
+          <a href={withBase('/')}>首页</a>
+          <a href={withBase('/#product')}>产品</a>
+          <a href={withBase('/#team')}>团队</a>
+          <a href={withBase('/contact/')}>联系</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="field-notes-hero" aria-labelledby="field-notes-title">
+        <p class="field-notes-kicker">ZTEAM / 笔记</p>
+        <h1 id="field-notes-title"></h1>
+        <p class="field-notes-strap">把做过的事，沉淀下来</p>
+        <p class="field-notes-lede">记录产品、技术、设计与协作中的方法、判断与变化</p>
+
+        <div class="field-notes-summary-line" aria-label="笔记概览">
+          <span>{notes.length} 篇笔记</span>
+          <span>最近更新于 {latestDate}</span>
+        </div>
+      </section>
+
+      <section class="field-notes-feature" aria-labelledby="field-notes-feature-title">
+        <h2 class="field-notes-sr-only" id="field-notes-feature-title">主推笔记</h2>
+        <a
+          class="featured-note-stage"
+          href={withBase(getFieldNoteHref(featured))}
+          data-accent={getFieldNoteTopicMeta(featured).accent}
+          aria-label={`阅读主推笔记：${featured.data.title}`}
+        >
+          <div class="featured-note-stage-surface" aria-hidden="true">
+            <div class="featured-note-orb featured-note-orb--warm"></div>
+            <div class="featured-note-orb featured-note-orb--cool"></div>
+            <div class="featured-note-rule featured-note-rule--one"></div>
+            <div class="featured-note-rule featured-note-rule--two"></div>
+            <div class="featured-note-sheet featured-note-sheet--primary">
+              <p class="featured-note-sheet-kicker">{getFieldNoteFormatMeta(featured).eyebrow}</p>
+              <p class="featured-note-sheet-title">{featured.data.title}</p>
+              <div class="featured-note-sheet-divider"></div>
+              <p class="featured-note-sheet-summary">{getFieldNoteSummary(featured)}</p>
+            </div>
+            <div class="featured-note-sheet featured-note-sheet--secondary">
+              <span>{getFieldNoteTopicMeta(featured).label}</span>
+              <span>{formatFieldNoteDate(featured.data.pubDate)}</span>
+            </div>
+            <p class="featured-note-stage-label">本期笔记</p>
+          </div>
+
+          <article class="featured-note-copy">
+            <div class="featured-note-meta">
+              <span>{getFieldNoteFormatMeta(featured).singular}</span>
+              <span>{getFieldNoteTopicMeta(featured).label}</span>
+              <span>{getFieldNoteLevelLabel(featured)}</span>
+              <span>{formatFieldNoteDate(featured.data.pubDate)}</span>
+              <span>{getFieldNoteReadingTime(featured)} 分钟阅读</span>
+            </div>
+            <h2>{featured.data.title}</h2>
+            <p class="featured-note-summary">{getFieldNoteSummary(featured)}</p>
+            <div class="featured-note-footer">
+              <span>{getFieldNoteProjectLabel(featured)}</span>
+              <span>阅读笔记</span>
+            </div>
+          </article>
+        </a>
+      </section>
+
+      <section class="field-notes-controls" aria-labelledby="field-notes-controls-title">
+        <h2 class="field-notes-sr-only" id="field-notes-controls-title">笔记筛选</h2>
+        <div class="field-notes-control">
+          <p class="field-notes-control-label">主题</p>
+          <div class="field-notes-pill-list">
+            <a
+              class="field-notes-pill"
+              href={getTopicFilterHref('')}
+              data-note-topic-filter
+              data-filter-value=""
+              aria-current={!selectedTopic ? 'true' : undefined}
+            >
+              <span>全部</span>
+              <strong>{notes.length}</strong>
+            </a>
+            {
+              topicGroups.map((group) => (
+                <a
+                  class="field-notes-pill"
+                  href={getTopicFilterHref(group.key)}
+                  data-note-topic-filter
+                  data-filter-value={group.key}
+                  aria-current={selectedTopic === group.key ? 'true' : undefined}
+                >
+                  <span>{group.label}</span>
+                  <strong>{group.items.length}</strong>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="field-notes-stream" aria-labelledby="field-notes-stream-title">
+        <div class="field-notes-stream-list" role="list">
+          {
+            notes.map((note) => (
+              <article
+                class="field-notes-stream-row"
+                data-note-row
+                data-topic={note.data.topic ?? 'agent'}
+                id={note.id === featured.id ? 'featured-row' : undefined}
+                hidden={!matchesSelectedTopic(note)}
+                role="listitem"
+              >
+                <div class="field-notes-stream-date">{formatFieldNoteDate(note.data.pubDate)}</div>
+                <div class="field-notes-stream-body">
+                  <p class="field-notes-stream-topic">
+                    <span>{getFieldNoteFormatMeta(note).singular}</span>
+                    <span>{getFieldNoteTopicMeta(note).label}</span>
+                    <span>{getFieldNoteLevelLabel(note)}</span>
+                    <span>{getFieldNoteReadingTime(note)} 分钟阅读</span>
+                  </p>
+                  <h3>
+                    <a href={withBase(getFieldNoteHref(note))}>{note.data.title}</a>
+                  </h3>
+                  <p>{note.data.description}</p>
+                </div>
+                <div class="field-notes-stream-tags" aria-label={`${note.data.title} 标签`}>
+                  {(note.data.tags ?? []).slice(0, 2).map((tag) => (
+                    <span>{tag}</span>
+                  ))}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+        <p class="field-notes-empty-state" data-filter-empty hidden={matchingNoteCount > 0} aria-live="polite">
+          当前筛选条件下暂时没有笔记，试试别的条件吧。
+        </p>
+      </section>
+    </main>
+    <SiteFooter />
+  </div>
+
+  <script>
+    const filterLinks = document.querySelectorAll<HTMLAnchorElement>('[data-note-topic-filter]');
+    const noteRows = document.querySelectorAll<HTMLElement>('[data-note-row]');
+    const emptyMessage = document.querySelector<HTMLElement>('[data-filter-empty]');
+    const knownTopics = new Set([...filterLinks].map((link) => link.dataset.filterValue).filter(Boolean));
+
+    const applyFilters = () => {
+      const searchParams = new URLSearchParams(globalThis.location.search);
+      const requestedTopic = searchParams.get('topic') ?? '';
+      const topic = knownTopics.has(requestedTopic) ? requestedTopic : '';
+      let matchingNotes = 0;
+
+      noteRows.forEach((row) => {
+        const matches = !topic || row.dataset.topic === topic;
+
+        row.hidden = !matches;
+        matchingNotes += Number(matches);
+      });
+
+      filterLinks.forEach((link) => {
+        const value = link.dataset.filterValue ?? '';
+        const destination = new URL(globalThis.location.href);
+
+        destination.searchParams.delete('format');
+        destination.searchParams.delete('topic');
+
+        if (value) {
+          destination.searchParams.set('topic', value);
+        }
+
+        link.href = destination.toString();
+
+        link.removeAttribute('aria-current');
+        if (topic === value) {
+          link.setAttribute('aria-current', 'true');
+        }
+      });
+
+      if (emptyMessage) {
+        emptyMessage.hidden = matchingNotes > 0;
+      }
+    };
+
+    filterLinks.forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+          return;
+        }
+
+        event.preventDefault();
+        globalThis.history.pushState({}, '', link.href);
+        applyFilters();
+      });
+    });
+
+    globalThis.addEventListener('popstate', applyFilters);
+    applyFilters();
+  </script>
+</BaseLayout>

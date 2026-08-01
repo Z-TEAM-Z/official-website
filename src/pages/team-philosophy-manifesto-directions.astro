@@ -1,0 +1,73 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro';
+import '@/styles/team-philosophy-manifesto-directions.css';
+import { teamPhilosophyPrinciples } from '@/data/team-philosophy-demo';
+import { withBase } from '@/utils/url';
+---
+
+<BaseLayout title="Manifesto Cover Direction | ZTEAM" hideDefaultNav>
+  <main class="manifesto-demo">
+    <nav class="demo-nav" aria-label="Manifesto demo navigation">
+      <a class="demo-brand" href={withBase('/team-philosophy-showcase/')}>ZTEAM</a>
+      <div class="demo-switch">
+        <a class="is-active" href={withBase('/team-philosophy-manifesto-directions/')}>Manifesto</a>
+        <a href={withBase('/team-philosophy-shot-directions/')}>Shot</a>
+        <a href={withBase('/team-philosophy-world-directions/')}>World</a>
+      </div>
+    </nav>
+
+    <div class="manifesto-backdrop" aria-hidden="true">
+      <span class="backdrop-halo backdrop-halo--warm" data-halo="warm"></span>
+      <span class="backdrop-halo backdrop-halo--cool" data-halo="cool"></span>
+      <span class="backdrop-halo backdrop-halo--white" data-halo="white"></span>
+      <span class="backdrop-line"></span>
+      <span class="backdrop-word" data-backdrop-word>Human</span>
+    </div>
+
+    <header class="manifesto-hero">
+      <p class="manifesto-kicker">MANIFESTO COVER / MICROSOFT-ISH DIRECTION</p>
+      <h1>One belief per screen. Less explanation, more conviction.</h1>
+      <p class="manifesto-lede">
+        A team philosophy page presented like a sequence of positions, not a stack of content blocks.
+      </p>
+    </header>
+
+    <section class="manifesto-stack" aria-label="Manifesto principles">
+      {
+        teamPhilosophyPrinciples.map((principle, index) => (
+          <article
+            class="manifesto-panel"
+            data-manifesto-panel
+            data-word={principle.short}
+            data-accent={principle.accent}
+            data-index={index}
+          >
+            <div class="manifesto-panel-shell">
+              <p class="manifesto-panel-id">
+                Principle {principle.id} / {principle.short}
+              </p>
+              <h2>{principle.title}</h2>
+              <p class="manifesto-panel-body">{principle.body}</p>
+              <p class="manifesto-panel-note">{principle.note}</p>
+            </div>
+          </article>
+        ))
+      }
+
+      <article class="manifesto-panel manifesto-panel--closing" data-manifesto-panel data-word="Together" data-accent="#c1a36f">
+        <div class="manifesto-panel-shell">
+          <p class="manifesto-panel-id">Closing / Shared rhythm</p>
+          <h2>Four beliefs. One calm operating posture.</h2>
+          <p class="manifesto-panel-body">
+            The team philosophy becomes more memorable when it behaves like a statement of intent, not an internal
+            document pasted into a landing page.
+          </p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    import '@/scripts/team-philosophy-manifesto-directions.js';
+  </script>
+</BaseLayout>

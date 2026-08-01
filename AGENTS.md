@@ -95,7 +95,11 @@ Two formatters with distinct responsibilities:
 
 ## Lint Verification Rule
 
-**After every code change, you MUST run `pnpm run lint` via shell to verify there are no errors.** Always trust the output of the `pnpm run lint` command over `read_lints` — the CLI result is the source of truth. Do not consider a task complete until `pnpm run lint` passes with zero errors.
+**After every code change, you MUST run** **`pnpm run lint`** **via shell to verify there are no errors.** Always trust the output of the `pnpm run lint` command over `read_lints` — the CLI result is the source of truth. Do not consider a task complete until `pnpm run lint` passes with zero errors.
+
+## ZTEAM Homepage Design Preference
+
+For immersive homepage sections, especially the team screen, do not use a narrow split-column layout or a boxed stage. These sections must occupy the full browser viewport width and feel like one continuous full-bleed scene. Text, controls, and visual layers may float within the scene, but the main motion/stage area should not be constrained to a card-like or half-page container. Prefer microsoft.ai-like continuity: no obvious section box, no right-side-only stage, and no layout that makes the visual experience feel piled into one small area.
 
 ## Hydration & Interactivity Rules
 
@@ -297,7 +301,7 @@ import myImage from '@/assets/sample-image.png';
 
 - **Local images** (`src/assets/`): import and pass the object — width/height auto-inferred
 - **Remote images**: must specify `width` and `height` (or use `inferSize`)
-- **`public/` images**: use string path + explicit `width`/`height`, no optimization
+- **`public/`** **images**: use string path + explicit `width`/`height`, no optimization
 
 ## Content Collections
 
@@ -378,12 +382,25 @@ Use codegraph for **structural** questions — what calls what, what would break
 - **Answer directly — don't delegate exploration.** For "how does X work" / architecture questions, answer with 2-3 codegraph calls: `codegraph_context` first, then ONE `codegraph_explore` for the source of the symbols it surfaces. For a specific **flow** ("how does X reach Y") start with `codegraph_trace` from→to — one call returns the whole path with dynamic hops bridged — then ONE `codegraph_explore` for the bodies; don't rebuild the path with `codegraph_search` + `codegraph_callers`. Codegraph IS the pre-built index, so spawning a separate file-reading sub-task/agent — or running a grep + read loop — repeats work codegraph already did and costs more for the same answer.
 - **Trust codegraph results.** They come from a full AST parse. Do NOT re-verify them with grep — that's slower, less accurate, and wastes context.
 - **Don't grep first** when looking up a symbol by name. `codegraph_search` is faster and returns kind + location + signature in one call.
-- **Don't chain `codegraph_search` + `codegraph_node`** when you just want context — `codegraph_context` is one call.
-- **Don't loop `codegraph_node` over many symbols** — one `codegraph_explore` call returns several symbols' source grouped in a single capped call, while each separate node/Read call re-reads the whole context and costs far more.
-- **Index lag**: the file watcher debounces ~500ms behind writes; don't re-query immediately after editing a file in the same turn.
+- **Don't chain** **`codegraph_search`** **+** **`codegraph_node`** when you just want context — `codegraph_context` is one call.
+- **Don't loop** **`codegraph_node`** **over many symbols** — one `codegraph_explore` call returns several symbols' source grouped in a single capped call, while each separate node/Read call re-reads the whole context and costs far more.
+- **Index lag**: the file watcher debounces \~500ms behind writes; don't re-query immediately after editing a file in the same turn.
 
 ### If `.codegraph/` doesn't exist
 
-The MCP server returns "not initialized." Ask the user: _"I notice this project doesn't have CodeGraph initialized. Want me to run `codegraph init -i` to build the index?"_
+The MCP server returns "not initialized." Ask the user: _"I notice this project doesn't have CodeGraph initialized. Want me to run_ _`codegraph init -i`_ _to build the index?"_
+
+<br />
+
+<br />
+
+## ZTEAM Homepage Design Rules
+
+- Homepage sections must feel continuous and full-bleed across the viewport.
+- Avoid boxed stage layouts, split-card hero compositions, or visibly separated section containers.
+- Navigation must maintain clear contrast against the hero background and remain visually legible at first glance.
+- Team and project showcase sections should prioritize immersion, motion rhythm, and spatial breathing room over dense information stacking.
+- Avoid decorative UI that interrupts scene continuity, including heavy borders, nested cards, and obvious panel framing.
+- New motion work must preserve first-screen clarity: transition blur belongs between sections, not on the initial resting hero state.
 
 <!-- CODEGRAPH_END -->

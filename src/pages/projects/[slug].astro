@@ -1,146 +1,334 @@
 ---
+import { projects } from '@/data/project-details';
+import SiteFooter from '@/components/astro/site-footer/index.astro';
 import BaseLayout from '@/layouts/base-layout.astro';
+import '@/styles/project-detail.css';
 import { withBase } from '@/utils/url';
 
 export function getStaticPaths() {
-  const projects = [
-    {
-      slug: 'ai-knowledge-base',
-      title: 'AI 知识库',
-      label: 'Knowledge memory',
-      description: '项目详情页正在整理中。这里之后会承接知识库的资料摄取、语义检索、引用溯源和落地案例。',
-    },
-    {
-      slug: 'ai-digital-human',
-      title: 'AI 数字人',
-      label: 'Digital persona',
-      description: '项目详情页正在整理中。这里之后会展示数字人的人格脚本、语音视频、知识接入和服务流程。',
-    },
-    {
-      slug: 'zelpis-framework',
-      title: 'Zelpis 框架',
-      label: 'Agent framework',
-      description: '项目详情页正在整理中。这里之后会展开 Agent runtime、Memory、Tool calling 和评测部署能力。',
-    },
-    {
-      slug: 'ai-website',
-      title: 'AI 官网',
-      label: 'AI web presence',
-      description: '项目详情页正在整理中。这里之后会记录官网的信息架构、视觉系统、动效方案和 Astro 实现。',
-    },
-  ];
-
-  return projects.map((project) => ({
+  return projects.map((project, index) => ({
     params: { slug: project.slug },
-    props: { project },
+    props: {
+      project,
+      nextProject: projects[(index + 1) % projects.length],
+    },
   }));
 }
 
-const { project } = Astro.props;
+const { project, nextProject } = Astro.props;
+const evidence = project.evidence[0]!;
+const heroCover = withBase(project.cover);
 ---
 
-<BaseLayout title={`${project.title} | ZTEAM`} description={project.description} hideDefaultNav>
-  <main class="project-placeholder">
-    <a class="placeholder-brand" href={withBase('/')} aria-label="Back to ZTEAM home">ZTEAM</a>
-    <section class="placeholder-panel" aria-labelledby="project-placeholder-title">
-      <p class="placeholder-label">{project.label}</p>
-      <h1 id="project-placeholder-title">{project.title}</h1>
-      <p>{project.description}</p>
-      <a class="placeholder-link" href={withBase('/#product')}>返回项目索引</a>
+<BaseLayout title={`${project.title} | ZTEAM`} description={project.description} lang="zh-CN" hideDefaultNav>
+  <main class={`project-detail project-detail--${project.visual}`}>
+    <nav class="project-detail-nav" aria-label="产品系统导航">
+      <a class="project-detail-brand" href={withBase('/')}>ZTEAM</a>
+      <div class="project-detail-nav-links">
+        <a href={withBase('/#product')}>产品系统</a>
+        <a href={withBase('/field-notes/')}>Field Notes</a>
+        <a href={withBase('/#contact')}>联系</a>
+      </div>
+    </nav>
+
+    <section class="project-detail-hero" aria-labelledby="project-title">
+      <div class="project-detail-hero-copy">
+        <p class="detail-kicker" lang="en">{project.kicker}</p>
+        <h1 id="project-title">{project.title}</h1>
+        <p class="detail-subtitle">{project.subtitle}</p>
+        <dl class="detail-hero-meta">
+          <div>
+            <dt>当前阶段</dt>
+            <dd>{project.status}</dd>
+          </div>
+          <div>
+            <dt>最后确认</dt>
+            <dd lang="en">{project.updatedAt}</dd>
+          </div>
+        </dl>
+        <ul class="detail-tags" aria-label={`${project.title} key capabilities`}>
+          {project.tags.map((tag) => <li>{tag}</li>)}
+        </ul>
+      </div>
+
+      <figure class="project-detail-cover" aria-hidden="true">
+        <div class="project-detail-cover-frame">
+          <img src={heroCover} alt="" width="720" height="720" decoding="async" fetchpriority="high" />
+        </div>
+        <figcaption lang="en">Homepage cover / continued</figcaption>
+      </figure>
+    </section>
+
+    <section class={`detail-evidence detail-evidence--${project.visual}`} aria-labelledby="evidence-title">
+      <div class="detail-evidence-heading">
+        <p class="detail-kicker" lang="en">{evidence.label}</p>
+        <h2 id="evidence-title">{evidence.title}</h2>
+        <p>{evidence.description}</p>
+      </div>
+
+      <div class="detail-evidence-grid">
+        <figure class="evidence-surface" aria-labelledby="evidence-caption">
+          <div class="evidence-surface-bar" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <strong lang="en">ZTEAM / {evidence.version}</strong>
+          </div>
+
+          {
+            project.visual === 'knowledge' && (
+              <div class="evidence-workbench evidence-workbench--knowledge">
+                <div class="knowledge-source-list">
+                  <p lang="en">SOURCES / EXAMPLE</p>
+                  <ol>
+                    <li>
+                      <>
+                        <span>01</span>
+                        <strong>项目简报</strong>
+                        <small>来源记录</small>
+                      </>
+                    </li>
+                    <li>
+                      <>
+                        <span>02</span>
+                        <strong>流程说明</strong>
+                        <small>版本标记</small>
+                      </>
+                    </li>
+                    <li>
+                      <>
+                        <span>03</span>
+                        <strong>修订纪要</strong>
+                        <small>责任待定</small>
+                      </>
+                    </li>
+                  </ol>
+                </div>
+                <div class="knowledge-answer-path">
+                  <div class="prototype-query">
+                    <p lang="en">QUESTION / SAMPLE</p>
+                    <strong>如何定位一条可更新的团队规则？</strong>
+                  </div>
+                  <div class="prototype-answer">
+                    <p lang="en">ANSWER / CITED DRAFT</p>
+                    <strong>先确认规则版本，再回到它的资料来源与修订责任。</strong>
+                    <ul aria-label="引用示例">
+                      <li>
+                        <span>[01]</span> 项目简报 / 资料范围
+                      </li>
+                      <li>
+                        <span>[03]</span> 修订纪要 / 更新节点
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )
+          }
+
+          {
+            project.visual === 'avatar' && (
+              <div class="evidence-workbench evidence-workbench--avatar">
+                <div class="persona-script">
+                  <p lang="en">PERSONA SCRIPT / SAMPLE</p>
+                  <strong>“我会根据已确认的资料说明范围；遇到不确定内容，会明确交给团队继续处理。”</strong>
+                </div>
+                <div class="persona-turns" aria-label="对话边界样本">
+                  <p class="persona-turn">
+                    <span>来访者</span>可以直接确认合作费用吗？
+                  </p>
+                  <p class="persona-turn persona-turn--system">
+                    <span>系统</span>该信息不在当前回答范围内，我会把问题转交给负责同事。
+                  </p>
+                </div>
+                <div class="persona-handoff">
+                  <span lang="en">HANDOFF RULE</span>
+                  <strong>信息超出已确认资料或涉及承诺时，停止生成并转人工。</strong>
+                </div>
+              </div>
+            )
+          }
+
+          {
+            project.visual === 'runtime' && (
+              <div class="evidence-workbench evidence-workbench--runtime">
+                <div class="runtime-trace">
+                  <p lang="en">EXECUTION TRACE / SAMPLE RUN</p>
+                  <ol>
+                    <li>
+                      <>
+                        <span>01</span>
+                        <strong>输入装配</strong>
+                        <small>task: brief-review</small>
+                      </>
+                    </li>
+                    <li>
+                      <>
+                        <span>02</span>
+                        <strong>工具策略</strong>
+                        <small>tool: source-check</small>
+                      </>
+                    </li>
+                    <li>
+                      <>
+                        <span>03</span>
+                        <strong>结果确认</strong>
+                        <small>state: review-needed</small>
+                      </>
+                    </li>
+                  </ol>
+                </div>
+                <div class="runtime-eval">
+                  <p lang="en">EVAL / REPLAY NOTE</p>
+                  <strong>同一任务需要能看到为什么调用工具，以及下一次重放时哪里发生了差异。</strong>
+                  <span>非生产执行样本，未报告性能或稳定性指标。</span>
+                </div>
+              </div>
+            )
+          }
+
+          {
+            project.visual === 'website' && (
+              <div class="evidence-workbench evidence-workbench--website">
+                <div class="website-map" aria-label="页面叙事地图">
+                  <p lang="en">PAGE ORDER / CONTENT MAP</p>
+                  <ol>
+                    <li>
+                      <>
+                        <span>01</span>
+                        <strong>定位</strong>
+                        <small>先说明解决什么</small>
+                      </>
+                    </li>
+                    <li>
+                      <>
+                        <span>02</span>
+                        <strong>证据</strong>
+                        <small>展示可核对的工作</small>
+                      </>
+                    </li>
+                    <li>
+                      <>
+                        <span>03</span>
+                        <strong>联系</strong>
+                        <small>给出下一步入口</small>
+                      </>
+                    </li>
+                  </ol>
+                </div>
+                <div class="website-inventory">
+                  <p lang="en">COMPONENT INVENTORY</p>
+                  <div>
+                    <>
+                      <span>Hero</span>
+                      <span>Evidence</span>
+                      <span>System</span>
+                      <span>Contact</span>
+                    </>
+                  </div>
+                  <strong>每个组件都对应一个可维护的内容字段，而不是一次性装饰。</strong>
+                </div>
+              </div>
+            )
+          }
+
+          <figcaption id="evidence-caption">{project.scope}</figcaption>
+        </figure>
+
+        <div class="detail-evidence-notes">
+          <dl>
+            <div><dt>来源</dt><dd>{evidence.source}</dd></div>
+            <div><dt>验证范围</dt><dd>{evidence.scope}</dd></div>
+            <div><dt>版本</dt><dd lang="en">{evidence.version}</dd></div>
+            <div><dt>治理状态</dt><dd>{evidence.governance}</dd></div>
+          </dl>
+          <div class="evidence-path" aria-label="证据路径">
+            <p class="detail-kicker" lang="en">WORK NODE PATH</p>
+            <ol>
+              {
+                evidence.nodes.map((node, index) => (
+                  <li>
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    {node}
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+          <p class="evidence-validation"><strong>验证动作：</strong>{evidence.validation}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-system" aria-labelledby="system-title">
+      <p class="detail-kicker" lang="en">SYSTEM / DESIGN DECISIONS</p>
+      <div class="detail-section-heading">
+        <h2 id="system-title">{project.systemTitle}</h2>
+        <p>{project.systemIntro}</p>
+      </div>
+      <div class="detail-system-track" aria-label={`${project.title} system layers`}>
+        {
+          project.systemItems.map((item, index) => (
+            <div class="detail-system-item">
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <strong>{item}</strong>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="detail-modules" aria-label={`${project.title} 设计判断`}>
+      {
+        project.modules.map((item) => (
+          <article class="detail-module">
+            <p class="detail-kicker" lang="en">
+              {item.eyebrow}
+            </p>
+            <h2>{item.title}</h2>
+            <p>{item.body}</p>
+            <ul class="detail-module-tags">
+              {item.tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </section>
+
+    <section class="detail-flow" aria-labelledby="flow-title">
+      <div>
+        <p class="detail-kicker" lang="en">FLOW / VALIDATION PATH</p>
+        <h2 id="flow-title">{project.flowTitle}</h2>
+      </div>
+      <ol class="detail-flow-list">
+        {project.flowSteps.map((step) => <li>{step}</li>)}
+      </ol>
+    </section>
+
+    <section class="detail-milestone" aria-labelledby="milestone-title">
+      <p class="detail-kicker" lang="en">NEXT VALIDATION / COLLABORATION</p>
+      <div class="detail-section-heading">
+        <h2 id="milestone-title">{project.nextMilestone.title}</h2>
+        <div class="detail-milestone-content">
+          <p>{project.nextMilestone.body}</p>
+          <ol class="detail-milestone-list">
+            {project.nextMilestone.checkpoints.map((item) => <li>{item}</li>)}
+          </ol>
+          <a class="detail-contact-link" href="mailto:hello@zteam.ai?subject=Product%20system%20conversation">
+            发起产品系统对话 <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-next" aria-label="下一个产品系统">
+      <a href={withBase('/#product')}>返回产品系统索引</a>
+      <a href={withBase(`/projects/${nextProject.slug}/`)}>
+        <span lang="en">Next system</span>
+        <strong>{nextProject.title}</strong>
+      </a>
     </section>
   </main>
+
+  <SiteFooter />
 </BaseLayout>
-
-<style>
-  :global(body) {
-    margin: 0;
-    min-height: 100vh;
-    background:
-      radial-gradient(ellipse at 12% 22%, rgba(241, 218, 162, 0.26), transparent 36%),
-      radial-gradient(ellipse at 88% 24%, rgba(190, 214, 213, 0.24), transparent 34%),
-      linear-gradient(180deg, #fbf5ea 0%, #f3eadc 100%);
-    color: #141415;
-    font-family: 'Instrument Sans', 'Segoe UI', sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .project-placeholder {
-    min-height: 100vh;
-    padding: 28px clamp(20px, 5vw, 72px);
-    display: grid;
-    align-content: center;
-    gap: clamp(72px, 12vh, 128px);
-  }
-
-  .placeholder-brand {
-    position: fixed;
-    left: clamp(20px, 5vw, 72px);
-    top: 28px;
-    font-size: 1.5rem;
-    font-weight: 650;
-    letter-spacing: 0;
-    text-decoration: none;
-    color: rgba(23, 20, 18, 0.94);
-  }
-
-  .placeholder-panel {
-    width: min(760px, 100%);
-    margin: 0 auto;
-  }
-
-  .placeholder-label {
-    margin: 0 0 22px;
-    font-size: 0.82rem;
-    line-height: 1.3;
-    color: rgba(78, 70, 58, 0.68);
-  }
-
-  h1 {
-    margin: 0;
-    font-family: Georgia, 'Times New Roman', 'Noto Serif SC', 'Songti SC', serif;
-    font-size: clamp(4rem, 10vw, 8.6rem);
-    font-weight: 500;
-    line-height: 0.94;
-    letter-spacing: 0;
-  }
-
-  .placeholder-panel > p:last-of-type {
-    max-width: 620px;
-    margin: clamp(28px, 5vw, 52px) 0 0;
-    font-family: Georgia, 'Times New Roman', 'Noto Serif SC', 'Songti SC', serif;
-    font-size: clamp(1.18rem, 2.1vw, 1.72rem);
-    line-height: 1.42;
-    color: rgba(62, 54, 43, 0.78);
-  }
-
-  .placeholder-link {
-    width: fit-content;
-    min-height: 42px;
-    margin-top: 32px;
-    padding: 0 20px;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(245, 232, 205, 0.82);
-    box-shadow:
-      0 14px 30px rgba(94, 76, 48, 0.06),
-      0 1px 0 rgba(255, 255, 255, 0.72) inset;
-    color: rgba(45, 40, 33, 0.86);
-    font-size: 0.92rem;
-    font-weight: 650;
-    text-decoration: none;
-    transition:
-      background-color 240ms ease,
-      color 240ms ease,
-      transform 240ms ease;
-  }
-
-  .placeholder-link:hover,
-  .placeholder-link:focus-visible {
-    background: rgba(29, 25, 21, 0.94);
-    color: rgba(255, 250, 236, 0.98);
-    outline: 0;
-    transform: translate3d(0, -1px, 0);
-  }
-</style>
