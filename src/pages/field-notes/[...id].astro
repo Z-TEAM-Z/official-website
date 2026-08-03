@@ -70,21 +70,21 @@ const resultPreviewDescription =
   note.data.resultPreview?.description ?? '将它作为完成检查，再把这套方法放进自己的项目。';
 ---
 
-<BaseLayout title={`${note.data.title} | 观察笔记`} description={note.data.description} hideDefaultNav lang="zh-CN">
+<BaseLayout title={`${note.data.title} | 笔记`} description={note.data.description} hideDefaultNav lang="zh-CN">
   <div
     class="field-note-detail-page"
     data-accent={topicMeta.accent}
     data-layout={layoutKey}
     data-hero-style={note.data.heroStyle ?? 'title-only'}
   >
-    <header class="field-note-detail-header" aria-label="观察笔记导航">
+    <header class="field-note-detail-header" aria-label="笔记导航">
       <div class="field-note-detail-header-shell">
         <a class="field-note-detail-brand" href={withBase('/')} aria-label="ZTEAM 首页"> ZTEAM </a>
 
         <nav class="field-note-detail-nav" aria-label="主导航">
           <a href={withBase('/')}>首页</a>
           <a href={withBase('/#product')}>产品</a>
-          <a href={withBase('/field-notes/')}>观察笔记</a>
+          <a href={withBase('/field-notes/')}>笔记</a>
         </nav>
       </div>
     </header>

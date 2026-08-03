@@ -24,13 +24,12 @@ const year = new Date().getFullYear();
     <div>
       <h2>产品</h2>
       <a href={withBase('/#product')}>产品概览</a>
-      <a href={withBase('/field-notes/')}>观察笔记</a>
     </div>
     <div>
       <h2>团队</h2>
       <a href={withBase('/contact/')} aria-current={activePage === 'contact' ? 'page' : undefined}>联系</a>
-      <a href={withBase('/field-notes/')}>观察笔记</a>
-      <a href={withBase('/#team')}>团队</a>
+      <a href={withBase('/field-notes/')}>笔记</a>
+      <a href={withBase('/team-detail/')}>团队</a>
     </div>
     <div>
       <h2>联系</h2>

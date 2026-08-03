@@ -1,5 +1,6 @@
 ---
 import TeamDirectoryDemo from '@/components/vue/team-directory-demo/index.vue';
+import SiteFooter from '@/components/astro/site-footer/index.astro';
 import { directoryDemoMembers } from '@/data/team-directory-demo';
 import BaseLayout from '@/layouts/base-layout.astro';
 import '@/styles/team-directory-transition.css';
@@ -19,4 +20,5 @@ import { withBase } from '@/utils/url';
     members={directoryDemoMembers}
     client:load
   />
+  <SiteFooter />
 </BaseLayout>

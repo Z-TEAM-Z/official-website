@@ -278,13 +278,55 @@ a {
   content: '';
   position: absolute;
   z-index: 0;
-  inset: -110px -36px -40px;
+  inset: -110px -36px 0;
   background:
     radial-gradient(ellipse at 4% 70%, rgba(238, 218, 171, 0.1), transparent 39%),
     radial-gradient(ellipse at 96% 28%, rgba(215, 226, 200, 0.1), transparent 34%),
     radial-gradient(ellipse at 18% 100%, rgba(196, 215, 222, 0.1), transparent 28%),
     linear-gradient(180deg, rgba(251, 246, 237, 0.98) 0%, rgba(248, 241, 230, 0.94) 56%, rgba(246, 237, 223, 0.84) 100%);
   pointer-events: none;
+}
+
+.hero-light-rays {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 105% -16%, rgba(255, 251, 235, 0.66), transparent 49%),
+    linear-gradient(132deg, transparent 22%, rgba(255, 252, 241, 0.12) 38%, rgba(255, 255, 255, 0.56) 49%, transparent 64%),
+    linear-gradient(125deg, transparent 43%, rgba(255, 231, 180, 0.18) 58%, transparent 72%);
+}
+
+.hero-light-rays::before {
+  content: '';
+  position: absolute;
+  inset: -18% -14%;
+  background:
+    linear-gradient(130deg, transparent 32%, rgba(255, 255, 255, 0.42) 48%, transparent 61%),
+    linear-gradient(121deg, transparent 48%, rgba(255, 235, 193, 0.2) 61%, transparent 75%);
+  opacity: 0.72;
+  transform: translate3d(0, 0, 0);
+}
+
+.hero-light-rays canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.hero-light-rays.is-ready::before {
+  opacity: 0;
+}
+
+.hero-light-rays.is-ready canvas {
+  opacity: 1;
 }
 
 .hero-field {
@@ -299,7 +341,7 @@ a {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  opacity: 0.56;
+  opacity: 0;
   border-radius: 0;
   border: 0;
   background: transparent;
@@ -373,9 +415,7 @@ a {
 }
 
 .flow,
-.lattice,
-.hero-contour,
-.hero-registration {
+.lattice {
   position: absolute;
   transform: translate3d(0, 0, 0);
   will-change: transform;
@@ -513,51 +553,6 @@ a {
     radial-gradient(circle at 66% 45%, var(--mesh-dot) 0 2px, transparent 2.6px),
     radial-gradient(circle at 28% 74%, rgba(255, 255, 255, 0.82) 0 1.7px, transparent 2.4px);
   mix-blend-mode: screen;
-}
-
-.hero-contour {
-  overflow: visible;
-  fill: none;
-  opacity: 0.58;
-  will-change: auto;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.15;
-  vector-effect: non-scaling-stroke;
-}
-
-.hero-contour--north {
-  right: -7%;
-  top: 3%;
-  width: min(52vw, 720px);
-  color: rgba(98, 138, 153, 0.58);
-  mask-image: radial-gradient(ellipse at 56% 44%, #000 0%, rgba(0, 0, 0, 0.82) 46%, transparent 82%);
-}
-
-.hero-contour--south {
-  bottom: -8%;
-  left: -11%;
-  width: min(52vw, 640px);
-  color: rgba(169, 126, 74, 0.5);
-  mask-image: radial-gradient(ellipse at 46% 54%, #000 0%, rgba(0, 0, 0, 0.76) 48%, transparent 84%);
-}
-
-.hero-contour path {
-  stroke: currentColor;
-}
-
-.hero-registration {
-  right: 5.4%;
-  bottom: 15%;
-  width: clamp(150px, 14vw, 230px);
-  aspect-ratio: 1;
-  opacity: 0.54;
-  background-image:
-    radial-gradient(circle at 50% 50%, rgba(75, 113, 128, 0.58) 0 1px, transparent 1.7px),
-    repeating-radial-gradient(circle at 50% 50%, transparent 0 22px, rgba(104, 137, 149, 0.22) 23px 24px),
-    linear-gradient(90deg, transparent 49.65%, rgba(104, 137, 149, 0.26) 49.8% 50.2%, transparent 50.35%),
-    linear-gradient(transparent 49.65%, rgba(104, 137, 149, 0.26) 49.8% 50.2%, transparent 50.35%);
-  mask-image: radial-gradient(circle at center, #000 0 56%, rgba(0, 0, 0, 0.6) 73%, transparent 100%);
 }
 
 .mist-visual {
@@ -746,11 +741,6 @@ a {
 
 .field-surface.is-webgl-ready .lattice {
   opacity: 0.08;
-}
-
-.field-surface.is-webgl-ready .hero-contour,
-.field-surface.is-webgl-ready .hero-registration {
-  opacity: 0.24;
 }
 
 .field-surface.is-webgl-ready .grain {
@@ -962,11 +952,25 @@ h1 span {
       rgba(255, 250, 236, 0.72) 0%,
       rgba(255, 250, 236, 0.26) 46%,
       rgba(255, 250, 236, 0) 78%
-    );
+  );
   filter: blur(58px);
   opacity: var(--handoff-fog-opacity);
   pointer-events: none;
   transform: translate3d(0, 0, 0);
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.16) 16%,
+    rgba(0, 0, 0, 0.72) 34%,
+    #000 54%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.16) 16%,
+    rgba(0, 0, 0, 0.72) 34%,
+    #000 54%
+  );
 }
 
 .project-pinned {
@@ -2485,7 +2489,8 @@ h1 span {
   z-index: 60;
   background:
     radial-gradient(ellipse at 12% 28%, rgba(244, 219, 162, 0.46), transparent 42%),
-    radial-gradient(ellipse at 88% 32%, rgba(197, 216, 221, 0.38), transparent 44%), #f8f2e7;
+    radial-gradient(ellipse at 88% 32%, rgba(197, 216, 221, 0.38), transparent 44%),
+    #f8f2e7;
   opacity: 0;
   pointer-events: none;
   transition: opacity 180ms cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -2836,6 +2841,7 @@ html.is-team-directory-leaving .team-directory-transition-curtain {
     box-shadow: 0 20px 40px rgba(145, 124, 89, 0.12);
     background: rgba(253, 249, 241, 0.96);
   }
+
 }
 
 @media (max-width: 1120px) {
@@ -2903,6 +2909,14 @@ html.is-team-directory-leaving .team-directory-transition-curtain {
 }
 
 @media (max-width: 820px) {
+  .hero-light-rays canvas {
+    display: none;
+  }
+
+  .cursor-cloud {
+    display: none;
+  }
+
   .site-header {
     width: min(1460px, calc(100vw - 20px));
     margin-top: 16px;
@@ -3787,6 +3801,10 @@ html.is-team-directory-leaving .team-directory-transition-curtain {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-light-rays canvas {
+    display: none;
+  }
+
   .home-intro {
     display: none !important;
   }
@@ -3810,8 +3828,6 @@ html.is-team-directory-leaving .team-directory-transition-curtain {
 
   .flow,
   .lattice,
-  .hero-contour,
-  .hero-registration,
   .mist,
   .mist-visual,
   .cursor-cloud,

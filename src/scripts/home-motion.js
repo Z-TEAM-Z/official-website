@@ -6,6 +6,7 @@ import { buildPhilosophyMotion } from './home-motion-philosophy.js';
 import { buildTeamMotion, primeTeamMotion } from './home-motion-team.js';
 import { bindSteadyNav } from './home-nav-motion.js';
 import { buildScrollTextReveal } from './home-scroll-text.js';
+import { initHeroLightRays } from './home-light-rays.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,13 +37,23 @@ const modelEntryMetaItems = gsap.utils.toArray('.model-entry-tags li, .project-m
 const modelVisuals = gsap.utils.toArray('.model-entry-visual');
 const modelStackLayers = gsap.utils.toArray('.model-index-stack span');
 const reduceMotion = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
-const finePointer = globalThis.matchMedia('(hover: hover) and (pointer: fine)');
-const HERO_FIELD_RESTING_OPACITY = 0.56;
 let homeMotionInitializationQueued = false;
 let homeMotionInitialized = false;
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const alternatingProjectOffset = (index, distance) => (index % 2 === 0 ? -distance : distance);
+
+const restingPointerOpacity = (target, primary, secondary) => {
+  if (target === primary) {
+    return 0.46;
+  }
+
+  if (target === secondary) {
+    return 0.24;
+  }
+
+  return 1;
+};
 
 const restoreHero = () => {
   if (heroCopyShell) {
@@ -52,7 +63,7 @@ const restoreHero = () => {
     gsap.set(heroChapterCue, { y: 0, opacity: 1 });
   }
   if (fieldSurface) {
-    gsap.set(fieldSurface, { x: 0, y: 0, scale: 1, opacity: HERO_FIELD_RESTING_OPACITY });
+    gsap.set(fieldSurface, { x: 0, y: 0, scale: 1, opacity: 0 });
   }
   if (projectField) {
     gsap.set(projectField, { '--handoff-fog-opacity': 0 });
@@ -60,31 +71,33 @@ const restoreHero = () => {
 };
 
 const bindHeroPointer = () => {
-  if (!hero || !finePointer.matches || reduceMotion.matches) {
+  const canTrackPointer = globalThis.matchMedia('(hover: hover) and (pointer: fine)');
+
+  if (!hero || !canTrackPointer.matches || reduceMotion.matches) {
     return;
   }
 
-  const layers = gsap.utils.toArray(hero.querySelectorAll('[data-depth]'));
+  const layers = gsap.utils.toArray('[data-depth]');
   const primary = document.querySelector('.cursor-cloud--primary');
   const secondary = document.querySelector('.cursor-cloud--secondary');
   const heroCopy = document.querySelector('.hero-copy');
-  const quickTo = (target, property, duration) =>
-    target ? gsap.quickTo(target, property, { duration, ease: 'power3.out', overwrite: 'auto' }) : () => undefined;
-  const primaryX = quickTo(primary, 'x', 0.34);
-  const primaryY = quickTo(primary, 'y', 0.34);
-  const primaryScale = quickTo(primary, 'scale', 0.34);
-  const primaryOpacity = quickTo(primary, 'opacity', 0.34);
-  const secondaryX = quickTo(secondary, 'x', 0.48);
-  const secondaryY = quickTo(secondary, 'y', 0.48);
-  const secondaryScale = quickTo(secondary, 'scale', 0.48);
-  const secondaryOpacity = quickTo(secondary, 'opacity', 0.48);
-  const heroCopyX = quickTo(heroCopy, 'x', 0.46);
-  const heroCopyY = quickTo(heroCopy, 'y', 0.46);
-  const layerMotions = layers.map((layer) => ({
+  const layerSetters = layers.map((layer) => ({
     depth: Number(layer.dataset.depth || '1'),
-    x: quickTo(layer, 'x', 0.72),
-    y: quickTo(layer, 'y', 0.72),
+    x: gsap.quickTo(layer, 'x', { duration: 0.72, ease: 'power3.out' }),
+    y: gsap.quickTo(layer, 'y', { duration: 0.72, ease: 'power3.out' }),
   }));
+  const primaryX = primary ? gsap.quickTo(primary, 'x', { duration: 0.34, ease: 'power3.out' }) : null;
+  const primaryY = primary ? gsap.quickTo(primary, 'y', { duration: 0.34, ease: 'power3.out' }) : null;
+  const primaryScale = primary ? gsap.quickTo(primary, 'scale', { duration: 0.34, ease: 'power3.out' }) : null;
+  const primaryOpacity = primary ? gsap.quickTo(primary, 'opacity', { duration: 0.34, ease: 'power3.out' }) : null;
+  const secondaryX = secondary ? gsap.quickTo(secondary, 'x', { duration: 0.48, ease: 'power3.out' }) : null;
+  const secondaryY = secondary ? gsap.quickTo(secondary, 'y', { duration: 0.48, ease: 'power3.out' }) : null;
+  const secondaryScale = secondary ? gsap.quickTo(secondary, 'scale', { duration: 0.48, ease: 'power3.out' }) : null;
+  const secondaryOpacity = secondary
+    ? gsap.quickTo(secondary, 'opacity', { duration: 0.48, ease: 'power3.out' })
+    : null;
+  const heroCopyX = heroCopy ? gsap.quickTo(heroCopy, 'x', { duration: 0.46, ease: 'power3.out' }) : null;
+  const heroCopyY = heroCopy ? gsap.quickTo(heroCopy, 'y', { duration: 0.46, ease: 'power3.out' }) : null;
 
   hero.addEventListener('pointermove', (event) => {
     const bounds = hero.getBoundingClientRect();
@@ -93,39 +106,32 @@ const bindHeroPointer = () => {
     const nx = localX / bounds.width - 0.5;
     const ny = localY / bounds.height - 0.42;
 
-    primaryX(localX);
-    primaryY(localY);
-    primaryScale(1.04);
-    primaryOpacity(0.72);
-    secondaryX(localX + 26);
-    secondaryY(localY - 12);
-    secondaryScale(1.08);
-    secondaryOpacity(0.38);
-    heroCopyX(nx * 8);
-    heroCopyY(ny * 6);
+    primaryX?.(localX);
+    primaryY?.(localY);
+    primaryScale?.(1.04);
+    primaryOpacity?.(0.72);
+    secondaryX?.(localX + 26);
+    secondaryY?.(localY - 12);
+    secondaryScale?.(1.08);
+    secondaryOpacity?.(0.38);
+    heroCopyX?.(nx * 8);
+    heroCopyY?.(ny * 6);
 
-    for (const layer of layerMotions) {
+    for (const layer of layerSetters) {
       layer.x(nx * 34 * layer.depth);
       layer.y(ny * 20 * layer.depth);
     }
   });
 
   hero.addEventListener('pointerleave', () => {
-    primaryX(0);
-    primaryY(0);
-    primaryScale(1);
-    primaryOpacity(0.48);
-    secondaryX(0);
-    secondaryY(0);
-    secondaryScale(1);
-    secondaryOpacity(0.34);
-    heroCopyX(0);
-    heroCopyY(0);
-
-    for (const layer of layerMotions) {
-      layer.x(0);
-      layer.y(0);
-    }
+    gsap.to([primary, secondary, heroCopy, ...layers].filter(Boolean), {
+      x: 0,
+      y: 0,
+      scale: 1,
+      opacity: (_index, target) => restingPointerOpacity(target, primary, secondary),
+      duration: 0.72,
+      ease: 'power3.out',
+    });
   });
 };
 
@@ -316,6 +322,7 @@ const initializeHomeMotion = () => {
   }
 
   homeMotionInitialized = true;
+  initHeroLightRays();
   bindHeroPointer();
   bindProjectEntryHover();
   buildScrollMotion();
