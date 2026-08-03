@@ -1,0 +1,878 @@
+<script lang="ts">
+import { computed, defineComponent, onBeforeUnmount, onMounted, ref } from 'vue';
+import type { PropType } from 'vue';
+
+interface DirectoryMember {
+  capability: string;
+  focus: string[];
+  id: string;
+  image: string;
+  location: string;
+  name: string;
+  profile: string;
+  role: string;
+  status: '核心成员' | '顾问' | '合作伙伴';
+}
+
+interface FilterGroup {
+  id: 'capability' | 'status' | 'location';
+  label: string;
+}
+
+const filterGroups: FilterGroup[] = [
+  {
+    id: 'capability',
+    label: '能力方向',
+  },
+  {
+    id: 'status',
+    label: '成员类型',
+  },
+  {
+    id: 'location',
+    label: '所在地',
+  },
+];
+
+const collator = new Intl.Collator('zh-Hans-CN');
+
+const getUniqueValues = (members: DirectoryMember[], key: FilterGroup['id']) =>
+  Array.from(new Set(members.map((member) => member[key]))).sort((left, right) => collator.compare(left, right));
+
+export default defineComponent({
+  name: 'TeamDirectoryDemo',
+  props: {
+    contactHref: {
+      required: true,
+      type: String,
+    },
+    fieldNotesHref: {
+      required: true,
+      type: String,
+    },
+    homeHref: {
+      required: true,
+      type: String,
+    },
+    members: {
+      required: true,
+      type: Array as PropType<DirectoryMember[]>,
+    },
+    productHref: {
+      required: true,
+      type: String,
+    },
+  },
+  setup(props) {
+    const query = ref('');
+    const selectedCapabilities = ref<string[]>([]);
+    const selectedLocations = ref<string[]>([]);
+    const selectedStatuses = ref<string[]>([]);
+    const toolbarIsStuck = ref(false);
+    const toolbarSentinel = ref<HTMLElement | null>(null);
+    const visibleLimit = ref(12);
+    let toolbarObserver: IntersectionObserver | undefined;
+
+    const selectedMap = {
+      capability: selectedCapabilities,
+      location: selectedLocations,
+      status: selectedStatuses,
+    };
+
+    const filterOptions = computed(() =>
+      filterGroups.map((group) => ({
+        ...group,
+        options: getUniqueValues(props.members, group.id).map((value) => ({
+          count: props.members.filter((member) => member[group.id] === value).length,
+          value,
+        })),
+      })),
+    );
+
+    const activeFilterCount = computed(
+      () => selectedCapabilities.value.length + selectedLocations.value.length + selectedStatuses.value.length,
+    );
+
+    const filteredMembers = computed(() => {
+      const normalizedQuery = query.value.trim().toLowerCase();
+
+      return props.members.filter((member) => {
+        const matchesQuery =
+          normalizedQuery.length === 0 ||
+          [member.name, member.role, member.capability, member.location, member.status, ...member.focus]
+            .join(' ')
+            .toLowerCase()
+            .includes(normalizedQuery);
+
+        const matchesCapability =
+          selectedCapabilities.value.length === 0 || selectedCapabilities.value.includes(member.capability);
+        const matchesLocation =
+          selectedLocations.value.length === 0 || selectedLocations.value.includes(member.location);
+        const matchesStatus = selectedStatuses.value.length === 0 || selectedStatuses.value.includes(member.status);
+
+        return matchesQuery && matchesCapability && matchesLocation && matchesStatus;
+      });
+    });
+
+    const visibleMembers = computed(() => filteredMembers.value.slice(0, visibleLimit.value));
+
+    const resultSummary = computed(() => {
+      if (filteredMembers.value.length === 0) {
+        return '未找到成员';
+      }
+
+      const visibleCount = Math.min(visibleLimit.value, filteredMembers.value.length);
+      return `显示 1–${visibleCount} / 共 ${filteredMembers.value.length} 名成员`;
+    });
+
+    const toggleFilter = (group: FilterGroup['id'], value: string) => {
+      const selected = selectedMap[group];
+      const index = selected.value.indexOf(value);
+
+      if (index >= 0) {
+        selected.value.splice(index, 1);
+      } else {
+        selected.value.push(value);
+      }
+
+      visibleLimit.value = 12;
+    };
+
+    const isSelected = (group: FilterGroup['id'], value: string) => selectedMap[group].value.includes(value);
+
+    const resetFilters = () => {
+      query.value = '';
+      selectedCapabilities.value = [];
+      selectedLocations.value = [];
+      selectedStatuses.value = [];
+      visibleLimit.value = 12;
+    };
+
+    const showMore = () => {
+      visibleLimit.value += 12;
+    };
+
+    onMounted(() => {
+      if (toolbarSentinel.value === null) {
+        return;
+      }
+
+      toolbarObserver = new IntersectionObserver(([entry]) => {
+        toolbarIsStuck.value = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      });
+      toolbarObserver.observe(toolbarSentinel.value);
+    });
+
+    onBeforeUnmount(() => {
+      toolbarObserver?.disconnect();
+    });
+
+    return {
+      activeFilterCount,
+      filterOptions,
+      filteredMembers,
+      isSelected,
+      query,
+      resetFilters,
+      resultSummary,
+      showMore,
+      toolbarIsStuck,
+      toolbarSentinel,
+      toggleFilter,
+      visibleLimit,
+      visibleMembers,
+    };
+  },
+});
+</script>
+
+<template>
+  <div class="people-directory">
+    <header class="people-directory__site-header" aria-label="主导航">
+      <div class="people-directory__site-header-shell">
+        <a class="people-directory__brand" :href="homeHref" aria-label="返回 ZTEAM 首页">ZTEAM</a>
+        <nav class="people-directory__main-nav" aria-label="主要导航">
+          <a :href="homeHref">首页</a>
+          <a :href="productHref">产品</a>
+          <a :href="fieldNotesHref">笔记</a>
+          <a :href="contactHref">联系</a>
+        </nav>
+      </div>
+    </header>
+
+    <main aria-labelledby="people-directory-title">
+      <h1 id="people-directory-title" class="people-directory__sr-only">团队名录</h1>
+      <div ref="toolbarSentinel" class="people-directory__toolbar-sentinel" aria-hidden="true"></div>
+
+      <section class="people-directory__toolbar" :class="{ 'is-stuck': toolbarIsStuck }" aria-label="成员搜索">
+        <label class="people-directory__search">
+          <!-- <span>搜索成员</span> -->
+          <input v-model="query" autocomplete="off" placeholder="试试“策略”、“上海”、“动态”或“顾问”..." type="search" />
+        </label>
+
+        <div class="people-directory__stats" aria-live="polite">
+          <strong>{{ resultSummary }}</strong>
+          <span>已启用 {{ activeFilterCount }} 项筛选</span>
+        </div>
+      </section>
+
+      <section class="people-directory__content">
+        <aside class="people-directory__filters" aria-label="筛选成员">
+          <div class="people-directory__filter-heading">
+            <h2>按条件筛选</h2>
+            <button type="button" @click="resetFilters">重置</button>
+          </div>
+
+          <fieldset v-for="group in filterOptions" :key="group.id" class="people-directory__filter-group">
+            <legend>{{ group.label }}</legend>
+            <label v-for="option in group.options" :key="option.value" class="people-directory__check">
+              <input
+                :checked="isSelected(group.id, option.value)"
+                type="checkbox"
+                @change="toggleFilter(group.id, option.value)"
+              />
+              <span>{{ option.value }}</span>
+              <small>{{ option.count }}</small>
+            </label>
+          </fieldset>
+        </aside>
+
+        <div class="people-directory__results">
+          <div v-if="visibleMembers.length > 0" class="people-directory__grid" aria-live="polite">
+            <article v-for="member in visibleMembers" :key="member.id" class="people-card">
+              <div class="people-card__image" aria-hidden="true">
+                <img alt="" :src="member.image" loading="lazy" decoding="async" />
+              </div>
+
+              <div class="people-card__body">
+                <div>
+                  <p class="people-card__meta">{{ member.capability }} / {{ member.status }}</p>
+                  <h3>
+                    <a :href="member.profile">{{ member.name }}</a>
+                  </h3>
+                  <p>{{ member.role }}</p>
+                </div>
+
+                <div class="people-card__footer">
+                  <span>{{ member.location }}</span>
+                  <ul>
+                    <li v-for="focus in member.focus.slice(0, 2)" :key="focus">{{ focus }}</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div v-else class="people-directory__empty" role="status">
+            <h2>未找到成员</h2>
+            <p>调整搜索条件或清除筛选，回到完整成员名录。</p>
+            <button type="button" @click="resetFilters">清除筛选</button>
+          </div>
+
+          <button
+            v-if="visibleLimit < filteredMembers.length"
+            class="people-directory__more"
+            type="button"
+            @click="showMore"
+          >
+            加载更多成员
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+</template>
+
+<style scoped>
+:global(html) {
+  background: #f8f2e7;
+}
+
+:global(body) {
+  margin: 0;
+}
+
+.people-directory,
+.people-directory *,
+.people-directory *::before,
+.people-directory *::after {
+  box-sizing: border-box;
+}
+
+.people-directory {
+  --directory-paper: #f8f2e7;
+  --directory-surface: rgba(255, 251, 243, 0.78);
+  --directory-surface-strong: rgba(255, 252, 246, 0.94);
+  --directory-ink: #28231d;
+  --directory-muted: rgba(56, 49, 39, 0.72);
+  --directory-line: rgba(78, 64, 45, 0.2);
+  --directory-accent: #356e75;
+  --directory-warm: #b26c3f;
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  padding-top: 20px;
+  background:
+    radial-gradient(ellipse at 9% 16%, rgba(244, 219, 162, 0.48) 0%, rgba(244, 219, 162, 0) 34%),
+    radial-gradient(ellipse at 91% 24%, rgba(197, 216, 221, 0.48) 0%, rgba(197, 216, 221, 0) 37%),
+    linear-gradient(180deg, rgba(248, 242, 231, 0.98), rgba(249, 245, 237, 0.98) 56%, rgba(251, 247, 241, 0.98)),
+    var(--directory-paper);
+  color: var(--directory-ink);
+  font-family: 'Instrument Sans', 'Manrope', sans-serif;
+}
+
+.people-directory::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    radial-gradient(rgba(78, 63, 41, 0.11) 0.4px, transparent 0.4px),
+    radial-gradient(rgba(255, 255, 255, 0.48) 0.48px, transparent 0.48px);
+  background-position:
+    0 0,
+    14px 12px;
+  background-size:
+    20px 20px,
+    28px 28px;
+  content: '';
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.people-directory__site-header {
+  position: relative;
+  z-index: 5;
+  width: min(1460px, calc(100vw - 28px));
+  margin: 0 auto;
+  padding: 0 6px;
+}
+
+.people-directory__site-header-shell {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 96px);
+  min-height: 62px;
+  padding: 9px 28px 9px 22px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 248, 235, 0.5) 52%,
+    rgba(242, 229, 208, 0.34) 100%
+  );
+  box-shadow:
+    0 22px 54px rgba(86, 68, 44, 0.15),
+    0 10px 24px rgba(255, 255, 255, 0.22) inset,
+    0 1px 0 rgba(255, 255, 255, 0.86) inset;
+  backdrop-filter: blur(22px) saturate(126%) contrast(104%);
+  -webkit-backdrop-filter: blur(22px) saturate(126%) contrast(104%);
+}
+
+.people-directory__brand {
+  color: #171412;
+  font-size: 1.78rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+
+.people-directory__main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(22px, 3vw, 42px);
+  color: rgba(55, 47, 40, 0.96);
+  font-size: 1rem;
+}
+
+.people-directory__main-nav a {
+  min-height: 34px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.people-directory__main-nav a:hover,
+.people-directory__main-nav a:focus-visible {
+  color: rgba(26, 23, 20, 1);
+}
+
+.people-directory__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.people-directory__toolbar-sentinel {
+  height: 1px;
+  margin-bottom: -1px;
+}
+
+.people-directory__toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: end;
+  padding: 1rem clamp(1.1rem, 3.4vw, 3rem);
+  border-bottom: 1px solid var(--directory-line);
+  background: transparent;
+  box-shadow: none;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    backdrop-filter 180ms ease;
+}
+
+.people-directory__toolbar.is-stuck {
+  background: rgba(248, 242, 231, 0.88);
+  box-shadow: 0 10px 28px rgba(102, 80, 45, 0.05);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+}
+
+.people-directory__search {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 48rem;
+}
+
+.people-directory__search span {
+  color: var(--directory-muted);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.people-directory__search input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0 1rem;
+  border: 1px solid rgba(78, 64, 45, 0.3);
+  border-radius: 0.9rem;
+  background: rgba(255, 252, 246, 0.74);
+  box-shadow: 0 7px 16px rgba(91, 69, 37, 0.045);
+  color: var(--directory-ink);
+  font: inherit;
+  font-size: 1.02rem;
+}
+
+.people-directory__search input:focus {
+  border-color: var(--directory-accent);
+  outline: 2px solid rgba(53, 110, 117, 0.22);
+  outline-offset: 3px;
+}
+
+.people-directory__stats {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 12rem;
+  color: var(--directory-muted);
+  text-align: right;
+}
+
+.people-directory__stats strong {
+  color: var(--directory-ink);
+  font-size: 1rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.people-directory__stats span {
+  font-size: 0.82rem;
+}
+
+.people-directory__content {
+  display: grid;
+  grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.2vw, 3rem);
+  padding: clamp(1.4rem, 2.8vw, 2.4rem) clamp(1.1rem, 3.4vw, 3rem) 5rem;
+}
+
+.people-directory__filters {
+  position: sticky;
+  top: 6rem;
+  align-self: start;
+  padding-right: 1.25rem;
+  border-right: 1px solid var(--directory-line);
+}
+
+.people-directory__filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.people-directory__filter-heading h2 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', 'Noto Serif SC', 'Songti SC', serif;
+  font-size: 2.2rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.people-directory__filter-heading button,
+.people-directory__empty button,
+.people-directory__more {
+  border: 1px solid rgba(78, 64, 45, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 251, 243, 0.38);
+  color: var(--directory-ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.people-directory__more {
+  font-weight: 500;
+}
+
+.people-directory__filter-heading button {
+  min-height: 2.25rem;
+  padding: 0.46rem 0.78rem;
+  font-weight: 600;
+}
+
+.people-directory__filter-heading button:hover,
+.people-directory__filter-heading button:focus-visible,
+.people-directory__empty button:hover,
+.people-directory__empty button:focus-visible,
+.people-directory__more:hover,
+.people-directory__more:focus-visible {
+  border-color: var(--directory-accent);
+  color: var(--directory-accent);
+}
+
+.people-directory__filter-group {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 1.15rem 0;
+  border: 0;
+  border-top: 1px solid var(--directory-line);
+}
+
+.people-directory__filter-group legend {
+  margin-bottom: 0.72rem;
+  color: var(--directory-muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.people-directory__check {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr) auto;
+  gap: 0.58rem;
+  align-items: center;
+  color: var(--directory-ink);
+  cursor: pointer;
+  font-size: 0.92rem;
+}
+
+.people-directory__check input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--directory-accent);
+}
+
+.people-directory__check span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.people-directory__check small {
+  color: var(--directory-muted);
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.people-directory__results {
+  min-width: 0;
+}
+
+.people-directory__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.people-card {
+  display: grid;
+  grid-template-columns: minmax(6.4rem, 34%) minmax(0, 1fr);
+  min-height: 14.8rem;
+  border: 1px solid var(--directory-line);
+  background: var(--directory-surface);
+  box-shadow: 0 12px 28px rgba(85, 64, 32, 0.055);
+}
+
+.people-card__image {
+  position: relative;
+  min-height: 14.8rem;
+  overflow: hidden;
+  background: #ddd7ca;
+}
+
+.people-card__image img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.88) contrast(1.02);
+}
+
+.people-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 1rem;
+}
+
+.people-card__meta {
+  margin: 0 0 0.6rem;
+  color: var(--directory-accent);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.people-card h3 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', 'Noto Serif SC', 'Songti SC', serif;
+  font-size: clamp(1.65rem, 2.15vw, 2.25rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.people-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.people-card h3 a:hover,
+.people-card h3 a:focus-visible {
+  color: var(--directory-accent);
+}
+
+.people-card__body > div > p:not(.people-card__meta) {
+  margin: 0.55rem 0 0;
+  color: var(--directory-muted);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.people-card__footer {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.6rem;
+  color: var(--directory-muted);
+  font-size: 0.78rem;
+}
+
+.people-card__footer > span {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.people-card__footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.people-card__footer li {
+  max-width: 100%;
+  padding: 0.34rem 0.48rem;
+  border: 1px solid rgba(78, 64, 45, 0.16);
+  background: rgba(255, 249, 237, 0.52);
+  color: rgba(56, 49, 39, 0.76);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.people-directory__empty {
+  display: grid;
+  place-items: start;
+  gap: 0.8rem;
+  min-height: 22rem;
+  padding: 3rem;
+  border: 1px solid var(--directory-line);
+  background: var(--directory-surface);
+}
+
+.people-directory__empty h2 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', 'Noto Serif SC', 'Songti SC', serif;
+  font-size: 2.8rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.people-directory__empty p {
+  max-width: 28rem;
+  margin: 0;
+  color: var(--directory-muted);
+  line-height: 1.55;
+}
+
+.people-directory__empty button,
+.people-directory__more {
+  min-height: 2.8rem;
+  padding: 0 1rem;
+}
+
+.people-directory__more {
+  display: block;
+  margin: 1.4rem auto 0;
+  background: var(--directory-surface-strong);
+  box-shadow: 0 8px 18px rgba(91, 69, 37, 0.06);
+}
+
+@media (max-width: 74em) {
+  .people-directory__toolbar,
+  .people-directory__content {
+    grid-template-columns: 1fr;
+  }
+
+  .people-directory__filters {
+    position: relative;
+    top: auto;
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .people-directory__filter-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+  }
+
+  .people-directory__filter-group legend {
+    grid-column: 1 / -1;
+  }
+
+  .people-directory__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 46em) {
+  .people-directory {
+    max-width: 100vw;
+    padding-top: 16px;
+    overflow-x: clip;
+  }
+
+  .people-directory__site-header {
+    width: min(1460px, calc(100vw - 20px));
+    margin-top: 0;
+    padding: 0;
+  }
+
+  .people-directory__site-header-shell {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 13px;
+  }
+
+  .people-directory__main-nav {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 10px;
+  }
+
+  .people-directory__brand {
+    font-size: 1.52rem;
+  }
+
+  .people-directory__main-nav a {
+    min-height: 28px;
+    padding: 0 8px;
+    font-size: 0.82rem;
+  }
+
+  .people-directory__toolbar {
+    position: relative;
+  }
+
+  .people-directory__toolbar.is-stuck {
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .people-directory__toolbar > *,
+  .people-directory__filter-heading > * {
+    min-width: 0;
+  }
+
+  .people-directory__filter-heading {
+    flex-wrap: wrap;
+  }
+
+  .people-directory__filter-heading button {
+    margin-left: auto;
+  }
+
+  .people-directory__stats {
+    min-width: 0;
+    text-align: left;
+  }
+
+  .people-directory__filter-group,
+  .people-directory__grid,
+  .people-card {
+    grid-template-columns: 1fr;
+  }
+
+  .people-card {
+    min-height: 0;
+  }
+
+  .people-card__image {
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+
+  .people-card__body {
+    min-height: 12rem;
+  }
+}
+</style>
