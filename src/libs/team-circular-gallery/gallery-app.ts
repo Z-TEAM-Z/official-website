@@ -22,6 +22,7 @@ export class GalleryApp {
 
   private checkTimer = 0;
   private isDragging = false;
+  private isRendering = false;
   private medias: GalleryMedia[] = [];
   private pointerStart = 0;
   private raf = 0;
@@ -63,7 +64,7 @@ export class GalleryApp {
     this.onResize();
     this.createMedias();
     this.addEventListeners();
-    this.update();
+    this.setRenderingActive(true);
 
     globalThis.setTimeout(() => {
       this.container.dataset.ready = 'true';
@@ -71,11 +72,26 @@ export class GalleryApp {
   }
 
   public destroy(): void {
-    globalThis.cancelAnimationFrame(this.raf);
+    this.setRenderingActive(false);
     globalThis.clearTimeout(this.checkTimer);
     this.removeEventListeners();
     this.renderer.gl.canvas.remove();
     delete this.container.dataset.ready;
+  }
+
+  public setRenderingActive(active: boolean): void {
+    if (active === this.isRendering) {
+      return;
+    }
+
+    this.isRendering = active;
+
+    if (active) {
+      this.update();
+      return;
+    }
+
+    globalThis.cancelAnimationFrame(this.raf);
   }
 
   private addEventListeners(): void {
@@ -198,6 +214,10 @@ export class GalleryApp {
   }
 
   private update = (): void => {
+    if (!this.isRendering) {
+      return;
+    }
+
     this.scroll.current = lerp(this.scroll.current, this.scroll.target, this.scrollEase);
 
     const direction: ScrollDirection = this.scroll.current > this.scroll.last ? 'right' : 'left';

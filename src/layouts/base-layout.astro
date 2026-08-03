@@ -1,11 +1,15 @@
 ---
 import { withBase } from '@/utils/url';
+import homeSansFont from '@/assets/fonts/zteam-home-sans.woff2';
+import homeSerifFont from '@/assets/fonts/zteam-home-serif.woff2';
 
 interface Props {
   title?: string;
   description?: string;
   hideDefaultNav?: boolean;
   lang?: string;
+  loadRemoteFonts?: boolean;
+  preloadLocalFonts?: boolean;
 }
 
 const {
@@ -13,6 +17,8 @@ const {
   description = 'ZTEAM helps teams turn AI possibilities into clear product systems, interfaces, and tools people can actually use.',
   hideDefaultNav = false,
   lang = 'en',
+  loadRemoteFonts = true,
+  preloadLocalFonts = false,
 } = Astro.props;
 ---
 
@@ -25,12 +31,26 @@ const {
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="icon" href={withBase('/favicon.ico')} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
-      rel="stylesheet"
-    />
+    {
+      preloadLocalFonts && (
+        <>
+          <link rel="preload" href={homeSansFont} as="font" type="font/woff2" crossorigin />
+          <link rel="preload" href={homeSerifFont} as="font" type="font/woff2" crossorigin />
+        </>
+      )
+    }
+    {
+      loadRemoteFonts && (
+        <>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+          <link
+            href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
+            rel="stylesheet"
+          />
+        </>
+      )
+    }
     <title>{title}</title>
   </head>
   <body>

@@ -37,7 +37,7 @@ const teamArtwork = {
   sam: withBase('/assets/team/sam-color-v2.webp'),
 };
 
-const profileHref = withBase('/team-directory-demo/');
+const profileHref = withBase('/team-detail/');
 
 const rows: DirectoryDemoRow[] = [
   ['01', 'Aya Mori', '创意方向', 'AI 产品', '核心成员', '上海', 'portrait', '智能体工作流', '模型行为'],

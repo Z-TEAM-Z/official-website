@@ -14,7 +14,7 @@ export const homeIntroSignaturePaths: HomeIntroSignaturePath[] = [
   {
     name: 'z-stroke',
     width: 10,
-    duration: 0.34,
+    duration: 0.25,
     ease: 'power1.inOut',
     d: `
       M 90 150
@@ -33,7 +33,7 @@ export const homeIntroSignaturePaths: HomeIntroSignaturePath[] = [
   {
     name: 'e-stroke',
     width: 10,
-    duration: 0.12,
+    duration: 0.09,
     ease: 'sine.inOut',
     d: `
       M 220 235
@@ -47,7 +47,7 @@ export const homeIntroSignaturePaths: HomeIntroSignaturePath[] = [
   {
     name: 'a-stroke',
     width: 10,
-    duration: 0.1,
+    duration: 0.07,
     ease: 'sine.inOut',
     d: `
       M 264 226
@@ -61,7 +61,7 @@ export const homeIntroSignaturePaths: HomeIntroSignaturePath[] = [
   {
     name: 'm-stroke',
     width: 10,
-    duration: 0.14,
+    duration: 0.1,
     ease: 'power1.inOut',
     d: `
       M 315 190
@@ -78,7 +78,7 @@ export const homeIntroSignaturePaths: HomeIntroSignaturePath[] = [
   {
     name: 'cross-stroke',
     width: 10,
-    duration: 0.08,
+    duration: 0.06,
     ease: 'power2.out',
     d: 'M 184 140 C 201 137, 220 137, 235 135',
   },

@@ -73,7 +73,13 @@ const teamMembers = [
 ];
 ---
 
-<BaseLayout title="ZTEAM | 以人为本的 AI 产品系统" hideDefaultNav lang="zh-CN">
+<BaseLayout
+  title="ZTEAM | 以人为本的 AI 产品系统"
+  hideDefaultNav
+  lang="zh-CN"
+  loadRemoteFonts={false}
+  preloadLocalFonts={true}
+>
   <script is:inline>
     (() => {
       const root = document.documentElement;
@@ -131,7 +137,7 @@ const teamMembers = [
         capture: true,
         signal: skipController.signal,
       });
-      globalThis.setTimeout(clearIntro, 1800);
+      globalThis.setTimeout(clearIntro, 1250);
     })();
   </script>
 
@@ -216,6 +222,41 @@ const teamMembers = [
             <div class="lattice lattice--bottom" data-depth="0.34">
               <div class="lattice-lines"></div>
             </div>
+
+            <svg
+              class="hero-contour hero-contour--north"
+              data-depth="0.24"
+              viewBox="0 0 720 460"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M80 142C166 28 352 6 517 58c101 32 159 105 137 184-24 86-151 141-288 123C230 347 96 275 80 142Z"
+              ></path>
+              <path d="M129 148c70-83 208-102 337-58 88 30 137 89 118 151-20 65-120 107-231 92-111-16-237-97-224-185Z"
+              ></path>
+              <path d="M183 153c57-55 151-67 244-36 66 22 106 65 93 111-15 49-94 78-180 63-87-15-182-72-157-138Z"
+              ></path>
+              <path d="M244 161c39-32 100-38 162-17 45 15 72 43 62 74-11 34-65 53-122 42-58-12-124-50-102-99Z"></path>
+              <path d="M314 169c22-14 57-16 91-5 25 9 39 24 34 42-6 19-34 29-65 24-33-6-75-28-60-61Z"></path>
+            </svg>
+
+            <svg
+              class="hero-contour hero-contour--south"
+              data-depth="0.4"
+              viewBox="0 0 640 400"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M-24 280c72-132 210-201 365-188 143 12 252 93 251 187-1 96-116 162-258 143C190 404 31 363-24 280Z"
+              ></path>
+              <path d="M34 283c58-98 173-149 301-138 118 10 205 72 205 143 0 74-95 124-211 110C212 385 79 347 34 283Z"
+              ></path>
+              <path d="M95 284c45-67 132-101 227-92 87 8 151 51 151 101 0 53-72 88-160 78-88-10-183-45-218-102Z"></path>
+              <path d="M157 286c31-40 90-60 154-53 59 7 101 34 101 68 0 35-50 58-111 51-62-8-127-29-144-66Z"></path>
+            </svg>
+
+            <div class="hero-registration hero-registration--east" data-depth="0.16"></div>
 
             <div class="mist mist--warm-left" data-depth="1.05">
               <div class="mist-visual mist-visual--warm-left"></div>
@@ -475,7 +516,7 @@ const teamMembers = [
 
             <div class="team-intro">
               <h2 id="team-title">我们的团队</h2>
-              <a class="team-directory-link" href={withBase('/team-directory-demo/')}>查看完整团队</a>
+              <a class="team-directory-link" data-team-directory-link href={withBase('/team-detail/')}>查看完整团队</a>
             </div>
 
             <div class="team-gallery-stage">
@@ -495,7 +536,13 @@ const teamMembers = [
                   </ul>
                 </div>
 
-                <TeamCircularGallery items={teamMembers} bend={3.2} scrollSpeed={2.1} scrollEase={0.055} client:load />
+                <TeamCircularGallery
+                  items={teamMembers}
+                  bend={3.2}
+                  scrollSpeed={2.1}
+                  scrollEase={0.055}
+                  client:visible={{ rootMargin: '420px 0px' }}
+                />
               </div>
             </div>
           </div>
@@ -580,7 +627,10 @@ const teamMembers = [
     </main>
   </div>
 
+  <div class="team-directory-transition-curtain" aria-hidden="true"></div>
+
   <script>
     import '@/scripts/home-motion.js';
+    import '@/scripts/team-directory-transition.js';
   </script>
 </BaseLayout>

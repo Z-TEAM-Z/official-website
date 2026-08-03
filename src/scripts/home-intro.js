@@ -150,8 +150,8 @@ export const playHomeIntro = ({ onComplete, onReveal } = {}) => {
     writingPosition += stroke.duration - (index === connectedStrokes.length - 1 ? 0 : LETTER_OVERLAP);
   }
 
-  const revealAt = Math.max(0.74, writingPosition - 0.12);
-  const fadeAt = writingPosition + 0.15;
+  const revealAt = Math.max(0.5, writingPosition - 0.16);
+  const fadeAt = writingPosition + 0.04;
 
   timeline
     .addLabel('hero-reveal', revealAt)
@@ -160,7 +160,7 @@ export const playHomeIntro = ({ onComplete, onReveal } = {}) => {
       pageShell,
       {
         autoAlpha: 1,
-        duration: 0.42,
+        duration: 0.28,
         ease: 'power3.out',
       },
       'hero-reveal',
@@ -172,13 +172,13 @@ export const playHomeIntro = ({ onComplete, onReveal } = {}) => {
         y: -5,
         scale: 1.008,
         autoAlpha: 0,
-        duration: 0.5,
+        duration: 0.28,
         ease: 'power2.out',
       },
       'signature-exit',
     )
-    .to(wash, { autoAlpha: 0, scale: 1.024, duration: 0.5, ease: 'power2.out' }, 'signature-exit')
-    .to(overlay, { autoAlpha: 0, duration: 0.5, ease: 'power2.out' }, 'signature-exit');
+    .to(wash, { autoAlpha: 0, scale: 1.024, duration: 0.28, ease: 'power2.out' }, 'signature-exit')
+    .to(overlay, { autoAlpha: 0, duration: 0.28, ease: 'power2.out' }, 'signature-exit');
 
   return timeline;
 };

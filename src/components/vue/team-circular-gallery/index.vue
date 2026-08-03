@@ -27,6 +27,8 @@ export default defineComponent({
   setup(props) {
     const containerRef = ref<HTMLElement | null>(null);
     let app: GalleryApp | null = null;
+    let isInViewport = true;
+    let visibilityObserver: IntersectionObserver | null = null;
 
     const destroyApp = () => {
       app?.destroy();
@@ -49,8 +51,35 @@ export default defineComponent({
       });
     };
 
-    onMounted(createApp);
-    onBeforeUnmount(destroyApp);
+    const syncRendering = () => {
+      app?.setRenderingActive(isInViewport && !document.hidden);
+    };
+
+    const observeVisibility = () => {
+      if (!containerRef.value) {
+        return;
+      }
+
+      visibilityObserver = new IntersectionObserver(
+        ([entry]) => {
+          isInViewport = entry.isIntersecting;
+          syncRendering();
+        },
+        { threshold: 0.01 },
+      );
+      visibilityObserver.observe(containerRef.value);
+    };
+
+    onMounted(() => {
+      createApp();
+      observeVisibility();
+      document.addEventListener('visibilitychange', syncRendering);
+    });
+    onBeforeUnmount(() => {
+      visibilityObserver?.disconnect();
+      document.removeEventListener('visibilitychange', syncRendering);
+      destroyApp();
+    });
 
     return {
       containerRef,

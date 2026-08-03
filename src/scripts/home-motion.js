@@ -10,6 +10,8 @@ import { buildScrollTextReveal } from './home-scroll-text.js';
 gsap.registerPlugin(ScrollTrigger);
 
 const hero = document.querySelector('#hero');
+const heroChapterCue = document.querySelector('.hero-chapter-cue');
+const heroCopyShell = document.querySelector('.hero-copy-shell');
 const fieldSurface = document.querySelector('.field-surface');
 const projectField = document.querySelector('.project-field');
 const projectIntro = document.querySelector('.project-intro');
@@ -26,48 +28,63 @@ const philosophyField = document.querySelector('.philosophy-field');
 const philosophyPanels = gsap.utils.toArray('.philosophy-field [data-philosophy-panel]');
 const modelEntries = gsap.utils.toArray('.model-entry');
 const modelEntryHeadings = gsap.utils.toArray('.model-entry-heading');
-const heroTitleLines = gsap
-  .utils.toArray('.hero-title-line')
+const heroTitleLines = gsap.utils
+  .toArray('.hero-title-line')
   .filter((line) => globalThis.getComputedStyle(line).display !== 'none');
 const modelEntryCopies = gsap.utils.toArray('.model-entry-copy');
 const modelEntryMetaItems = gsap.utils.toArray('.model-entry-tags li, .project-more-link');
 const modelVisuals = gsap.utils.toArray('.model-entry-visual');
 const modelStackLayers = gsap.utils.toArray('.model-index-stack span');
 const reduceMotion = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
+const finePointer = globalThis.matchMedia('(hover: hover) and (pointer: fine)');
+const HERO_FIELD_RESTING_OPACITY = 0.56;
 let homeMotionInitializationQueued = false;
 let homeMotionInitialized = false;
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const alternatingProjectOffset = (index, distance) => (index % 2 === 0 ? -distance : distance);
 
-const restingPointerOpacity = (target, primary, secondary) => {
-  if (target === primary) {
-    return 0.46;
-  }
-
-  if (target === secondary) {
-    return 0.24;
-  }
-
-  return 1;
-};
-
 const restoreHero = () => {
-  gsap.set('.hero-copy-shell', { x: 0, y: 0, scale: 1, opacity: 1 });
-  gsap.set('.hero-chapter-cue', { y: 0, opacity: 1 });
-  gsap.set(fieldSurface, { x: 0, y: 0, scale: 1, opacity: 0 });
-  gsap.set(projectField, { '--handoff-fog-opacity': 0 });
+  if (heroCopyShell) {
+    gsap.set(heroCopyShell, { x: 0, y: 0, scale: 1, opacity: 1 });
+  }
+  if (heroChapterCue) {
+    gsap.set(heroChapterCue, { y: 0, opacity: 1 });
+  }
+  if (fieldSurface) {
+    gsap.set(fieldSurface, { x: 0, y: 0, scale: 1, opacity: HERO_FIELD_RESTING_OPACITY });
+  }
+  if (projectField) {
+    gsap.set(projectField, { '--handoff-fog-opacity': 0 });
+  }
 };
 
 const bindHeroPointer = () => {
-  if (!hero) {
+  if (!hero || !finePointer.matches || reduceMotion.matches) {
     return;
   }
 
-  const layers = gsap.utils.toArray('[data-depth]');
+  const layers = gsap.utils.toArray(hero.querySelectorAll('[data-depth]'));
   const primary = document.querySelector('.cursor-cloud--primary');
   const secondary = document.querySelector('.cursor-cloud--secondary');
   const heroCopy = document.querySelector('.hero-copy');
+  const quickTo = (target, property, duration) =>
+    target ? gsap.quickTo(target, property, { duration, ease: 'power3.out', overwrite: 'auto' }) : () => undefined;
+  const primaryX = quickTo(primary, 'x', 0.34);
+  const primaryY = quickTo(primary, 'y', 0.34);
+  const primaryScale = quickTo(primary, 'scale', 0.34);
+  const primaryOpacity = quickTo(primary, 'opacity', 0.34);
+  const secondaryX = quickTo(secondary, 'x', 0.48);
+  const secondaryY = quickTo(secondary, 'y', 0.48);
+  const secondaryScale = quickTo(secondary, 'scale', 0.48);
+  const secondaryOpacity = quickTo(secondary, 'opacity', 0.48);
+  const heroCopyX = quickTo(heroCopy, 'x', 0.46);
+  const heroCopyY = quickTo(heroCopy, 'y', 0.46);
+  const layerMotions = layers.map((layer) => ({
+    depth: Number(layer.dataset.depth || '1'),
+    x: quickTo(layer, 'x', 0.72),
+    y: quickTo(layer, 'y', 0.72),
+  }));
 
   hero.addEventListener('pointermove', (event) => {
     const bounds = hero.getBoundingClientRect();
@@ -76,32 +93,39 @@ const bindHeroPointer = () => {
     const nx = localX / bounds.width - 0.5;
     const ny = localY / bounds.height - 0.42;
 
-    gsap.to(primary, { x: localX, y: localY, scale: 1.04, opacity: 0.72, duration: 0.34, ease: 'power3.out' });
-    gsap.to(secondary, {
-      x: localX + 26,
-      y: localY - 12,
-      scale: 1.08,
-      opacity: 0.38,
-      duration: 0.48,
-      ease: 'power3.out',
-    });
-    gsap.to(heroCopy, { x: nx * 8, y: ny * 6, duration: 0.46, ease: 'power3.out' });
+    primaryX(localX);
+    primaryY(localY);
+    primaryScale(1.04);
+    primaryOpacity(0.72);
+    secondaryX(localX + 26);
+    secondaryY(localY - 12);
+    secondaryScale(1.08);
+    secondaryOpacity(0.38);
+    heroCopyX(nx * 8);
+    heroCopyY(ny * 6);
 
-    for (const layer of layers) {
-      const depth = Number(layer.dataset.depth || '1');
-      gsap.to(layer, { x: nx * 34 * depth, y: ny * 20 * depth, duration: 0.72, ease: 'power3.out' });
+    for (const layer of layerMotions) {
+      layer.x(nx * 34 * layer.depth);
+      layer.y(ny * 20 * layer.depth);
     }
   });
 
   hero.addEventListener('pointerleave', () => {
-    gsap.to([primary, secondary, heroCopy, ...layers], {
-      x: 0,
-      y: 0,
-      scale: 1,
-      opacity: (_index, target) => restingPointerOpacity(target, primary, secondary),
-      duration: 0.72,
-      ease: 'power3.out',
-    });
+    primaryX(0);
+    primaryY(0);
+    primaryScale(1);
+    primaryOpacity(0.48);
+    secondaryX(0);
+    secondaryY(0);
+    secondaryScale(1);
+    secondaryOpacity(0.34);
+    heroCopyX(0);
+    heroCopyY(0);
+
+    for (const layer of layerMotions) {
+      layer.x(0);
+      layer.y(0);
+    }
   });
 };
 
@@ -114,26 +138,25 @@ const bindProjectEntryHover = () => {
 
 const revealHero = () => {
   gsap.from('[data-reveal]:not(h1)', {
-    y: 18,
+    y: 12,
     autoAlpha: 0,
-    duration: 0.72,
+    duration: 0.42,
     ease: 'power3.out',
-    stagger: 0.08,
+    stagger: 0.05,
     clearProps: 'transform,opacity,visibility',
   });
   gsap.from(heroTitleLines, {
-    yPercent: 104,
+    y: 32,
     autoAlpha: 0,
-    clipPath: 'inset(100% 0 0 0)',
-    duration: 0.82,
-    ease: 'power4.out',
-    stagger: 0.11,
-    clearProps: 'transform,opacity,visibility,clipPath',
+    duration: 0.54,
+    ease: 'power3.out',
+    stagger: 0.07,
+    clearProps: 'transform,opacity,visibility',
   });
   gsap.from('.site-header', {
-    y: -14,
+    y: -10,
     autoAlpha: 0,
-    duration: 0.62,
+    duration: 0.42,
     ease: 'power3.out',
     clearProps: 'transform,opacity,visibility',
   });
@@ -185,32 +208,41 @@ const buildScrollMotion = () => {
     scale: 0.88,
     opacity: 0.28,
   });
-  gsap.set(projectTail, { y: 42, opacity: 0.12 });
+  if (projectTail) {
+    gsap.set(projectTail, { y: 42, opacity: 0.12 });
+  }
   gsap.set(projectStageGlow, { opacity: 0.48, scale: 0.86 });
   primeTeamMotion({ teamAtmosphere, teamField, teamIntro, teamGalleryStage });
 
-  gsap
-    .timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: projectField,
-        start: () => (globalThis.innerWidth <= 820 ? 'top 70%' : 'top 72%'),
-        end: () => (globalThis.innerWidth <= 820 ? 'top 12%' : 'top 16%'),
-        invalidateOnRefresh: true,
-        scrub: 0.75,
-        onLeaveBack: restoreHero,
-      },
-    })
-    .to('.hero-copy-shell', { y: -82, scale: 0.92, opacity: 0.14 }, 0)
-    .to('.hero-chapter-cue', { y: -12, opacity: 0.12 }, 0)
+  const projectHandoffTimeline = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: projectField,
+      start: () => (globalThis.innerWidth <= 820 ? 'top 70%' : 'top 72%'),
+      end: () => (globalThis.innerWidth <= 820 ? 'top 12%' : 'top 16%'),
+      invalidateOnRefresh: true,
+      scrub: 0.75,
+      onLeaveBack: restoreHero,
+    },
+  });
+
+  if (heroCopyShell) {
+    projectHandoffTimeline.to(heroCopyShell, { y: -82, scale: 0.92, opacity: 0.14 }, 0);
+  }
+  if (heroChapterCue) {
+    projectHandoffTimeline.to(heroChapterCue, { y: -12, opacity: 0.12 }, 0);
+  }
+  projectHandoffTimeline
     .to(fieldSurface, { scale: 1.012, y: -24, opacity: 0.72 }, 0)
     .to(projectField, { '--handoff-fog-opacity': 0.86 }, 0.02)
     .to(projectAtmosphere, { opacity: 0.88, stagger: 0.04 }, 0.04)
     .to(projectIntro, { y: 0, opacity: 1 }, 0.08)
     .to(projectStage, { y: 0, scale: 1, opacity: 1 }, 0.14)
     .to(projectPreviewShell, { y: 0, scale: 1, opacity: 1, rotateX: 0 }, 0.2)
-    .to(projectStageGlow, { opacity: 0.74, scale: 1 }, 0.18)
-    .to(projectTail, { y: 0, opacity: 1 }, 0.34);
+    .to(projectStageGlow, { opacity: 0.74, scale: 1 }, 0.18);
+  if (projectTail) {
+    projectHandoffTimeline.to(projectTail, { y: 0, opacity: 1 }, 0.34);
+  }
 
   for (const [index, entry] of modelEntries.entries()) {
     const entryVisual = entry.querySelector('.model-entry-visual');
@@ -236,7 +268,7 @@ const buildScrollMotion = () => {
       .to(entryMetaItems, { y: 0, opacity: 1, stagger: 0.018 }, 0.28);
   }
 
-  gsap
+  const projectDepthTimeline = gsap
     .timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
@@ -248,8 +280,12 @@ const buildScrollMotion = () => {
     })
     .to(projectStage, { y: -44 }, 0)
     .to(projectPreviewShell, { y: -20 }, 0)
-    .to(projectIntro, { y: -18 }, 0)
-    .to(projectTail, { y: -8 }, 0)
+    .to(projectIntro, { y: -18 }, 0);
+
+  if (projectTail) {
+    projectDepthTimeline.to(projectTail, { y: -8 }, 0);
+  }
+  projectDepthTimeline
     .to('.project-haze--warm', { x: 28, y: -18, scale: 1.06 }, 0)
     .to('.project-haze--cool', { x: -32, y: 16, scale: 1.08 }, 0)
     .to('.project-haze--white', { y: -22, scale: 1.04 }, 0);
