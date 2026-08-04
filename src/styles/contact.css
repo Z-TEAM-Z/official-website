@@ -716,6 +716,13 @@
     font-size: 1rem;
   }
 
+  .contact-form input,
+  .contact-form select,
+  .contact-detail-toggle,
+  .contact-service-options span {
+    min-height: 44px;
+  }
+
   .contact-form textarea {
     min-height: 9.2rem;
   }

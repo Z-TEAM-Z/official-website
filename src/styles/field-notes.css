@@ -888,6 +888,12 @@ a {
     font-size: 0.84rem;
   }
 
+  .field-notes-pill,
+  .field-notes-project-pill {
+    min-height: 44px;
+    padding: 0 2px;
+  }
+
   .field-notes-summary-line {
     gap: 8px 14px;
     font-size: 0.78rem;

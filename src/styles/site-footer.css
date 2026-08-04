@@ -149,7 +149,13 @@
 
   .site-footer-links {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
+  }
+
+  .site-footer-links a,
+  .site-footer-legal a {
+    min-height: 44px;
+    padding: 6px 0;
   }
 
   .site-footer-brand {
