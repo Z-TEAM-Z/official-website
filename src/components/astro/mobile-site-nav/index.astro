@@ -1,0 +1,207 @@
+---
+import { withBase } from '@/utils/url';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const isHome = currentPath === '/';
+const isProduct = currentPath.startsWith('/projects/');
+const isNotes = currentPath.startsWith('/field-notes/');
+const isTeam = currentPath.startsWith('/team-detail/');
+const isContact = currentPath.startsWith('/contact/');
+---
+
+<nav class="mobile-site-nav" aria-label="主导航">
+  <div class="mobile-site-nav__shell">
+    <a class="mobile-site-nav__brand" href={withBase('/')} aria-label="返回 ZTEAM 首页">ZTEAM</a>
+
+    <details class="mobile-site-nav__menu">
+      <summary aria-label="打开主导航">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </summary>
+
+      <div class="mobile-site-nav__panel">
+        <a class:list={[{ 'is-active': isHome }]} href={withBase('/')} aria-current={isHome ? 'page' : undefined}>首页</a>
+        <a class:list={[{ 'is-active': isProduct }]} href={withBase('/#product')} aria-current={isProduct ? 'page' : undefined}>产品</a>
+        <a class:list={[{ 'is-active': isNotes }]} href={withBase('/field-notes/')} aria-current={isNotes ? 'page' : undefined}>笔记</a>
+        <a class:list={[{ 'is-active': isTeam }]} href={withBase('/team-detail/')} aria-current={isTeam ? 'page' : undefined}>团队</a>
+        <a class:list={[{ 'is-active': isContact }]} href={withBase('/contact/')} aria-current={isContact ? 'page' : undefined}>联系</a>
+      </div>
+    </details>
+  </div>
+</nav>
+
+<style is:global>
+  .mobile-site-nav {
+    display: none;
+  }
+
+  @media (max-width: 820px) {
+    :root {
+      --zteam-mobile-ui: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+      --zteam-mobile-serif: 'Songti SC', 'STSong', 'Noto Serif SC', serif;
+    }
+
+    .mobile-site-nav {
+      position: relative;
+      z-index: 80;
+      display: block;
+      padding: calc(env(safe-area-inset-top) + 8px) 12px 0;
+      color: #1d2524;
+      font-family: var(--zteam-mobile-ui);
+    }
+
+    .mobile-site-nav__shell {
+      position: relative;
+      min-height: 64px;
+      padding: 0 8px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(53, 47, 38, 0.14);
+      background: rgba(255, 253, 248, 0.96);
+      box-shadow: 0 8px 22px rgba(59, 49, 37, 0.1);
+    }
+
+    .mobile-site-nav__brand,
+    .mobile-site-nav__menu summary {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-site-nav__brand {
+      color: inherit;
+      font-family: var(--zteam-mobile-ui);
+      font-size: 1.34rem;
+      font-weight: 700;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    .mobile-site-nav__menu {
+      position: relative;
+    }
+
+    .mobile-site-nav__menu summary {
+      box-sizing: border-box;
+      gap: 4px;
+      flex-direction: column;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .mobile-site-nav__menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .mobile-site-nav__menu summary span {
+      width: 20px;
+      height: 1px;
+      display: block;
+      background: currentColor;
+      transition: transform 160ms ease-out;
+    }
+
+    .mobile-site-nav__menu[open] summary span:first-child {
+      transform: translateY(5px) rotate(45deg);
+    }
+
+    .mobile-site-nav__menu[open] summary span:nth-child(2) {
+      transform: scaleX(0);
+    }
+
+    .mobile-site-nav__menu[open] summary span:last-child {
+      transform: translateY(-5px) rotate(-45deg);
+    }
+
+    .mobile-site-nav__panel {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: min(296px, calc(100vw - 24px));
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      border: 1px solid rgba(53, 47, 38, 0.14);
+      background: #fffdf8;
+      box-shadow: 0 12px 30px rgba(59, 49, 37, 0.14);
+    }
+
+    .mobile-site-nav__panel a {
+      min-height: 48px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid transparent;
+      color: rgba(29, 37, 36, 0.82);
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .mobile-site-nav__panel a.is-active {
+      border-color: rgba(54, 112, 111, 0.36);
+      background: rgba(224, 241, 238, 0.74);
+      color: #1d5756;
+    }
+
+    .mobile-site-nav__brand:focus-visible,
+    .mobile-site-nav__menu summary:focus-visible,
+    .mobile-site-nav__panel a:focus-visible {
+      outline: 2px solid #1d5756;
+      outline-offset: 2px;
+    }
+
+    body:has(.mobile-site-nav) {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body:has(.mobile-site-nav) .page-shell {
+      --ui-sans: var(--zteam-mobile-ui);
+      --hero-sans: var(--zteam-mobile-ui);
+      --hero-serif: var(--zteam-mobile-serif);
+    }
+
+    body:has(.mobile-site-nav) .field-notes-page {
+      --notes-ui: var(--zteam-mobile-ui);
+      --notes-serif: var(--zteam-mobile-serif);
+    }
+
+    body:has(.mobile-site-nav) .field-note-detail-page {
+      --note-ui: var(--zteam-mobile-ui);
+      --note-serif: var(--zteam-mobile-serif);
+    }
+
+    body:has(.mobile-site-nav) .project-detail {
+      --detail-ui: var(--zteam-mobile-ui);
+      --detail-serif: var(--zteam-mobile-serif);
+    }
+
+    body:has(.mobile-site-nav) .people-directory {
+      --directory-ui: var(--zteam-mobile-ui);
+      --directory-serif: var(--zteam-mobile-serif);
+    }
+
+    body:has(.mobile-site-nav) .page-shell > .site-header,
+    body:has(.mobile-site-nav) .field-notes-header,
+    body:has(.mobile-site-nav) .field-note-detail-header,
+    body:has(.mobile-site-nav) .project-detail-nav,
+    body:has(.mobile-site-nav) .people-directory__site-header {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-site-nav__menu summary span {
+      transition: none;
+    }
+  }
+</style>

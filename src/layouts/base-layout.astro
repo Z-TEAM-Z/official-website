@@ -2,6 +2,7 @@
 import { withBase } from '@/utils/url';
 import homeSansFont from '@/assets/fonts/zteam-home-sans.woff2';
 import homeSerifFont from '@/assets/fonts/zteam-home-serif.woff2';
+import MobileSiteNav from '@/components/astro/mobile-site-nav/index.astro';
 
 interface Props {
   title?: string;
@@ -20,6 +21,16 @@ const {
   loadRemoteFonts = true,
   preloadLocalFonts = false,
 } = Astro.props;
+
+const basePath = import.meta.env.BASE_URL.replace(/\/$/u, '');
+const currentPath = Astro.url.pathname.replace(basePath, '') || '/';
+const showMobileSiteNav =
+  hideDefaultNav &&
+  (currentPath === '/' ||
+    currentPath.startsWith('/contact/') ||
+    currentPath.startsWith('/field-notes/') ||
+    currentPath.startsWith('/projects/') ||
+    currentPath.startsWith('/team-detail/'));
 ---
 
 <!doctype html>
@@ -54,6 +65,7 @@ const {
     <title>{title}</title>
   </head>
   <body>
+    {showMobileSiteNav && <MobileSiteNav currentPath={currentPath} />}
     {
       !hideDefaultNav && (
         <header>
