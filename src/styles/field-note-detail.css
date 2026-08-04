@@ -1027,6 +1027,25 @@ a {
     min-height: 44px;
   }
 
+  .field-note-hero {
+    padding-top: 44px;
+    padding-bottom: 34px;
+  }
+
+  .field-note-hero-top {
+    gap: 20px;
+  }
+
+  .field-note-hero h1 {
+    font-size: clamp(2.25rem, 9.4vw, 2.8rem);
+    line-height: 1.02;
+  }
+
+  .field-note-subtitle {
+    margin-top: 16px;
+    font-size: 1rem;
+  }
+
   .field-note-meta {
     gap: 8px 12px;
   }

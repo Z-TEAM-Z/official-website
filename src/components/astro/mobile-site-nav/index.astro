@@ -197,6 +197,26 @@ const isContact = currentPath.startsWith('/contact/');
     body:has(.mobile-site-nav) .people-directory__site-header {
       display: none;
     }
+
+    body:has(.mobile-site-nav) .hero [data-reveal],
+    body:has(.mobile-site-nav) .hero .hero-title-line {
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: none !important;
+    }
+
+    body:has(.mobile-site-nav) .page-shell .hero {
+      min-height: calc(100svh - 120px);
+    }
+
+    body:has(.mobile-site-nav) .project-detail {
+      padding-top: 0;
+    }
+
+    body:has(.mobile-site-nav) .project-detail-hero {
+      min-height: calc(100dvh - 72px);
+      padding-top: 44px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

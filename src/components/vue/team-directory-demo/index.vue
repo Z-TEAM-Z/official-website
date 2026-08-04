@@ -216,6 +216,33 @@ export default defineComponent({
         </div>
       </section>
 
+      <details class="people-directory__mobile-filters">
+        <summary>
+          <span>筛选成员</span>
+          <small>{{ activeFilterCount > 0 ? `已选 ${activeFilterCount} 项` : '全部成员' }}</small>
+        </summary>
+
+        <div class="people-directory__mobile-filter-body">
+          <div class="people-directory__filter-heading">
+            <h2>按条件筛选</h2>
+            <button type="button" @click="resetFilters">重置</button>
+          </div>
+
+          <fieldset v-for="group in filterOptions" :key="`mobile-${group.id}`" class="people-directory__filter-group">
+            <legend>{{ group.label }}</legend>
+            <label v-for="option in group.options" :key="`mobile-${option.value}`" class="people-directory__check">
+              <input
+                :checked="isSelected(group.id, option.value)"
+                type="checkbox"
+                @change="toggleFilter(group.id, option.value)"
+              />
+              <span>{{ option.value }}</span>
+              <small>{{ option.count }}</small>
+            </label>
+          </fieldset>
+        </div>
+      </details>
+
       <section class="people-directory__content">
         <aside class="people-directory__filters" aria-label="筛选成员">
           <div class="people-directory__filter-heading">
@@ -509,6 +536,10 @@ export default defineComponent({
   align-self: start;
   padding-right: 1.25rem;
   border-right: 1px solid var(--directory-line);
+}
+
+.people-directory__mobile-filters {
+  display: none;
 }
 
 .people-directory__filter-heading {
@@ -873,6 +904,96 @@ export default defineComponent({
 
   .people-card__body {
     min-height: 12rem;
+  }
+
+  .people-directory,
+  .people-directory__mobile-filters {
+    font-family: var(--zteam-mobile-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif);
+  }
+
+  .people-directory__filter-heading h2,
+  .people-card h3,
+  .people-directory__empty h2 {
+    font-family: var(--zteam-mobile-serif, 'Songti SC', 'STSong', serif);
+  }
+
+  .people-directory__filters {
+    display: none;
+  }
+
+  .people-directory__mobile-filters {
+    margin: 0 1.1rem;
+    display: block;
+    border: 1px solid var(--directory-line);
+    background: rgba(255, 252, 246, 0.64);
+  }
+
+  .people-directory__mobile-filters summary {
+    min-height: 52px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .people-directory__mobile-filters summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .people-directory__mobile-filters summary span {
+    color: var(--directory-ink);
+    font-size: 0.94rem;
+    font-weight: 700;
+  }
+
+  .people-directory__mobile-filters summary small {
+    color: var(--directory-muted);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .people-directory__mobile-filter-body {
+    padding: 0 14px 10px;
+    border-top: 1px solid var(--directory-line);
+  }
+
+  .people-directory__mobile-filters .people-directory__filter-heading {
+    margin: 16px 0 0;
+  }
+
+  .people-directory__mobile-filters .people-directory__filter-heading h2 {
+    font-size: 1.65rem;
+  }
+
+  .people-directory__mobile-filters .people-directory__filter-heading button,
+  .people-directory__mobile-filters .people-directory__check {
+    min-height: 44px;
+  }
+
+  .people-directory__mobile-filters .people-directory__filter-heading button {
+    padding: 0 12px;
+  }
+
+  .people-directory__mobile-filters .people-directory__filter-group {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 14px 0;
+  }
+
+  .people-directory__mobile-filters .people-directory__check {
+    grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+  }
+
+  .people-directory__mobile-filters .people-directory__check input {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .people-directory__content {
+    padding-top: 1.2rem;
   }
 }
 </style>
