@@ -1,7 +1,6 @@
 /* eslint-disable max-lines */
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { playHomeIntro, removeHomeIntro } from './home-intro.js';
 import { buildPhilosophyMotion } from './home-motion-philosophy.js';
 import { buildTeamMotion, primeTeamMotion } from './home-motion-team.js';
 import { bindSteadyNav } from './home-nav-motion.js';
@@ -347,20 +346,9 @@ const queueHomeMotionInitialization = () => {
 };
 
 const startHomeMotion = () => {
-  const introEnabled = document.documentElement.classList.contains('home-intro-enabled');
-
-  if (reduceMotion.matches || !introEnabled) {
-    removeHomeIntro();
-    restoreHero();
-    revealHero();
-    queueHomeMotionInitialization();
-    return;
-  }
-
-  playHomeIntro({
-    onComplete: queueHomeMotionInitialization,
-    onReveal: revealHero,
-  });
+  restoreHero();
+  revealHero();
+  queueHomeMotionInitialization();
 };
 
 if (document.readyState === 'loading') {

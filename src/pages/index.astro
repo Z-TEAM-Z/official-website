@@ -2,11 +2,6 @@
 import BaseLayout from '@/layouts/base-layout.astro';
 import SiteFooter from '@/components/astro/site-footer/index.astro';
 import TeamCircularGallery from '@/components/vue/team-circular-gallery/index.vue';
-import {
-  homeIntroSignatureGroupTransform,
-  homeIntroSignaturePaths,
-  homeIntroSignatureViewBox,
-} from '@/data/home-intro-signature';
 import { teamPhilosophyPrinciples } from '@/data/team-philosophy-demo';
 import '@/styles/home.css';
 import { withBase } from '@/utils/url';
@@ -82,110 +77,6 @@ const teamMembers = [
   loadRemoteFonts={false}
   preloadLocalFonts={true}
 >
-  <script is:inline>
-    (() => {
-      const root = document.documentElement;
-      const sessionKey = 'zteam-home-intro-seen';
-      const reduceMotion = globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (reduceMotion) {
-        return;
-      }
-
-      try {
-        if (globalThis.sessionStorage.getItem(sessionKey)) {
-          return;
-        }
-        globalThis.sessionStorage.setItem(sessionKey, '1');
-      } catch {
-        // Storage can be unavailable in strict privacy modes; the intro still remains optional.
-      }
-
-      root.classList.add('home-intro-enabled');
-      const skipKeys = new Set(['Enter', ' ', 'Escape']);
-      const skipController = new AbortController();
-
-      const clearIntro = () => {
-        if (!root.classList.contains('home-intro-enabled')) {
-          skipController.abort();
-          return;
-        }
-
-        root.classList.remove('home-intro-enabled');
-        document.querySelector('[data-home-intro]')?.remove();
-
-        const pageShell = document.querySelector('.page-shell');
-        pageShell?.style.removeProperty('opacity');
-        pageShell?.style.removeProperty('visibility');
-        pageShell?.style.removeProperty('transform');
-
-        skipController.abort();
-      };
-      const handleKeydown = (event) => {
-        if (skipKeys.has(event.key)) {
-          clearIntro();
-        }
-      };
-
-      document.addEventListener('pointerdown', clearIntro, {
-        once: true,
-        capture: true,
-        signal: skipController.signal,
-      });
-      document.addEventListener('keydown', handleKeydown, { capture: true, signal: skipController.signal });
-      globalThis.addEventListener('wheel', clearIntro, {
-        once: true,
-        passive: true,
-        capture: true,
-        signal: skipController.signal,
-      });
-      globalThis.setTimeout(clearIntro, 1250);
-    })();
-  </script>
-
-  <div class="home-intro" data-home-intro aria-hidden="true">
-    <div class="home-intro-wash"></div>
-    <div class="home-intro-mark">
-      <svg
-        class="home-intro-signature-trace"
-        viewBox={homeIntroSignatureViewBox}
-        role="presentation"
-        shape-rendering="geometricPrecision"
-      >
-        <defs>
-          <linearGradient id="home-intro-ink" x1="70" y1="120" x2="430" y2="220" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#82c7c5"></stop>
-            <stop offset="46%" stop-color="#7aaac3"></stop>
-            <stop offset="100%" stop-color="#7a84c7"></stop>
-          </linearGradient>
-        </defs>
-
-        <g transform={homeIntroSignatureGroupTransform}>
-          <g
-            class="home-intro-ink-strokes"
-            fill="none"
-            stroke="url(#home-intro-ink)"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            {
-              homeIntroSignaturePaths.map((path) => (
-                <path
-                  class={`home-intro-ink-path ${path.name}`}
-                  d={path.d}
-                  data-stroke-duration={path.duration}
-                  data-stroke-ease={path.ease}
-                  data-stroke-name={path.name}
-                  stroke-width={path.width}
-                />
-              ))
-            }
-          </g>
-        </g>
-      </svg>
-    </div>
-  </div>
-
   <div class="page-shell">
     <header class="site-header" aria-label="Primary">
       <div class="site-header-shell">
