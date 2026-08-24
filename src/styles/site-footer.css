@@ -5,7 +5,7 @@
   max-width: 100%;
   min-height: auto;
   margin-top: 0;
-  padding: clamp(48px, 5.4vw, 70px) clamp(36px, 8vw, 180px) clamp(22px, 2.2vw, 34px);
+  padding: clamp(48px, 5.4vw, 70px) var(--layout-gutter, clamp(36px, 8vw, 180px)) clamp(22px, 2.2vw, 34px);
   box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 0.82fr) minmax(0, 0.58fr);
@@ -38,7 +38,7 @@
 .site-footer-brand {
   display: inline-flex;
   width: fit-content;
-  font-family: var(--ui-sans, var(--notes-ui, 'Instrument Sans', 'Segoe UI', sans-serif));
+  font-family: var(--font-ui, var(--ui-sans, var(--notes-ui, 'Instrument Sans', 'Segoe UI', sans-serif)));
   font-size: clamp(2.65rem, 4.1vw, 4.85rem);
   font-weight: 650;
   line-height: 0.94;
@@ -47,7 +47,7 @@
 .site-footer-statement p {
   width: min(680px, 100%);
   margin: 0;
-  font-family: Georgia, 'Times New Roman', 'Noto Serif SC', 'Songti SC', serif;
+  font-family: var(--font-display, Georgia, 'Times New Roman', 'Noto Serif SC', 'Songti SC', serif);
   font-size: clamp(1.28rem, 1.52vw, 1.72rem);
   line-height: 1.32;
   color: rgba(63, 53, 40, 0.78);
@@ -57,7 +57,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(90px, 1fr));
   gap: clamp(26px, 4vw, 54px);
-  font-family: var(--ui-sans, var(--notes-ui, 'Instrument Sans', 'Segoe UI', sans-serif));
+  font-family: var(--font-ui, var(--ui-sans, var(--notes-ui, 'Instrument Sans', 'Segoe UI', sans-serif)));
 }
 
 .site-footer-links div {
@@ -111,7 +111,7 @@
   justify-content: flex-start;
   gap: 20px;
   flex-wrap: wrap;
-  font-family: var(--ui-sans, var(--notes-ui, 'Instrument Sans', 'Segoe UI', sans-serif));
+  font-family: var(--font-ui, var(--ui-sans, var(--notes-ui, 'Instrument Sans', 'Segoe UI', sans-serif)));
   font-size: 0.88rem;
   color: rgba(70, 61, 49, 0.62);
 }
@@ -144,7 +144,7 @@
 @media (max-width: 560px) {
   .site-footer {
     width: 100%;
-    padding: 38px 18px 24px;
+    padding: 38px var(--layout-gutter, 18px) 24px;
   }
 
   .site-footer-links {
@@ -165,5 +165,76 @@
   .site-footer-legal {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+/* Homepage V2: footer uses the same continuous deep-blue scene. */
+.site-footer {
+  border-top: 1px solid var(--rule, rgba(156, 176, 225, 0.24));
+  background: #000;
+}
+
+.site-footer-statement p {
+  color: var(--muted, #aab8d6);
+  font-size: 1.5rem;
+}
+
+.site-footer-contact-action {
+  width: fit-content;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent-strong, #9aacff);
+  font-family: var(--font-ui, var(--ui-sans, var(--notes-ui, 'Instrument Sans', 'Segoe UI', sans-serif)));
+  font-size: 0.94rem;
+  font-weight: 650;
+  text-decoration-line: underline;
+  text-decoration-color: rgba(154, 172, 255, 0.48);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.site-footer-contact-action:hover,
+.site-footer-contact-action:focus-visible {
+  color: var(--ink, #f4f7ff);
+}
+
+.site-footer-brand {
+  font-size: 4rem;
+}
+
+.site-footer-links h2 {
+  color: var(--accent-strong, #9aacff);
+}
+
+.site-footer-links a,
+.site-footer-legal,
+.site-footer-legal a {
+  color: var(--muted-strong, #d4dcf0);
+}
+
+.site-footer-signature img {
+  mix-blend-mode: normal;
+  filter: brightness(0) saturate(100%) invert(77%) sepia(46%) saturate(920%) hue-rotate(191deg) brightness(101%) contrast(101%);
+}
+
+.site-footer a:focus-visible {
+  outline-color: var(--focus-ring, #a6b6ff);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-footer-links a:hover,
+  .site-footer-legal a:hover {
+    color: var(--accent-strong, #9aacff);
+  }
+}
+
+@media (max-width: 560px) {
+  .site-footer-brand {
+    font-size: 3rem;
+  }
+
+  .site-footer-statement p {
+    font-size: 1.25rem;
   }
 }

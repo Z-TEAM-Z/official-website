@@ -1142,3 +1142,200 @@ a {
     transition: none !important;
   }
 }
+
+/* Project detail V2: a deep-blue product dossier shared by every project. */
+:root {
+  color-scheme: dark;
+  --detail-page: #040816;
+  --detail-paper: var(--detail-page);
+  --detail-surface: #09142b;
+  --detail-surface-strong: #0d1d3c;
+  --detail-ink: #f4f7ff;
+  --detail-muted: #aab8d6;
+  --detail-muted-strong: #d4dcf0;
+  --detail-rule: rgba(156, 176, 225, 0.24);
+  --detail-focus: #a6b6ff;
+}
+
+html,
+body {
+  background: var(--detail-page);
+  color: var(--detail-ink);
+}
+
+.project-detail,
+.project-detail--avatar,
+.project-detail--runtime,
+.project-detail--website {
+  --detail-accent: #7892ff;
+  --detail-accent-strong: #9aacff;
+  --detail-accent-soft: rgba(120, 146, 255, 0.16);
+  --detail-tint: var(--detail-surface-strong);
+  background: var(--detail-page);
+  color: var(--detail-ink);
+}
+
+.project-detail-brand,
+.project-detail h1,
+.project-detail h2,
+.detail-hero-meta dd,
+.detail-evidence-notes dd,
+.evidence-workbench,
+.evidence-workbench strong,
+.knowledge-source-list li strong,
+.runtime-trace li strong,
+.website-map li strong {
+  color: var(--detail-ink);
+}
+
+.project-detail-nav-links a,
+.detail-subtitle,
+.detail-tags li,
+.detail-module-tags li,
+.project-detail-cover figcaption,
+.evidence-surface-bar strong,
+.knowledge-source-list li small,
+.runtime-trace li small,
+.website-map li small,
+.prototype-answer ul,
+.persona-turn,
+.runtime-eval span,
+.website-inventory > div span,
+.evidence-surface figcaption,
+.detail-evidence-notes dt,
+.detail-hero-meta dt,
+.evidence-path li,
+.detail-system-item strong,
+.detail-module > p:not(.detail-kicker),
+.detail-flow-list li,
+.detail-milestone-list li,
+.detail-contact-link,
+.detail-next a {
+  color: var(--detail-muted);
+}
+
+.detail-subtitle,
+.detail-evidence-heading > p:not(.detail-kicker),
+.detail-section-heading > p,
+.detail-milestone-content > p,
+.evidence-validation {
+  color: var(--detail-muted-strong);
+}
+
+.detail-kicker,
+.evidence-workbench p,
+.knowledge-source-list li > span,
+.runtime-trace li > span,
+.website-map li > span,
+.prototype-answer li span,
+.persona-handoff > span,
+.evidence-path li span,
+.detail-system-item span,
+.detail-flow-list li::before,
+.detail-milestone-list li::before,
+.detail-contact-link span {
+  color: var(--detail-accent-strong);
+}
+
+.detail-tags li,
+.detail-module-tags li {
+  border-color: color-mix(in srgb, var(--detail-accent) 42%, var(--detail-rule));
+  background: var(--detail-accent-soft);
+}
+
+.project-detail-cover-frame,
+.evidence-surface,
+.knowledge-source-list,
+.prototype-query,
+.persona-script,
+.persona-turn--system,
+.runtime-eval,
+.website-inventory {
+  background: var(--detail-surface-strong);
+}
+
+.project-detail-cover-frame,
+.project-detail-cover-frame::before,
+.knowledge-source-list,
+.knowledge-answer-path,
+.runtime-trace,
+.runtime-eval,
+.website-map,
+.website-inventory,
+.persona-script,
+.persona-handoff,
+.persona-turns {
+  border-color: color-mix(in srgb, var(--detail-accent) 30%, var(--detail-rule));
+}
+
+.project-detail-cover-frame::after {
+  background: color-mix(in srgb, var(--detail-accent) 44%, transparent);
+}
+
+.evidence-surface-bar {
+  border-bottom-color: color-mix(in srgb, var(--detail-accent) 30%, var(--detail-rule));
+  background: var(--detail-surface-strong);
+}
+
+.evidence-surface-bar span {
+  background: var(--detail-accent-strong);
+}
+
+.knowledge-source-list li,
+.runtime-trace li,
+.website-map li,
+.runtime-eval span,
+.website-inventory > div span {
+  border-color: color-mix(in srgb, var(--detail-accent) 24%, var(--detail-rule));
+}
+
+.prototype-answer {
+  border-left-color: var(--detail-rule);
+  background: var(--detail-surface);
+}
+
+.persona-handoff,
+.runtime-trace,
+.website-map {
+  background: var(--detail-surface);
+}
+
+.persona-turn {
+  border-left-color: var(--detail-rule);
+}
+
+.persona-turn--system {
+  border-left-color: var(--detail-accent);
+}
+
+.evidence-surface figcaption {
+  border-top-color: color-mix(in srgb, var(--detail-accent) 26%, var(--detail-rule));
+}
+
+.evidence-validation {
+  border-top-color: var(--detail-accent);
+}
+
+.detail-contact-link {
+  border-bottom-color: var(--detail-accent);
+}
+
+.project-detail a:focus-visible {
+  outline-color: var(--detail-focus);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-detail-nav-links a:hover {
+    border-bottom-color: var(--detail-accent);
+    color: var(--detail-ink);
+  }
+
+  .detail-contact-link:hover,
+  .detail-next a:hover {
+    color: var(--detail-accent-strong);
+  }
+
+  .detail-next a:hover {
+    border-bottom-color: var(--detail-accent);
+  }
+}

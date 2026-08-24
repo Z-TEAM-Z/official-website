@@ -16,6 +16,7 @@
     "astro": "astro",
     "astro:upgrade": "pnpm dlx @astrojs/upgrade",
     "field-notes:import": "node ./scripts/import-yuque-field-notes.mjs",
+    "news:sync": "node ./scripts/sync-latest-ai-news.mjs",
     "prepare": "husky"
   },
   "dependencies": {

@@ -194,14 +194,22 @@ export default defineComponent({
         <nav class="people-directory__main-nav" aria-label="主要导航">
           <a :href="homeHref">首页</a>
           <a :href="productHref">产品</a>
-          <a :href="fieldNotesHref">笔记</a>
+          <a :href="fieldNotesHref">洞察</a>
           <a :href="contactHref">联系</a>
         </nav>
       </div>
     </header>
 
     <main aria-labelledby="people-directory-title">
-      <h1 id="people-directory-title" class="people-directory__sr-only">团队名录</h1>
+      <section class="people-directory__hero" aria-describedby="people-directory-summary">
+        <p class="people-directory__eyebrow" data-scroll-float>团队 / 完整目录</p>
+        <div class="people-directory__hero-copy">
+          <h1 id="people-directory-title">把专业能力，组织成可靠交付。</h1>
+          <p id="people-directory-summary">
+            我们让策略、产品体验、AI 工程与长期运营在同一套工作标准中协作，为复杂业务交付可验证、可持续的产品系统。
+          </p>
+        </div>
+      </section>
       <div ref="toolbarSentinel" class="people-directory__toolbar-sentinel" aria-hidden="true"></div>
 
       <section class="people-directory__toolbar" :class="{ 'is-stuck': toolbarIsStuck }" aria-label="成员搜索">
@@ -311,6 +319,22 @@ export default defineComponent({
 </template>
 
 <style scoped>
+@font-face {
+  font-family: 'ZTEAM Home Sans';
+  src: url('../../../assets/fonts/zteam-home-sans.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: 'ZTEAM Home Serif';
+  src: url('../../../assets/fonts/zteam-home-serif.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: optional;
+}
+
 :global(html) {
   background: #f8f2e7;
 }
@@ -994,6 +1018,611 @@ export default defineComponent({
 
   .people-directory__content {
     padding-top: 1.2rem;
+  }
+}
+
+/* Team directory V2: deep-blue delivery dossier. */
+:global(html) {
+  color-scheme: dark;
+  background: #040816;
+}
+
+:global(body) {
+  background: #040816;
+  color: #f4f7ff;
+}
+
+.people-directory {
+  --directory-page: #040816;
+  --directory-surface: #09142b;
+  --directory-surface-strong: #0d1d3c;
+  --directory-ink: #f4f7ff;
+  --directory-muted: #aab8d6;
+  --directory-muted-strong: #d4dcf0;
+  --directory-line: rgba(156, 176, 225, 0.24);
+  --directory-accent: #7892ff;
+  --directory-accent-strong: #9aacff;
+  --directory-focus: #a6b6ff;
+  min-height: 100svh;
+  padding-top: 0;
+  background: var(--directory-page);
+  color: var(--directory-ink);
+  font-family: 'ZTEAM Home Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.people-directory::before {
+  display: none;
+}
+
+.people-directory__site-header {
+  width: 100%;
+  margin: 0;
+  padding: 0 clamp(18px, 4vw, 64px);
+}
+
+.people-directory__site-header-shell {
+  min-height: 60px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--directory-line);
+  border-radius: 0;
+  background: rgba(4, 8, 22, 0.92);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.people-directory__brand {
+  color: var(--directory-ink);
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.people-directory__main-nav {
+  justify-content: center;
+  gap: clamp(18px, 2.5vw, 36px);
+  color: var(--directory-muted-strong);
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.people-directory__main-nav a {
+  position: relative;
+  min-height: 34px;
+  padding: 0 10px;
+}
+
+.people-directory__main-nav a::after {
+  position: absolute;
+  right: 10px;
+  bottom: 2px;
+  left: 10px;
+  height: 1px;
+  background: var(--directory-accent);
+  content: '';
+  opacity: 0;
+  transform: scaleX(0.6);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.people-directory__main-nav a:hover,
+.people-directory__main-nav a:focus-visible {
+  color: var(--directory-ink);
+}
+
+.people-directory__main-nav a:hover::after,
+.people-directory__main-nav a:focus-visible::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.people-directory__hero {
+  width: min(1320px, calc(100vw - 64px));
+  min-height: 360px;
+  margin: 0 auto;
+  padding: 88px 0 72px;
+  border-bottom: 1px solid var(--directory-line);
+}
+
+.people-directory__eyebrow,
+.people-card__meta,
+.people-directory__filter-group legend,
+.people-card__footer > span {
+  color: var(--directory-accent-strong);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.people-directory__eyebrow {
+  margin: 0 0 20px;
+}
+
+.people-directory__hero-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(260px, 0.56fr);
+  gap: clamp(40px, 8vw, 150px);
+  align-items: end;
+}
+
+.people-directory__hero h1 {
+  max-width: 760px;
+  margin: 0;
+  color: var(--directory-ink);
+  font-family: 'ZTEAM Home Serif', 'Source Han Serif SC', 'Songti SC', serif;
+  font-size: 5rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.people-directory__hero-copy > p {
+  max-width: 410px;
+  margin: 0 0 7px;
+  color: var(--directory-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.people-directory__toolbar-sentinel {
+  height: 1px;
+  margin-bottom: -1px;
+}
+
+.people-directory__toolbar {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px;
+  min-height: 106px;
+  padding: 24px max(32px, calc((100vw - 1320px) / 2));
+  border-bottom: 1px solid var(--directory-line);
+  background: var(--directory-page);
+  transition: none;
+}
+
+.people-directory__toolbar.is-stuck {
+  background: rgba(4, 8, 22, 0.96);
+  box-shadow: 0 12px 28px rgba(0, 4, 18, 0.28);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.people-directory__search {
+  max-width: 720px;
+}
+
+.people-directory__search input {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--directory-line);
+  border-radius: 4px;
+  background: var(--directory-surface);
+  box-shadow: none;
+  color: var(--directory-ink);
+  font-family: inherit;
+  font-size: 0.98rem;
+}
+
+.people-directory__search input::placeholder {
+  color: var(--directory-muted);
+  opacity: 1;
+}
+
+.people-directory__search input:hover {
+  border-color: rgba(160, 180, 236, 0.46);
+}
+
+.people-directory__search input:focus {
+  border-color: var(--directory-accent);
+  outline: 2px solid var(--directory-focus);
+  outline-offset: 3px;
+}
+
+.people-directory__stats {
+  min-width: 13rem;
+  color: var(--directory-muted);
+  text-align: right;
+}
+
+.people-directory__stats strong {
+  color: var(--directory-ink);
+  font-size: 0.96rem;
+  font-weight: 650;
+}
+
+.people-directory__stats span {
+  font-size: 0.8rem;
+}
+
+.people-directory__content {
+  width: min(1320px, calc(100vw - 64px));
+  grid-template-columns: minmax(196px, 242px) minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 84px);
+  margin: 0 auto;
+  padding: 48px 0 88px;
+}
+
+.people-directory__filters {
+  top: 128px;
+  padding-right: 0;
+  border-right: 0;
+}
+
+.people-directory__filter-heading {
+  margin-bottom: 20px;
+}
+
+.people-directory__filter-heading h2 {
+  color: var(--directory-ink);
+  font-family: 'ZTEAM Home Serif', 'Source Han Serif SC', 'Songti SC', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.people-directory__filter-heading button,
+.people-directory__empty button {
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--directory-muted-strong);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-decoration-color: rgba(154, 172, 255, 0.48);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.people-directory__filter-heading button:hover,
+.people-directory__filter-heading button:focus-visible,
+.people-directory__empty button:hover,
+.people-directory__empty button:focus-visible {
+  border-color: transparent;
+  color: var(--directory-ink);
+}
+
+.people-directory__filter-group {
+  gap: 8px;
+  padding: 20px 0;
+  border-top-color: var(--directory-line);
+}
+
+.people-directory__filter-group legend {
+  margin-bottom: 8px;
+}
+
+.people-directory__check {
+  gap: 10px;
+  color: var(--directory-muted-strong);
+  font-size: 0.9rem;
+}
+
+.people-directory__check input {
+  border-radius: 2px;
+  accent-color: var(--directory-accent);
+}
+
+.people-directory__check small {
+  color: var(--directory-muted);
+}
+
+.people-directory__check:hover,
+.people-directory__check:has(input:focus-visible) {
+  color: var(--directory-ink);
+}
+
+.people-directory__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.people-card {
+  grid-template-columns: minmax(132px, 37%) minmax(0, 1fr);
+  min-height: 304px;
+  overflow: hidden;
+  border: 1px solid var(--directory-line);
+  border-radius: 4px;
+  background: var(--directory-surface);
+  box-shadow: none;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.people-card:hover,
+.people-card:focus-within {
+  border-color: rgba(154, 172, 255, 0.62);
+  background: var(--directory-surface-strong);
+  transform: translateY(-2px);
+}
+
+.people-card__image {
+  min-height: 304px;
+  background: #14294d;
+}
+
+.people-card__image img {
+  filter: saturate(0.82) contrast(1.04);
+  transition: transform 180ms ease;
+}
+
+.people-card:hover .people-card__image img,
+.people-card:focus-within .people-card__image img {
+  transform: scale(1.025);
+}
+
+.people-card__body {
+  padding: 22px 20px 18px;
+}
+
+.people-card__meta {
+  margin: 0 0 12px;
+}
+
+.people-card h3 {
+  color: var(--directory-ink);
+  font-family: 'ZTEAM Home Serif', 'Source Han Serif SC', 'Songti SC', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.people-card h3 a {
+  color: inherit;
+}
+
+.people-card h3 a:hover,
+.people-card h3 a:focus-visible {
+  color: var(--directory-accent-strong);
+}
+
+.people-card__body > div > p:not(.people-card__meta) {
+  margin-top: 10px;
+  color: var(--directory-muted);
+  font-size: 0.92rem;
+  line-height: 1.48;
+}
+
+.people-card__footer {
+  gap: 10px;
+  margin-top: 28px;
+  color: var(--directory-muted);
+  font-size: 0.78rem;
+}
+
+.people-card__footer ul {
+  gap: 6px;
+}
+
+.people-card__footer li {
+  padding: 5px 8px;
+  border-color: rgba(160, 179, 235, 0.18);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--directory-muted-strong);
+}
+
+.people-directory__empty {
+  min-height: 300px;
+  padding: 48px;
+  border-color: var(--directory-line);
+  border-radius: 4px;
+  background: var(--directory-surface);
+}
+
+.people-directory__empty h2 {
+  color: var(--directory-ink);
+  font-family: 'ZTEAM Home Serif', 'Source Han Serif SC', 'Songti SC', serif;
+  font-size: 2.6rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.people-directory__empty p {
+  color: var(--directory-muted);
+}
+
+.people-directory__more {
+  min-height: 42px;
+  margin: 28px auto 0;
+  padding: 0 18px;
+  border: 1px solid var(--directory-accent);
+  border-radius: 4px;
+  background: var(--directory-accent);
+  box-shadow: none;
+  color: #06102a;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.people-directory__more:hover,
+.people-directory__more:focus-visible {
+  border-color: var(--directory-accent-strong);
+  background: var(--directory-accent-strong);
+  color: #06102a;
+}
+
+.people-directory__site-header a:focus-visible,
+.people-directory__filter-heading button:focus-visible,
+.people-directory__empty button:focus-visible,
+.people-directory__more:focus-visible,
+.people-card h3 a:focus-visible,
+.people-directory__mobile-filters summary:focus-visible {
+  outline: 2px solid var(--directory-focus);
+  outline-offset: 4px;
+}
+
+@media (max-width: 74em) {
+  .people-directory__hero h1 {
+    font-size: 4rem;
+  }
+
+  .people-directory__content {
+    grid-template-columns: 1fr;
+  }
+
+  .people-directory__filters {
+    position: relative;
+    top: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .people-directory__filter-heading {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  .people-directory__filter-group {
+    grid-template-columns: 1fr;
+    padding: 16px 0;
+  }
+}
+
+@media (max-width: 46em) {
+  .people-directory {
+    padding-top: 0;
+  }
+
+  .people-directory__hero,
+  .people-directory__content {
+    width: min(100%, calc(100vw - 40px));
+  }
+
+  .people-directory__hero {
+    min-height: 0;
+    padding: 48px 0 44px;
+  }
+
+  .people-directory__eyebrow {
+    margin-bottom: 16px;
+  }
+
+  .people-directory__hero-copy {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .people-directory__hero h1 {
+    max-width: 370px;
+    font-size: 2.9rem;
+    line-height: 1.04;
+  }
+
+  .people-directory__hero-copy > p {
+    max-width: 34rem;
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.62;
+  }
+
+  .people-directory__toolbar {
+    gap: 14px;
+    min-height: 0;
+    padding: 20px;
+    border-bottom-color: var(--directory-line);
+    background: var(--directory-page);
+  }
+
+  .people-directory__toolbar.is-stuck {
+    background: var(--directory-page);
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .people-directory__stats {
+    text-align: left;
+  }
+
+  .people-directory__mobile-filters {
+    width: min(100%, calc(100vw - 40px));
+    margin: 0 auto;
+    border: 1px solid var(--directory-line);
+    border-radius: 4px;
+    background: var(--directory-surface);
+  }
+
+  .people-directory__mobile-filters summary {
+    min-height: 56px;
+    padding: 0 14px;
+  }
+
+  .people-directory__mobile-filters summary span {
+    color: var(--directory-ink);
+    font-size: 0.94rem;
+    font-weight: 650;
+  }
+
+  .people-directory__mobile-filters summary small {
+    color: var(--directory-muted);
+  }
+
+  .people-directory__mobile-filter-body {
+    border-top-color: var(--directory-line);
+  }
+
+  .people-directory__mobile-filters .people-directory__filter-group {
+    border-top-color: var(--directory-line);
+  }
+
+  .people-directory__content {
+    padding: 28px 0 64px;
+  }
+
+  .people-directory__grid {
+    gap: 16px;
+  }
+
+  .people-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .people-card__image {
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+
+  .people-card__body {
+    min-height: 198px;
+    padding: 20px;
+  }
+
+  .people-card h3 {
+    font-size: 2.1rem;
+  }
+
+  .people-card__footer {
+    margin-top: 24px;
+  }
+
+  .people-directory__empty {
+    padding: 32px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .people-card,
+  .people-card__image img,
+  .people-directory__main-nav a::after {
+    transition: none;
   }
 }
 </style>

@@ -1,495 +1,131 @@
 ---
-import BaseLayout from '@/layouts/base-layout.astro';
 import SiteFooter from '@/components/astro/site-footer/index.astro';
-import TeamCircularGallery from '@/components/vue/team-circular-gallery/index.vue';
-import { teamPhilosophyPrinciples } from '@/data/team-philosophy-demo';
-import '@/styles/home.css';
+import KnowledgeMotion from '@/components/astro/knowledge-motion/index.astro';
+import TeamAvatarLoop from '@/components/astro/team-avatar-loop/index.astro';
+import DigitalHumanProduct from '@/components/astro/digital-human-product/index.astro';
+import BaseLayout from '@/layouts/base-layout.astro';
 import { withBase } from '@/utils/url';
 
-const teamArtwork = {
-  liwenbo: withBase('/assets/team/liwenbo-color-v2.webp'),
-  mika: withBase('/assets/team/mika-chen.png'),
-  rina: withBase('/assets/team/rina-ko.png'),
-  sam: withBase('/assets/team/sam-color-v2.webp'),
-};
-const projectArtwork = {
-  knowledge: withBase('/assets/projects/ai-knowledge-base.webp'),
-  persona: withBase('/assets/projects/ai-digital-human.webp'),
-  framework: withBase('/assets/projects/zelpis-framework.webp'),
-  website: withBase('/assets/projects/ai-website.webp'),
-};
-const teamMembers = [
+import '@/styles/home-experience.css';
+
+const principles = [
   {
-    id: '01',
-    image: teamArtwork.liwenbo,
-    name: 'Hao Yu',
-    role: '产品体验设计师',
+    index: '01',
+    title: '先理解，\n再生成。',
+    body: '每一项能力都要先落在真实工作中。我们先看清问题、角色与边界，再决定模型、界面和自动化如何进入。',
+    signal: '理解人的处境，也理解系统的责任。',
   },
   {
-    id: '02',
-    image: teamArtwork.sam,
-    name: 'Ming Ze',
-    role: '创意技术工程师',
+    index: '02',
+    title: '让技术\n保持可感。',
+    body: '复杂的系统不该制造新的理解成本。清晰的语气、反馈和责任边界，决定一项 AI 能力是否真的会被使用。',
+    signal: '能力可以复杂，体验必须平静。',
   },
   {
-    id: '03',
-    image: teamArtwork.mika,
-    name: 'Mika Chen',
-    role: '交付系统',
+    index: '03',
+    title: '交付不是\n最后一幕。',
+    body: '上线之后的对话、问题和数据，才是下一轮产品判断的开始。我们把持续校正和运营也纳入设计。',
+    signal: '每次真实使用，都是下一次迭代的输入。',
   },
-  {
-    id: '04',
-    image: teamArtwork.rina,
-    name: 'Rina Ko',
-    role: 'AI 产品叙事',
-  },
-  {
-    id: '05',
-    image: teamArtwork.liwenbo,
-    name: 'Rina Ko',
-    role: '视觉语言',
-  },
-  {
-    id: '06',
-    image: teamArtwork.sam,
-    name: 'Elias West',
-    role: '沉浸式前端',
-  },
-  {
-    id: '07',
-    image: teamArtwork.liwenbo,
-    name: 'Juno Hale',
-    role: '品牌动效',
-  },
-  {
-    id: '08',
-    image: teamArtwork.sam,
-    name: 'Kai Nolan',
-    role: 'AI 产品叙事',
-  },
-].slice(0, 4);
+] as const;
 ---
 
 <BaseLayout
-  title="ZTEAM | 以人为本的 AI 产品系统"
+  title="ZTEAM | AI 产品工作室"
+  description="ZTEAM 将业务理解、产品体验、AI 能力与工程交付相融和，助力复杂构想可靠落地并持续发展。"
   hideDefaultNav
   lang="zh-CN"
   loadRemoteFonts={false}
   preloadLocalFonts={true}
 >
-  <div class="page-shell">
-    <header class="site-header" aria-label="Primary">
-      <div class="site-header-shell">
-        <a class="brand" href={withBase('/')} aria-label="返回 ZTEAM 首页">ZTEAM</a>
-        <nav class="main-nav" aria-label="Main navigation">
-          <a href="#product">产品</a>
-          <a href={withBase('/field-notes/')}>笔记</a>
-          <a href="#team">团队</a>
+  <div class="zhome" data-zhome>
+    <a class="zhome-skip-link" href="#main-content">跳到主要内容</a>
+
+    <header class="zhome-nav" data-zhome-nav aria-label="主页导航">
+      <div class="zhome-nav__shell">
+        <a class="zhome-brand" href={withBase('/')} aria-label="返回 ZTEAM 首页">ZTEAM</a>
+        <nav aria-label="主要导航">
+          <a href="#product" data-nav-section="product">产品</a>
+          <a href="#knowledge" data-nav-section="knowledge">洞察</a>
+          <a href="#team-field" data-nav-section="team-field">团队</a>
           <a href={withBase('/contact/')}>联系</a>
         </nav>
       </div>
     </header>
 
-    <main>
-      <section class="hero" id="hero">
-        <div class="hero-light-rays" data-hero-light-rays aria-hidden="true"></div>
-        <div class="hero-field" aria-hidden="true">
-          <div class="field-surface">
-            <div class="shader-layer" data-webgl-layer></div>
-            <div class="field-veil"></div>
-            <div class="flow flow--top" data-depth="0.42">
-              <div class="flow-visual flow-visual--top"></div>
-            </div>
-            <div class="flow flow--mid" data-depth="0.58">
-              <div class="flow-visual flow-visual--mid"></div>
-            </div>
-            <div class="flow flow--low" data-depth="0.74">
-              <div class="flow-visual flow-visual--low"></div>
-            </div>
-            <div class="flow flow--tail" data-depth="0.5">
-              <div class="flow-visual flow-visual--tail"></div>
-            </div>
-
-            <div class="lattice lattice--top" data-depth="0.3">
-              <div class="lattice-lines"></div>
-            </div>
-            <div class="lattice lattice--bottom" data-depth="0.34">
-              <div class="lattice-lines"></div>
-            </div>
-
-            <div class="mist mist--warm-left" data-depth="1.05">
-              <div class="mist-visual mist-visual--warm-left"></div>
-            </div>
-            <div class="mist mist--central" data-depth="0.72">
-              <div class="mist-visual mist-visual--central"></div>
-            </div>
-            <div class="mist mist--top-veil" data-depth="0.4">
-              <div class="mist-visual mist-visual--top-veil"></div>
-            </div>
-            <div class="mist mist--cool-right" data-depth="1.15">
-              <div class="mist-visual mist-visual--cool-right"></div>
-            </div>
-            <div class="mist mist--warm-right" data-depth="0.62">
-              <div class="mist-visual mist-visual--warm-right"></div>
-            </div>
-            <div class="mist mist--green-floor" data-depth="0.55">
-              <div class="mist-visual mist-visual--green-floor"></div>
-            </div>
-            <div class="mist mist--blue-floor" data-depth="0.85">
-              <div class="mist-visual mist-visual--blue-floor"></div>
-            </div>
-
-            <div class="cursor-cloud cursor-cloud--primary"></div>
-            <div class="cursor-cloud cursor-cloud--secondary"></div>
-            <div class="grain"></div>
-          </div>
+    <main id="main-content" tabindex="-1">
+      <section class="zhome-hero" id="hero" aria-labelledby="zhome-title">
+        <canvas class="zhome-hero__field" data-hero-field aria-hidden="true"></canvas>
+        <div class="zhome-hero__veil" aria-hidden="true"></div>
+        <div class="zhome-hero__copy">
+          <p class="zhome-kicker" data-hero-reveal>AI PRODUCT STUDIO / ZTEAM</p>
+          <h1 id="zhome-title" data-hero-reveal>
+            从构想<br class="zhome-hero__title-break" />到产品
+          </h1>
+          <p class="zhome-hero__lede" data-hero-reveal>
+            我们把业务理解、产品体验、AI 能力与工程交付相融和，<br
+              class="zhome-hero__lede-break"
+            />助力复杂构想在落地的同时也可以持续化发展。
+          </p>
+          <p class="zhome-hero__origin" data-hero-reveal>FROM CONCEPT TO PRODUCT</p>
         </div>
 
-        <div class="hero-copy">
-          <div class="hero-copy-shell">
-            <p class="eyebrow" data-reveal>以业务目标为起点的 AI 产品工作室</p>
-            <h1 data-reveal aria-label="将 AI 能力转化为人们真正用得上的产品">
-              <span class="hero-title-line hero-title-line--desktop" aria-hidden="true">将 AI 能力转化为</span>
-              <span class="hero-title-line hero-title-line--desktop" aria-hidden="true">人们真正用得上的产品</span>
-              <span class="hero-title-line hero-title-line--mobile" aria-hidden="true">将 AI 能力</span>
-              <span class="hero-title-line hero-title-line--mobile" aria-hidden="true">转化为人们真正</span>
-              <span class="hero-title-line hero-title-line--mobile" aria-hidden="true">用得上的产品</span>
-            </h1>
-            <p class="lede" data-reveal>我们用 AI 回应真实业务挑战，打造兼具品质与长期价值的产品服务。</p>
-          </div>
-        </div>
-
-        <!-- <div class="hero-chapter-cue" aria-hidden="true">
-          <div class="hero-chapter-cue-content">
-            <span>01 / Selected systems</span>
-            <span class="hero-chapter-cue-arrow">&#8595;</span>
-          </div>
-          <div class="hero-chapter-cue-rule"></div>
-          <div class="hero-chapter-cue-preview"></div>
-        </div> -->
-      </section>
-
-      <section class="project-field" id="product" aria-labelledby="project-title">
-        <div class="project-pinned">
-          <div class="project-atmosphere" aria-hidden="true">
-            <div class="project-haze project-haze--warm"></div>
-            <div class="project-haze project-haze--cool"></div>
-            <div class="project-haze project-haze--white"></div>
-            <div class="project-orbit project-orbit--left"></div>
-            <div class="project-orbit project-orbit--right"></div>
-          </div>
-
-          <div class="project-intro">
-            <p class="project-kicker">产品索引 / 工作室作品</p>
-            <div class="project-intro-grid">
-              <h2 id="project-title" data-scroll-reveal="headline">我们的产品</h2>
-              <!-- <p class="project-copy" data-scroll-reveal>
-                从知识基础设施到数字入口，每一个项目都被设计为清晰可理解、值得信赖且能够落地的系统。
-              </p> -->
-            </div>
-          </div>
-
-          <article class="project-stage project-stage--model-index" aria-label="工作室产品索引">
-            <div class="project-stage-glow" aria-hidden="true"></div>
-
-            <div class="project-preview project-preview--model">
-              <div class="project-preview-shell model-index-shell">
-                <div class="model-index-stack" aria-hidden="true">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
-
-                <div class="model-index" aria-label="工作室产品索引">
-                  <article class="model-entry model-entry--knowledge">
-                    <div class="model-entry-visual model-entry-visual--knowledge" aria-hidden="true">
-                      <img
-                        class="model-entry-art"
-                        src={projectArtwork.knowledge}
-                        alt=""
-                        width="720"
-                        height="720"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                    <div class="model-entry-heading">
-                      <p class="model-entry-number">01 / 知识系统</p>
-                      <h3>AI 知识库</h3>
-                      <p class="model-entry-role">知识系统</p>
-                    </div>
-                    <div class="model-entry-copy">
-                      <p>把资料、流程和团队经验沉淀成可追问、可引用、可持续迭代的知识系统。</p>
-                      <div class="model-entry-meta">
-                        <ul class="model-entry-tags" aria-label="AI 知识库交付内容">
-                          <li>资料摄取</li>
-                          <li>语义检索</li>
-                          <li>引用溯源</li>
-                        </ul>
-                        <a
-                          class="project-more-link"
-                          href={withBase('/projects/ai-knowledge-base/')}
-                          aria-label="了解 AI 知识库"
-                        >
-                          了解更多
-                        </a>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="model-entry model-entry--avatar">
-                    <div class="model-entry-visual model-entry-visual--avatar" aria-hidden="true">
-                      <img
-                        class="model-entry-art"
-                        src={projectArtwork.persona}
-                        alt=""
-                        width="720"
-                        height="720"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                    <div class="model-entry-heading">
-                      <p class="model-entry-number">02 / 数字人</p>
-                      <h3>AI 数字人</h3>
-                      <p class="model-entry-role">对话式数字人</p>
-                    </div>
-                    <div class="model-entry-copy">
-                      <p>让品牌拥有一个稳定、可对话、可承接咨询和服务场景的智能入口。</p>
-                      <div class="model-entry-meta">
-                        <ul class="model-entry-tags" aria-label="AI 数字人交付内容">
-                          <li>人格脚本</li>
-                          <li>语音视频</li>
-                          <li>知识接入</li>
-                        </ul>
-                        <a
-                          class="project-more-link"
-                          href={withBase('/projects/ai-digital-human/')}
-                          aria-label="了解 AI 数字人"
-                        >
-                          了解更多
-                        </a>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="model-entry model-entry--zelpis">
-                    <div class="model-entry-visual model-entry-visual--zelpis" aria-hidden="true">
-                      <img
-                        class="model-entry-art"
-                        src={projectArtwork.framework}
-                        alt=""
-                        width="720"
-                        height="720"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                    <div class="model-entry-heading">
-                      <p class="model-entry-number">03 / 智能体框架</p>
-                      <h3>Zelpis 框架</h3>
-                      <p class="model-entry-role">智能体框架</p>
-                    </div>
-                    <div class="model-entry-copy">
-                      <p>为 Agent 应用提供工具调用、记忆、评测和部署约束的工程底座。</p>
-                      <div class="model-entry-meta">
-                        <ul class="model-entry-tags" aria-label="Zelpis 框架交付内容">
-                          <li>运行时</li>
-                          <li>记忆模块</li>
-                          <li>工具调用</li>
-                        </ul>
-                        <a
-                          class="project-more-link"
-                          href={withBase('/projects/zelpis-framework/')}
-                          aria-label="了解 Zelpis 框架"
-                        >
-                          了解更多
-                        </a>
-                      </div>
-                    </div>
-                  </article>
-
-                  <article class="model-entry model-entry--website">
-                    <div class="model-entry-visual model-entry-visual--website" aria-hidden="true">
-                      <img
-                        class="model-entry-art"
-                        src={projectArtwork.website}
-                        alt=""
-                        width="720"
-                        height="720"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
-                    <div class="model-entry-heading">
-                      <p class="model-entry-number">04 / AI 官网</p>
-                      <h3>AI 官网</h3>
-                      <p class="model-entry-role">官网体验</p>
-                    </div>
-                    <div class="model-entry-copy">
-                      <p>用视觉、动效和信息架构，把复杂 AI 能力转化为可信的第一印象。</p>
-                      <div class="model-entry-meta">
-                        <ul class="model-entry-tags" aria-label="AI 官网交付内容">
-                          <li>首屏动效</li>
-                          <li>设计系统</li>
-                          <li>静态构建</li>
-                        </ul>
-                        <a class="project-more-link" href={withBase('/projects/ai-website/')} aria-label="了解 AI 官网">
-                          了解更多
-                        </a>
-                      </div>
-                    </div>
-                  </article>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- <div class="project-tail">
-            <p class="project-tail-label">NEXT / PROJECT SIGNAL</p>
-            <p class="project-tail-copy">
-              Each project can expand into a selected case without introducing a hard section break: the index becomes a
-              calm navigation layer for deeper work.
-            </p>
-            <div class="project-links" id="notes">
-              <span>01 AI 知识库</span>
-              <span>02 AI 数字人</span>
-              <span>03 Zelpis 框架</span>
-              <span>04 AI 官网</span>
-            </div>
-          </div> -->
+        <div class="zhome-hero__symbol" data-hero-symbol data-z-field aria-hidden="true">
+          <canvas class="zhome-hero__symbol-canvas" data-z-field-canvas></canvas>
         </div>
       </section>
 
-      <section class="team-field" id="team" aria-labelledby="team-title">
-        <div class="team-pin-stage">
-          <div class="team-field-shell">
-            <div class="team-atmosphere" aria-hidden="true">
-              <div class="team-haze team-haze--warm"></div>
-              <div class="team-haze team-haze--cool"></div>
-              <div class="team-haze team-haze--white"></div>
-              <div class="team-orbit team-orbit--left"></div>
-              <div class="team-orbit team-orbit--right"></div>
-              <div class="team-grain"></div>
-            </div>
-
-            <div class="team-intro">
-              <h2 id="team-title">我们的团队</h2>
-              <a class="team-directory-link" data-team-directory-link href={withBase('/team-detail/')}>查看完整团队</a>
-            </div>
-
-            <div class="team-gallery-stage">
-              <div class="team-notes-anchor" id="notes" aria-hidden="true"></div>
-
-              <div class="team-gallery-shell">
-                <div class="team-gallery-sr">
-                  <h3>画廊中的团队成员示例</h3>
-                  <ul>
-                    {
-                      teamMembers.map((member) => (
-                        <li>
-                          {member.name} - {member.role}
-                        </li>
-                      ))
-                    }
-                  </ul>
-                </div>
-
-                <TeamCircularGallery
-                  items={teamMembers}
-                  bend={3.2}
-                  scrollSpeed={2.1}
-                  scrollEase={0.055}
-                  client:visible={{ rootMargin: '420px 0px' }}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+      <section
+        class="zhome-product zhome-product--digital-human"
+        id="product"
+        aria-labelledby="digital-human-title"
+        data-product-section
+      >
+        <DigitalHumanProduct embedded />
       </section>
 
-      <section class="philosophy-field" id="philosophy" aria-labelledby="philosophy-title">
-        <div class="philosophy-stage" aria-hidden="true">
-          <div class="philosophy-line"></div>
-          <div class="philosophy-word" data-philosophy-word>理念</div>
+      <KnowledgeMotion sectionId="knowledge" />
+
+      <TeamAvatarLoop sectionId="team-field" />
+
+      <!-- <section class="zhome-principles" id="philosophy" aria-labelledby="principles-title">
+        <div class="zhome-principles__heading">
+          <p class="zhome-kicker">THE WAY WE WORK</p>
+          <h2 id="principles-title" data-home-philosophy-smoke>
+            <span class="zhome-principles__smoke-fragment" data-home-smoke-fragment>
+              <span class="zhome-principles__smoke-ghost" aria-hidden="true">和技术一起，</span>
+              <span class="zhome-principles__smoke-text">和技术一起，</span>
+            </span>
+            <span class="zhome-principles__smoke-fragment" data-home-smoke-fragment>
+              <span class="zhome-principles__smoke-ghost" aria-hidden="true">也和人一起。</span>
+              <span class="zhome-principles__smoke-text">也和人一起。</span>
+            </span>
+          </h2>
         </div>
 
-        <div class="philosophy-layout">
-          <nav class="philosophy-progress" aria-label="团队方法阅读进度">
-            <p class="philosophy-progress-count">
-              <span data-philosophy-current>01</span><span aria-hidden="true"> / </span><span>04</span>
-            </p>
-            <ol>
-              {
-                teamPhilosophyPrinciples.map((principle, index) => (
-                  <li>
-                    <a
-                      href={`#principle-${principle.id}`}
-                      data-philosophy-progress-index={principle.id}
-                      aria-current={index === 0 ? 'step' : undefined}
-                    >
-                      <span class="philosophy-progress-label">
-                        原则 {principle.id}：{principle.short}
-                      </span>
-                    </a>
-                  </li>
-                ))
-              }
-            </ol>
-          </nav>
-
-          <div class="philosophy-stack">
-            <article class="philosophy-panel philosophy-panel--hero">
-              <div class="philosophy-panel-shell">
-                <!-- <p class="philosophy-kicker">团队limi / 四项原则</p> -->
-                <h2 id="philosophy-title">我们的理念</h2>
-                <p class="philosophy-lede">四项理念，把 AI 能力转化为人们看得懂、用得上并能持续改进的系统。</p>
-              </div>
-            </article>
-
-            {
-              teamPhilosophyPrinciples.map((principle, index) => (
-                <article
-                  class="philosophy-panel"
-                  id={`principle-${principle.id}`}
-                  aria-labelledby={`principle-${principle.id}-title`}
-                  data-philosophy-panel
-                  data-word={principle.short}
-                  data-accent={principle.accent}
-                  data-index={principle.id}
-                >
-                  <div class="philosophy-panel-shell">
-                    <p class="philosophy-panel-id">
-                      原则 {principle.id} / {principle.short}
-                    </p>
-                    <h3 id={`principle-${principle.id}-title`}>{principle.title}</h3>
-                    <p class="philosophy-panel-body">{principle.body}</p>
-                    <div class="philosophy-evidence">
-                      <p>我们的做法</p>
-                      <p>{principle.evidence}</p>
-                    </div>
-                    <p class="philosophy-panel-note">{principle.note}</p>
-                    {index === teamPhilosophyPrinciples.length - 1 && (
-                      <a class="philosophy-notes-link" href={withBase('/field-notes/')}>
-                        阅读笔记
-                      </a>
-                    )}
-                  </div>
-                </article>
-              ))
-            }
-          </div>
+        <div class="zhome-principles__list">
+          {
+            principles.map((principle, index) => (
+              <article class:list={['zhome-principle', `zhome-principle--${index + 1}`]} data-principle>
+                <canvas class="zhome-principle__blur" data-shape-blur aria-hidden="true" />
+                <span>{principle.index}</span>
+                <h3>{principle.title}</h3>
+                <p>{principle.body}</p>
+                <strong>{principle.signal}</strong>
+              </article>
+            ))
+          }
         </div>
-      </section>
+      </section> -->
 
-      <SiteFooter scrollReveal />
+      <SiteFooter />
     </main>
   </div>
 
-  <div class="team-directory-transition-curtain" aria-hidden="true"></div>
-
   <script>
-    import '@/scripts/home-motion.js';
-    import '@/scripts/team-directory-transition.js';
+    import '@/scripts/home-experience.js';
+    import '@/scripts/home-section-transitions';
+    import '@/scripts/home-team-scroll.js';
+    import '@/scripts/z-field';
   </script>
 </BaseLayout>

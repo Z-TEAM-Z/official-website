@@ -1,0 +1,56 @@
+---
+import { withBase } from '@/utils/url';
+import { AsciiImage } from '@/components/react/ascii-image';
+
+interface Props {
+  embedded?: boolean;
+}
+
+const { embedded = false } = Astro.props;
+
+import '@/styles/digital-human-product.css';
+---
+
+<div class:list={['digital-human-product', { 'digital-human-product--embedded': embedded }]} data-digital-human-product>
+  {
+    !embedded && (
+      <header class="digital-human-product__nav" aria-label="数字人产品导航">
+        <a class="digital-human-product__brand" href={withBase('/')} aria-label="返回 ZTEAM 首页">
+          ZTEAM
+        </a>
+        <nav aria-label="产品页导航">
+          <a href={withBase('/#product')}>产品</a>
+          <a href={withBase('/field-notes/')}>洞察</a>
+          <a href={withBase('/team-detail/')}>团队</a>
+          <a href={withBase('/contact/')}>联系</a>
+        </nav>
+        <div class="digital-human-product__nav-actions">
+          <a class="digital-human-product__nav-link" href={withBase('/contact/')}>
+            登录
+          </a>
+          <a
+            class="digital-human-product__nav-cta"
+            href="mailto:hello@zteam.ai?subject=AI%20%E6%95%B0%E5%AD%97%E4%BA%BA%E6%96%B9%E6%A1%88"
+          >
+            开始对话
+          </a>
+        </div>
+      </header>
+    )
+  }
+
+  <section class="digital-human-hero" aria-labelledby="digital-human-title">
+    <h1 class="digital-human-eyebrow" id="digital-human-title" data-scroll-float>ZTEAM / AI DIGITAL HUMAN</h1>
+    <div class="digital-human-hero__art">
+      <AsciiImage client:only="react" src={withBase('/assets/projects/product.png')} />
+    </div>
+    <div class="digital-human-hero__actions">
+      <a
+        class="digital-human-button digital-human-button--primary"
+        href="mailto:hello@zteam.ai?subject=AI%20%E6%95%B0%E5%AD%97%E4%BA%BA%E6%96%B9%E6%A1%88"
+      >
+        讨论数字人方案 <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+</div>

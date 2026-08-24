@@ -1,0 +1,22 @@
+[data-scroll-float] {
+  perspective: 800px;
+}
+
+[data-scroll-float] .scroll-float-char {
+  display: inline-block;
+  backface-visibility: hidden;
+  transform-origin: 50% 100%;
+  white-space: pre;
+}
+
+[data-scroll-float][data-scroll-float-ready='true'] .scroll-float-char {
+  will-change: transform, opacity, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-float] .scroll-float-char {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}

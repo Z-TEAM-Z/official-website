@@ -70,21 +70,21 @@ const resultPreviewDescription =
   note.data.resultPreview?.description ?? '将它作为完成检查，再把这套方法放进自己的项目。';
 ---
 
-<BaseLayout title={`${note.data.title} | 笔记`} description={note.data.description} hideDefaultNav lang="zh-CN">
+<BaseLayout title={`${note.data.title} | 洞察`} description={note.data.description} hideDefaultNav lang="zh-CN">
   <div
     class="field-note-detail-page"
     data-accent={topicMeta.accent}
     data-layout={layoutKey}
     data-hero-style={note.data.heroStyle ?? 'title-only'}
   >
-    <header class="field-note-detail-header" aria-label="笔记导航">
+    <header class="field-note-detail-header" aria-label="洞察导航">
       <div class="field-note-detail-header-shell">
         <a class="field-note-detail-brand" href={withBase('/')} aria-label="ZTEAM 首页"> ZTEAM </a>
 
         <nav class="field-note-detail-nav" aria-label="主导航">
           <a href={withBase('/')}>首页</a>
           <a href={withBase('/#product')}>产品</a>
-          <a href={withBase('/field-notes/')}>笔记</a>
+          <a href={withBase('/field-notes/')}>洞察</a>
         </nav>
       </div>
     </header>
@@ -97,18 +97,18 @@ const resultPreviewDescription =
               <svg class="field-note-back-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M19 12H5M12 19l-7-7 7-7"></path>
               </svg>
-              返回笔记
+              返回洞察
             </a> -->
             <h1 id="field-note-title">{note.data.title}</h1>
             <p class="field-note-subtitle">{getFieldNoteSummary(note)}</p>
           </div>
 
-          <aside class="field-note-folio" aria-label="笔记快速信息">
+          <aside class="field-note-folio" aria-label="洞察快速信息">
             <p>FIELD NOTE / {fieldNoteNumber}</p>
             <p>{topicMeta.label} · {getFieldNoteReadingTime(note)} 分钟 · {accessMeta.label}</p>
             {
               note.data.tags && note.data.tags.length > 0 && (
-                <div class="field-note-folio-tags" aria-label="笔记标签">
+                <div class="field-note-folio-tags" aria-label="洞察标签">
                   {note.data.tags.slice(0, 4).map((tag) => (
                     <span>{tag}</span>
                   ))}
@@ -122,7 +122,9 @@ const resultPreviewDescription =
           !canReadFullNote && (
             <section class="field-note-access-strip" aria-labelledby="field-note-access-title">
               <div class="field-note-access-strip-copy">
-                <p class="field-note-kicker">{accessMeta.eyebrow} / 公开预览</p>
+                <p class="field-note-kicker" data-scroll-float>
+                  {accessMeta.eyebrow} / 公开预览
+                </p>
                 <h2 id="field-note-access-title">{accessMeta.singular}</h2>
                 <p>{accessMeta.description}</p>
               </div>
@@ -132,7 +134,7 @@ const resultPreviewDescription =
                   申请阅读权限
                 </a>
                 <a class="field-note-detail-footer-link" href={withBase('/field-notes/')}>
-                  浏览公开笔记
+                  浏览公开洞察
                 </a>
               </div>
             </section>
@@ -162,7 +164,9 @@ const resultPreviewDescription =
           note.data.takeaways && note.data.takeaways.length > 0 && (
             <section class="field-note-takeaways" aria-labelledby="field-note-takeaways-title">
               <div class="field-note-takeaways-heading">
-                <p class="field-note-kicker">要点 / 阅读指引</p>
+                <p class="field-note-kicker" data-scroll-float>
+                  要点 / 阅读指引
+                </p>
                 <h2 id="field-note-takeaways-title">读完这篇，你会带走什么。</h2>
               </div>
               <ul>
@@ -182,7 +186,9 @@ const resultPreviewDescription =
               <>
                 {isProcessNote && outcomeItems.length > 0 && (
                   <section class="field-note-result-preview" aria-labelledby="field-note-result-preview-title">
-                    <p class="field-note-kicker">结果 / 预览</p>
+                    <p class="field-note-kicker" data-scroll-float>
+                      结果 / 预览
+                    </p>
                     <h2 id="field-note-result-preview-title">{resultPreviewTitle}</h2>
                     <p>{resultPreviewDescription}</p>
                     <ul>
@@ -199,7 +205,9 @@ const resultPreviewDescription =
               </>
             ) : (
               <section class="field-note-preview-panel" aria-labelledby="field-note-preview-title">
-                <p class="field-note-kicker">公开预览</p>
+                <p class="field-note-kicker" data-scroll-float>
+                  公开预览
+                </p>
                 <h2 id="field-note-preview-title">{note.data.title}</h2>
                 <div class="field-note-preview-copy">
                   {previewParagraphs.map((paragraph) => (
@@ -213,8 +221,10 @@ const resultPreviewDescription =
           {
             relatedNotes.length > 0 && (
               <section class="field-note-related" aria-labelledby="field-note-related-title">
-                <p class="field-note-kicker">下一篇 / 继续阅读</p>
-                {/* <h2 id="field-note-related-title">沿着相关笔记继续。</h2> */}
+                <p class="field-note-kicker" data-scroll-float>
+                  下一篇 / 继续阅读
+                </p>
+                {/* <h2 id="field-note-related-title">沿着相关洞察继续。</h2> */}
                 <div class="field-note-related-list">
                   {relatedNotes.map((related) => (
                     <article class="field-note-related-card">
@@ -235,11 +245,13 @@ const resultPreviewDescription =
           }
         </article>
 
-        <aside class="field-note-rail" aria-label="笔记信息">
+        <aside class="field-note-rail" aria-label="洞察信息">
           {
             showOutline && (
               <div class="field-note-rail-card field-note-rail-card--outline">
-                <p class="field-note-kicker">目录 / 本文</p>
+                <p class="field-note-kicker" data-scroll-float>
+                  目录 / 本文
+                </p>
                 <nav class="field-note-outline" aria-label="本页内容">
                   {headings.map((heading) => (
                     <a href={`#${heading.slug}`}>{heading.text}</a>
@@ -250,7 +262,7 @@ const resultPreviewDescription =
           }
 
           <div class="field-note-rail-card">
-            <p class="field-note-kicker">笔记 / 信息</p>
+            <p class="field-note-kicker" data-scroll-float>洞察 / 信息</p>
             <dl class="field-note-rail-meta">
               <div>
                 <dt>形式</dt>
@@ -272,8 +284,8 @@ const resultPreviewDescription =
           </div>
 
           <div class="field-note-rail-card">
-            <p class="field-note-kicker">归档 / 下一步</p>
-            <a class="field-note-rail-link" href={withBase('/field-notes/')}>浏览全部笔记</a>
+            <p class="field-note-kicker" data-scroll-float>归档 / 下一步</p>
+            <a class="field-note-rail-link" href={withBase('/field-notes/')}>浏览全部洞察</a>
             <a class="field-note-rail-link" href={withBase('/')}>返回首页</a>
           </div>
         </aside>

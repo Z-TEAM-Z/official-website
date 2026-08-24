@@ -43,13 +43,13 @@ const getTopicFilterHref = (value: string) => {
 ---
 
 <BaseLayout
-  title="笔记 | ZTEAM"
-  description="ZTEAM 关于智能体实践、工作流、知识系统、前端交付与产品设计的学习笔记。"
+  title="洞察 | ZTEAM"
+  description="ZTEAM 关于智能体实践、工作流、知识系统、前端交付与产品设计的洞察。"
   hideDefaultNav
   lang="zh-CN"
 >
   <div class="field-notes-page">
-    <header class="field-notes-header" aria-label="笔记导航">
+    <header class="field-notes-header" aria-label="洞察导航">
       <div class="field-notes-header-shell">
         <a class="field-notes-brand" href={withBase('/')} aria-label="ZTEAM 首页"> ZTEAM </a>
 
@@ -64,24 +64,24 @@ const getTopicFilterHref = (value: string) => {
 
     <main>
       <section class="field-notes-hero" aria-labelledby="field-notes-title">
-        <p class="field-notes-kicker">ZTEAM / 笔记</p>
+        <p class="field-notes-kicker" data-scroll-float>ZTEAM / 洞察</p>
         <h1 class="field-notes-sr-only" id="field-notes-title">把做过的事，沉淀下来</h1>
         <p class="field-notes-strap">把做过的事，沉淀下来</p>
         <p class="field-notes-lede">记录产品、技术、设计与协作中的方法、判断与变化</p>
 
-        <div class="field-notes-summary-line" aria-label="笔记概览">
-          <span>{notes.length} 篇笔记</span>
+        <div class="field-notes-summary-line" aria-label="洞察概览">
+          <span>{notes.length} 篇洞察</span>
           <span>最近更新于 {latestDate}</span>
         </div>
       </section>
 
       <section class="field-notes-feature" aria-labelledby="field-notes-feature-title">
-        <h2 class="field-notes-sr-only" id="field-notes-feature-title">主推笔记</h2>
+        <h2 class="field-notes-sr-only" id="field-notes-feature-title">主推洞察</h2>
         <a
           class="featured-note-stage"
           href={withBase(getFieldNoteHref(featured))}
           data-accent={getFieldNoteTopicMeta(featured).accent}
-          aria-label={`阅读主推笔记：${featured.data.title}`}
+          aria-label={`阅读主推洞察：${featured.data.title}`}
         >
           <div class="featured-note-stage-surface" aria-hidden="true">
             <div class="featured-note-orb featured-note-orb--warm"></div>
@@ -98,7 +98,7 @@ const getTopicFilterHref = (value: string) => {
               <span>{getFieldNoteTopicMeta(featured).label}</span>
               <span>{formatFieldNoteDate(featured.data.pubDate)}</span>
             </div>
-            <p class="featured-note-stage-label">本期笔记</p>
+            <p class="featured-note-stage-label">本期洞察</p>
           </div>
 
           <article class="featured-note-copy">
@@ -113,14 +113,14 @@ const getTopicFilterHref = (value: string) => {
             <p class="featured-note-summary">{getFieldNoteSummary(featured)}</p>
             <div class="featured-note-footer">
               <span>{getFieldNoteProjectLabel(featured)}</span>
-              <span>阅读笔记</span>
+              <span>阅读洞察</span>
             </div>
           </article>
         </a>
       </section>
 
       <section class="field-notes-controls" aria-labelledby="field-notes-controls-title">
-        <h2 class="field-notes-sr-only" id="field-notes-controls-title">笔记筛选</h2>
+        <h2 class="field-notes-sr-only" id="field-notes-controls-title">洞察筛选</h2>
         <div class="field-notes-control">
           <p class="field-notes-control-label">主题</p>
           <div class="field-notes-pill-list">
@@ -187,7 +187,7 @@ const getTopicFilterHref = (value: string) => {
           }
         </div>
         <p class="field-notes-empty-state" data-filter-empty hidden={matchingNoteCount > 0} aria-live="polite">
-          当前筛选条件下暂时没有笔记，试试别的条件吧。
+          当前筛选条件下暂时没有洞察，试试别的条件吧。
         </p>
       </section>
     </main>

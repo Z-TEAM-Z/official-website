@@ -5,12 +5,12 @@ import { buildPhilosophyMotion } from './home-motion-philosophy.js';
 import { buildTeamMotion, primeTeamMotion } from './home-motion-team.js';
 import { bindSteadyNav } from './home-nav-motion.js';
 import { buildScrollTextReveal } from './home-scroll-text.js';
-import { initHeroLightRays } from './home-light-rays.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const hero = document.querySelector('#hero');
 const heroChapterCue = document.querySelector('.hero-chapter-cue');
+const heroSectionCue = document.querySelector('.hero-section-cue');
 const heroCopyShell = document.querySelector('.hero-copy-shell');
 const fieldSurface = document.querySelector('.field-surface');
 const projectField = document.querySelector('.project-field');
@@ -34,13 +34,11 @@ const heroTitleLines = gsap.utils
 const modelEntryCopies = gsap.utils.toArray('.model-entry-copy');
 const modelEntryMetaItems = gsap.utils.toArray('.model-entry-tags li, .project-more-link');
 const modelVisuals = gsap.utils.toArray('.model-entry-visual');
-const modelStackLayers = gsap.utils.toArray('.model-index-stack span');
 const reduceMotion = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 let homeMotionInitializationQueued = false;
 let homeMotionInitialized = false;
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-const alternatingProjectOffset = (index, distance) => (index % 2 === 0 ? -distance : distance);
 
 const restingPointerOpacity = (target, primary, secondary) => {
   if (target === primary) {
@@ -61,11 +59,19 @@ const restoreHero = () => {
   if (heroChapterCue) {
     gsap.set(heroChapterCue, { y: 0, opacity: 1 });
   }
+  if (heroSectionCue) {
+    gsap.set(heroSectionCue, { y: 0, opacity: 1, filter: 'blur(0px)' });
+  }
   if (fieldSurface) {
     gsap.set(fieldSurface, { x: 0, y: 0, scale: 1, opacity: 0 });
   }
   if (projectField) {
-    gsap.set(projectField, { '--handoff-fog-opacity': 0 });
+    gsap.set(projectField, {
+      '--handoff-fog-opacity': reduceMotion.matches ? 1 : 0,
+      '--handoff-edge-opacity': reduceMotion.matches ? 0.22 : 0,
+      '--handoff-curtain-y': reduceMotion.matches ? '0px' : '-48px',
+      '--handoff-curtain-scale': reduceMotion.matches ? 1 : 0.72,
+    });
   }
 };
 
@@ -141,6 +147,93 @@ const bindProjectEntryHover = () => {
   }
 };
 
+const bindRouteFeedback = () => {
+  const feedback = document.querySelector('[data-route-feedback]');
+  const links = gsap.utils.toArray('[data-route-label]').filter((link) => link instanceof HTMLAnchorElement);
+
+  if (!(feedback instanceof HTMLElement) || links.length === 0) {
+    return;
+  }
+
+  const announceRoute = (link) => {
+    const label = link.dataset.routeLabel;
+
+    if (label) {
+      feedback.textContent = `已选择：${label}`;
+    }
+  };
+
+  for (const link of links) {
+    link.addEventListener('focusin', () => announceRoute(link));
+    link.addEventListener('click', () => announceRoute(link));
+  }
+};
+
+const buildCapabilityJourney = () => {
+  const journey = projectField?.querySelector('[data-capability-journey]');
+  const progress = projectField?.querySelector('[data-capability-progress]');
+  const feedbackLabel = projectField?.querySelector('[data-capability-feedback-label]');
+  const feedbackRole = projectField?.querySelector('[data-capability-feedback-role]');
+  const journeyEntries = modelEntries.filter((entry) => entry.dataset.capabilityIndex);
+
+  if (!projectField || !journey || !progress || journeyEntries.length === 0) {
+    return;
+  }
+
+  const setActiveCapability = (entry, { animate = !reduceMotion.matches } = {}) => {
+    const index = entry.dataset.capabilityIndex;
+    const progressValue = (journeyEntries.indexOf(entry) + 1) / journeyEntries.length;
+
+    if (!index || progressValue <= 0) {
+      return;
+    }
+
+    projectField.dataset.activeCapability = index;
+
+    if (feedbackLabel instanceof HTMLElement && entry.dataset.capabilityLabel) {
+      feedbackLabel.textContent = entry.dataset.capabilityLabel;
+    }
+
+    if (feedbackRole instanceof HTMLElement && entry.dataset.capabilityRole) {
+      feedbackRole.textContent = entry.dataset.capabilityRole;
+    }
+
+    gsap.killTweensOf(progress);
+
+    if (animate) {
+      gsap.to(progress, {
+        scaleY: progressValue,
+        duration: 0.24,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      });
+      return;
+    }
+
+    gsap.set(progress, { scaleY: progressValue });
+  };
+
+  gsap.set(progress, { scaleY: 1 / journeyEntries.length, transformOrigin: 'top center' });
+  setActiveCapability(journeyEntries[0], { animate: false });
+
+  for (const entry of journeyEntries) {
+    entry.addEventListener('focusin', () => setActiveCapability(entry));
+
+    if (reduceMotion.matches) {
+      continue;
+    }
+
+    // The state changes at steps, keeping scroll work to composited transforms only.
+    ScrollTrigger.create({
+      trigger: entry,
+      start: 'top 58%',
+      end: 'bottom 42%',
+      onEnter: () => setActiveCapability(entry),
+      onEnterBack: () => setActiveCapability(entry),
+    });
+  }
+};
+
 const revealHero = () => {
   gsap.from('[data-reveal]:not(h1)', {
     y: 12,
@@ -176,43 +269,39 @@ const buildScrollMotion = () => {
   restoreHero();
 
   const useCompactProjectReveal = globalThis.innerWidth <= 560;
-  const rowDistance = globalThis.innerWidth <= 820 ? 72 : Math.min(300, Math.max(190, globalThis.innerWidth * 0.2));
+  const entryOffset = useCompactProjectReveal ? 22 : 32;
 
   gsap.set(projectAtmosphere, { opacity: 0.32 });
   gsap.set(projectIntro, { y: 60, opacity: 0.16 });
   gsap.set(projectStage, { y: 82, scale: 0.98, opacity: 0.34 });
   gsap.set(projectPreviewShell, { y: 54, scale: 0.96, opacity: 0.22, rotateX: -2, transformPerspective: 1200 });
-  gsap.set(modelStackLayers, { opacity: 0, scale: 1 });
-  gsap.set(modelEntries, {
-    x: (index) => (useCompactProjectReveal ? 0 : alternatingProjectOffset(index, rowDistance)),
-    y: useCompactProjectReveal ? 34 : 30,
-    z: 0,
-    rotation: 0,
-    rotationX: 0,
-    rotationY: 0,
-    scale: useCompactProjectReveal ? 0.985 : 0.96,
-    opacity: 0,
-    filter: useCompactProjectReveal ? 'none' : 'blur(4px)',
-    transformPerspective: 1400,
-    transformOrigin: '50% 50%',
-  });
-  gsap.set(modelEntryHeadings, {
-    x: (index) => (useCompactProjectReveal ? 0 : alternatingProjectOffset(index, 46)),
-    y: 12,
-    opacity: 0,
-  });
-  gsap.set(modelEntryCopies, {
-    x: (index) => (useCompactProjectReveal ? 0 : alternatingProjectOffset(index, 54) * -1),
-    y: 16,
-    opacity: 0,
-  });
-  gsap.set(modelEntryMetaItems, { y: 8, opacity: 0 });
-  gsap.set(modelVisuals, {
-    x: (index) => (useCompactProjectReveal ? 0 : alternatingProjectOffset(index, 52)),
-    y: useCompactProjectReveal ? 8 : 0,
-    scale: 0.88,
-    opacity: 0.28,
-  });
+
+  if (reduceMotion.matches) {
+    gsap.set(modelEntries, { y: 0, autoAlpha: 1 });
+    gsap.set(modelEntryHeadings, { y: 0, autoAlpha: 1 });
+    gsap.set(modelEntryCopies, { y: 0, autoAlpha: 1 });
+    gsap.set(modelEntryMetaItems, { y: 0, autoAlpha: 1 });
+    gsap.set(modelVisuals, { y: 0, scale: 1, autoAlpha: 1 });
+  } else {
+    gsap.set(modelEntries, {
+      y: entryOffset,
+      autoAlpha: 0,
+    });
+    gsap.set(modelEntryHeadings, {
+      y: 14,
+      autoAlpha: 0,
+    });
+    gsap.set(modelEntryCopies, {
+      y: 20,
+      autoAlpha: 0,
+    });
+    gsap.set(modelEntryMetaItems, { y: 10, autoAlpha: 0 });
+    gsap.set(modelVisuals, {
+      y: 10,
+      scale: 0.96,
+      autoAlpha: 0,
+    });
+  }
   if (projectTail) {
     gsap.set(projectTail, { y: 42, opacity: 0.12 });
   }
@@ -237,9 +326,21 @@ const buildScrollMotion = () => {
   if (heroChapterCue) {
     projectHandoffTimeline.to(heroChapterCue, { y: -12, opacity: 0.12 }, 0);
   }
+  if (heroSectionCue) {
+    projectHandoffTimeline.to(heroSectionCue, { y: -18, opacity: 0.08, filter: 'blur(3px)' }, 0);
+  }
   projectHandoffTimeline
     .to(fieldSurface, { scale: 1.012, y: -24, opacity: 0.72 }, 0)
-    .to(projectField, { '--handoff-fog-opacity': 0.86 }, 0.02)
+    .to(
+      projectField,
+      {
+        '--handoff-fog-opacity': 0.92,
+        '--handoff-edge-opacity': 0.72,
+        '--handoff-curtain-y': '0px',
+        '--handoff-curtain-scale': 1,
+      },
+      0.02,
+    )
     .to(projectAtmosphere, { opacity: 0.88, stagger: 0.04 }, 0.04)
     .to(projectIntro, { y: 0, opacity: 1 }, 0.08)
     .to(projectStage, { y: 0, scale: 1, opacity: 1 }, 0.14)
@@ -250,6 +351,10 @@ const buildScrollMotion = () => {
   }
 
   for (const [index, entry] of modelEntries.entries()) {
+    if (reduceMotion.matches) {
+      continue;
+    }
+
     const entryVisual = entry.querySelector('.model-entry-visual');
     const entryHeading = entry.querySelector('.model-entry-heading');
     const entryCopy = entry.querySelector('.model-entry-copy');
@@ -257,21 +362,23 @@ const buildScrollMotion = () => {
 
     gsap
       .timeline({
-        defaults: { ease: 'none' },
+        defaults: { ease: 'power3.out' },
         scrollTrigger: {
           trigger: entry,
-          start: () => (globalThis.innerWidth <= 820 ? 'top 102%' : 'top 118%'),
-          end: () => (globalThis.innerWidth <= 820 ? 'top 52%' : 'top 58%'),
+          start: () => (globalThis.innerWidth <= 820 ? 'top 96%' : 'top 92%'),
+          end: () => (globalThis.innerWidth <= 820 ? 'top 78%' : 'top 74%'),
           invalidateOnRefresh: true,
           refreshPriority: index + 2,
-          scrub: globalThis.innerWidth <= 820 ? 0.9 : 1.05,
+          scrub: globalThis.innerWidth <= 820 ? 0.4 : 0.5,
         },
       })
-      .to(entry, { x: 0, y: 0, scale: 1, opacity: 1, filter: 'blur(0px)' }, 0)
-      .to(entryVisual, { x: 0, y: 0, scale: 1, opacity: 1 }, 0.1)
-      .to([entryHeading, entryCopy], { x: 0, y: 0, opacity: 1, stagger: useCompactProjectReveal ? 0.035 : 0.06 }, 0.16)
-      .to(entryMetaItems, { y: 0, opacity: 1, stagger: 0.018 }, 0.28);
+      .to(entry, { y: 0, autoAlpha: 1 }, 0)
+      .to(entryVisual, { y: 0, scale: 1, autoAlpha: 1 }, 0.06)
+      .to([entryHeading, entryCopy], { y: 0, autoAlpha: 1, stagger: useCompactProjectReveal ? 0.03 : 0.05 }, 0.12)
+      .to(entryMetaItems, { y: 0, autoAlpha: 1, stagger: 0.016 }, 0.22);
   }
+
+  buildCapabilityJourney();
 
   const projectDepthTimeline = gsap
     .timeline({
@@ -306,6 +413,7 @@ const buildScrollMotion = () => {
     teamField,
     teamGalleryStage,
     teamIntro,
+    reduceMotion: reduceMotion.matches,
   });
   buildPhilosophyMotion({
     philosophyField,
@@ -321,9 +429,9 @@ const initializeHomeMotion = () => {
   }
 
   homeMotionInitialized = true;
-  initHeroLightRays();
   bindHeroPointer();
   bindProjectEntryHover();
+  bindRouteFeedback();
   buildScrollMotion();
   bindSteadyNav();
 };

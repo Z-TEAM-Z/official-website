@@ -1,0 +1,104 @@
+---
+import { avatarLoopMembers } from '@/data/team-avatar-loop-demo';
+import '@/styles/team-avatar-loop-demo.css';
+
+interface Props {
+  headingLevel?: 'h1' | 'h2';
+  sectionId?: string;
+}
+
+const { headingLevel = 'h2', sectionId = 'team-loop' } = Astro.props;
+const Heading = headingLevel;
+const titleId = `${sectionId}-title`;
+const summaryId = `${sectionId}-summary`;
+
+const railGroups = [
+  { className: 'avatar-loop-rail--north', members: avatarLoopMembers.slice(0, 20) },
+  { className: 'avatar-loop-rail--south', members: avatarLoopMembers.slice(20) },
+] as const;
+---
+
+<section class="avatar-loop-page" id={sectionId} data-avatar-loop data-loop-paused="false" data-loop-visible="true">
+  <a class="avatar-loop-page__skip-link" href={`#${summaryId}`}>跳到团队说明</a>
+
+  <section class="avatar-loop-stage" aria-labelledby={titleId}>
+    <header class="avatar-loop-stage__header">
+      <p class="avatar-loop-stage__index" data-scroll-float>ZTEAM / PEOPLE FIELD</p>
+    </header>
+
+    <div class="avatar-loop-rails" aria-hidden="true">
+      {
+        railGroups.map((rail) => (
+          <div class:list={['avatar-loop-rail', rail.className]} data-avatar-rail>
+            {[0, 1].map((sequenceIndex) => (
+              <div class="avatar-loop-rail__sequence" aria-hidden={sequenceIndex === 1 ? 'true' : undefined}>
+                {rail.members.map((member) => (
+                  <span class="avatar-loop-rail__avatar">
+                    <img src={member.avatar} alt="" width="80" height="80" decoding="async" />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="avatar-loop-stage__center" id={summaryId} tabindex="-1">
+      <Heading class="avatar-loop-stage__title" id={titleId}><span>OUR</span><span>TEAM</span></Heading>
+      <div class="avatar-loop-stage__meta">
+        <p class="avatar-loop-stage__count">{avatarLoopMembers.length} 位公开成员</p>
+        <a
+          class="avatar-loop-stage__github"
+          href="https://github.com/Z-TEAM-Z"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="在 GitHub 查看 ZTEAM 的公开成员与项目"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path
+              d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.81.06 1.23.83 1.23.83.72 1.23 1.89.88 2.35.67.07-.52.28-.88.51-1.08-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.13 0 0 .68-.22 2.2.82A7.64 7.64 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.52-1.04 2.2-.82 2.2-.82.44 1.11.16 1.93.08 2.13.52.56.83 1.27.83 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.54.73.54 1.47v2.18c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"
+            ></path>
+          </svg>
+          <span>GitHub</span>
+          <span class="avatar-loop-stage__github-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <footer class="avatar-loop-stage__footer">
+      <p class="avatar-loop-stage__note"></p>
+    </footer>
+  </section>
+
+  <section class="avatar-loop-page__sr-only" aria-label="公开团队成员目录">
+    <h2>公开团队成员</h2>
+    <ul>
+      {
+        avatarLoopMembers.map((member) => (
+          <li>
+            <a href={member.profile} rel="noreferrer" target="_blank">
+              {member.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</section>
+
+<script>
+  for (const avatarLoop of document.querySelectorAll<HTMLElement>('[data-avatar-loop]')) {
+    const syncDocumentState = () => {
+      const paused = document.hidden;
+      avatarLoop.dataset.loopPaused = String(paused);
+    };
+
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      avatarLoop.dataset.loopVisible = String(entry.isIntersecting);
+    });
+
+    visibilityObserver.observe(avatarLoop);
+    document.addEventListener('visibilitychange', syncDocumentState);
+  }
+</script>

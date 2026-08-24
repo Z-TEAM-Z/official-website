@@ -1,5 +1,6 @@
 ---
 import '@/styles/site-footer.css';
+import { knowledgeLinks } from '@/data/knowledge-links';
 import { withBase } from '@/utils/url';
 
 interface Props {
@@ -15,9 +16,8 @@ const year = new Date().getFullYear();
 
 <footer class:list={['site-footer', { 'site-footer--separate': separateFromContent }]} id="contact" aria-label="页脚">
   <div class="site-footer-statement">
-    <p data-scroll-reveal={scrollReveal ? 'footer' : undefined}>
-      以人为本的 AI 产品系统，从想法走向真正可用的界面与工具。
-    </p>
+    <p data-scroll-reveal={scrollReveal ? 'footer' : undefined}>为每一个构想，提供可靠落地的力量。</p>
+    <!-- <a class="site-footer-contact-action" href="mailto:hello@zteam.ai">开始讨论你的 AI 产品</a> -->
   </div>
 
   <nav class="site-footer-links" aria-label="页脚导航">
@@ -26,22 +26,15 @@ const year = new Date().getFullYear();
       <a href={withBase('/#product')}>产品概览</a>
     </div>
     <div>
-      <h2>团队</h2>
+      <h2>探索</h2>
       <a href={withBase('/contact/')} aria-current={activePage === 'contact' ? 'page' : undefined}>联系</a>
-      <a href={withBase('/field-notes/')}>笔记</a>
-      <a href={withBase('/team-detail/')}>团队</a>
+      <a href={knowledgeLinks.aiNews.href} target="_blank" rel="noreferrer">AI 资讯</a>
+      <a href={knowledgeLinks.agentCourse.href} target="_blank" rel="noreferrer">Agent 课程</a>
     </div>
     <div>
       <h2>联系</h2>
       <a href="mailto:hello@zteam.ai">邮箱</a>
       <a href="https://github.com/Z-TEAM-Z">GitHub</a>
-      <a href="#contact">公众号</a>
-      <a href="#contact">小红书</a>
-      <a href="#contact">抖音</a>
-      <a href="#contact">BiliBili</a>
-      <a href="#contact">CSDN</a>
-      <a href="#contact">知乎</a>
-      <a href="#contact">掘金</a>
     </div>
   </nav>
 

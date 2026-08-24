@@ -8,7 +8,7 @@ const wordTimelines = new WeakMap();
 const resolveActivePanel = (panels) => {
   const readingLine = globalThis.innerHeight * 0.52;
 
-  return panels.find((panel) => {
+  const panelAtReadingLine = panels.find((panel) => {
     if (!(panel instanceof HTMLElement)) {
       return false;
     }
@@ -16,6 +16,17 @@ const resolveActivePanel = (panels) => {
     const bounds = panel.getBoundingClientRect();
     return bounds.top <= readingLine && bounds.bottom >= readingLine;
   });
+
+  if (panelAtReadingLine instanceof HTMLElement) {
+    return panelAtReadingLine;
+  }
+
+  // Before the first principle reaches the reading line, keep the navigation
+  // anchored to the first chapter instead of preserving a stale later state.
+  return (
+    panels.find((panel) => panel instanceof HTMLElement && panel.getBoundingClientRect().top > readingLine) ||
+    panels[panels.length - 1]
+  );
 };
 
 const animateBackgroundWord = (word, nextWord) => {
@@ -59,6 +70,14 @@ const syncPanelState = (philosophyField, panel, panels, word) => {
     current.textContent = nextIndex;
   }
 
+  const currentLabel = philosophyField.querySelector('[data-philosophy-current-label]');
+  const activeProgressLink = philosophyField.querySelector(
+    `[data-philosophy-progress-index="${CSS.escape(nextIndex)}"] .philosophy-progress-label`,
+  );
+  if (currentLabel instanceof HTMLElement && activeProgressLink instanceof HTMLElement) {
+    currentLabel.textContent = activeProgressLink.textContent || '';
+  }
+
   const progressLinks = philosophyField.querySelectorAll('[data-philosophy-progress-index]');
   for (const link of progressLinks) {
     if (!(link instanceof HTMLAnchorElement)) {
@@ -73,7 +92,9 @@ const syncPanelState = (philosophyField, panel, panels, word) => {
     }
   }
 
-  const nextAccent = panel.dataset.accent || '#c1a36f';
+  // Principle data keeps its individual accents for reuse elsewhere. The homepage
+  // uses one brand accent so active reading states do not fragment the deep-blue system.
+  const nextAccent = '#7892ff';
   philosophyField.style.setProperty('--philosophy-accent', nextAccent);
   animateBackgroundWord(word, panel.dataset.word || 'Manifesto');
 };

@@ -2,7 +2,7 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["import", "jest", "jsx-a11y", "oxc", "react", "typescript", "unicorn", "vue"],
   "categories": {},
-  "ignorePatterns": ["tmp/**", ".tmp/**"],
+  "ignorePatterns": ["tmp/**", ".tmp/**", "scripts/.vite-net-use-shim.cjs", "src/components/vue/splash-cursor/index.vue"],
   "rules": {
     "jsx_a11y/no-static-element-interactions": "off",
     "jsx_a11y/click-events-have-key-events": "off",

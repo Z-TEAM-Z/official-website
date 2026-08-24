@@ -1,5 +1,6 @@
 ---
 import { withBase } from '@/utils/url';
+import { knowledgeLinks } from '@/data/knowledge-links';
 
 interface Props {
   currentPath: string;
@@ -11,6 +12,8 @@ const isProduct = currentPath.startsWith('/projects/');
 const isNotes = currentPath.startsWith('/field-notes/');
 const isTeam = currentPath.startsWith('/team-detail/');
 const isContact = currentPath.startsWith('/contact/');
+const insightHref = isHome ? withBase('/#philosophy') : withBase('/field-notes/');
+const insightLabel = '洞察';
 ---
 
 <nav class="mobile-site-nav" aria-label="主导航">
@@ -25,15 +28,54 @@ const isContact = currentPath.startsWith('/contact/');
       </summary>
 
       <div class="mobile-site-nav__panel">
-        <a class:list={[{ 'is-active': isHome }]} href={withBase('/')} aria-current={isHome ? 'page' : undefined}>首页</a>
-        <a class:list={[{ 'is-active': isProduct }]} href={withBase('/#product')} aria-current={isProduct ? 'page' : undefined}>产品</a>
-        <a class:list={[{ 'is-active': isNotes }]} href={withBase('/field-notes/')} aria-current={isNotes ? 'page' : undefined}>笔记</a>
-        <a class:list={[{ 'is-active': isTeam }]} href={withBase('/team-detail/')} aria-current={isTeam ? 'page' : undefined}>团队</a>
-        <a class:list={[{ 'is-active': isContact }]} href={withBase('/contact/')} aria-current={isContact ? 'page' : undefined}>联系</a>
+        <a class:list={[{ 'is-active': isHome }]} href={withBase('/')} aria-current={isHome ? 'page' : undefined}
+          >首页</a
+        >
+        <a
+          class:list={[{ 'is-active': isProduct }]}
+          href={withBase('/#product')}
+          aria-current={isProduct ? 'page' : undefined}>产品</a
+        >
+        <a class:list={[{ 'is-active': isNotes }]} href={insightHref} aria-current={isNotes ? 'page' : undefined}
+          >{insightLabel}</a
+        >
+        <a href={knowledgeLinks.aiNews.href} target="_blank" rel="noreferrer">AI 资讯</a>
+        <a href={knowledgeLinks.agentCourse.href} target="_blank" rel="noreferrer">Agent 课程</a>
+        <a
+          class:list={[{ 'is-active': isTeam }]}
+          href={withBase('/team-detail/')}
+          aria-current={isTeam ? 'page' : undefined}>团队</a
+        >
+        <a
+          class:list={[{ 'is-active': isContact }]}
+          href={withBase('/contact/')}
+          aria-current={isContact ? 'page' : undefined}>联系</a
+        >
       </div>
     </details>
   </div>
 </nav>
+
+<script>
+  const mobileMenus = document.querySelectorAll('.mobile-site-nav__menu');
+
+  mobileMenus.forEach((menu) => {
+    const summary = menu.querySelector('summary');
+
+    if (!summary) {
+      return;
+    }
+
+    const syncMenuState = () => {
+      const isOpen = menu.hasAttribute('open');
+      summary.setAttribute('aria-expanded', String(isOpen));
+      summary.setAttribute('aria-label', isOpen ? '关闭主导航' : '打开主导航');
+    };
+
+    menu.addEventListener('toggle', syncMenuState);
+    syncMenuState();
+  });
+</script>
 
 <style is:global>
   .mobile-site-nav {
@@ -51,7 +93,7 @@ const isContact = currentPath.startsWith('/contact/');
       z-index: 80;
       display: block;
       padding: calc(env(safe-area-inset-top) + 8px) 12px 0;
-      color: #1d2524;
+      color: var(--ink, #f4f7ff);
       font-family: var(--zteam-mobile-ui);
     }
 
@@ -62,9 +104,9 @@ const isContact = currentPath.startsWith('/contact/');
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border: 1px solid rgba(53, 47, 38, 0.14);
-      background: rgba(255, 253, 248, 0.96);
-      box-shadow: 0 8px 22px rgba(59, 49, 37, 0.1);
+      border: 1px solid var(--rule, rgba(156, 176, 225, 0.24));
+      background: rgba(4, 8, 22, 0.96);
+      box-shadow: 0 10px 26px rgba(0, 4, 18, 0.38);
     }
 
     .mobile-site-nav__brand,
@@ -130,9 +172,9 @@ const isContact = currentPath.startsWith('/contact/');
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 4px;
-      border: 1px solid rgba(53, 47, 38, 0.14);
-      background: #fffdf8;
-      box-shadow: 0 12px 30px rgba(59, 49, 37, 0.14);
+      border: 1px solid var(--rule, rgba(156, 176, 225, 0.24));
+      background: var(--surface, #09142b);
+      box-shadow: 0 14px 30px rgba(0, 4, 18, 0.46);
     }
 
     .mobile-site-nav__panel a {
@@ -141,22 +183,22 @@ const isContact = currentPath.startsWith('/contact/');
       display: inline-flex;
       align-items: center;
       border: 1px solid transparent;
-      color: rgba(29, 37, 36, 0.82);
+      color: var(--muted-strong, #d4dcf0);
       font-size: 0.94rem;
       font-weight: 600;
       text-decoration: none;
     }
 
     .mobile-site-nav__panel a.is-active {
-      border-color: rgba(54, 112, 111, 0.36);
-      background: rgba(224, 241, 238, 0.74);
-      color: #1d5756;
+      border-color: rgba(154, 172, 255, 0.52);
+      background: var(--accent-soft, rgba(120, 146, 255, 0.18));
+      color: var(--ink, #f4f7ff);
     }
 
     .mobile-site-nav__brand:focus-visible,
     .mobile-site-nav__menu summary:focus-visible,
     .mobile-site-nav__panel a:focus-visible {
-      outline: 2px solid #1d5756;
+      outline: 2px solid var(--focus-ring, #a6b6ff);
       outline-offset: 2px;
     }
 

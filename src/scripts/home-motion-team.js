@@ -41,8 +41,21 @@ export const buildTeamMotion = ({
   teamField,
   teamGalleryStage,
   teamIntro,
+  reduceMotion = false,
 }) => {
   if (!teamField || !teamIntro || !teamGalleryStage) {
+    return;
+  }
+
+  if (reduceMotion) {
+    syncTeamSceneState(teamField, 'active');
+    gsap.set(teamField, {
+      '--team-bottom-wash-opacity': 0.98,
+      '--team-seam-opacity': 0.9,
+    });
+    gsap.set(teamAtmosphere, { opacity: 0.94 });
+    gsap.set(teamIntro, { y: 0, opacity: 1 });
+    gsap.set(teamGalleryStage, { y: 0, scale: 1, opacity: 1 });
     return;
   }
 
@@ -109,5 +122,4 @@ export const buildTeamMotion = ({
     .to('.team-haze--warm', { x: 26, y: -14, scale: 1.06 }, 0)
     .to('.team-haze--cool', { x: -28, y: 16, scale: 1.09 }, 0)
     .to('.team-haze--white', { y: -24, scale: 1.05 }, 0);
-
 };

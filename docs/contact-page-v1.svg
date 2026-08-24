@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2050" height="2100" viewBox="0 0 2050 2100" role="img" aria-labelledby="title description">
+  <title id="title">ZTEAM contact page design mockup, pared-back version</title>
+  <desc id="description">A minimal Chinese contact page for ZTEAM with the existing homepage navigation and footer, new project brief, email, and thirty-minute discovery call.</desc>
+  <style>
+    .canvas-label { fill: #665f55; font: 600 13px 'Instrument Sans', 'Microsoft YaHei', sans-serif; letter-spacing: 1.5px; }
+    .canvas-note { fill: #8b8173; font: 400 12px 'Instrument Sans', 'Microsoft YaHei', sans-serif; }
+    .frame-title { fill: #1d2827; font: 500 15px 'Instrument Sans', 'Microsoft YaHei', sans-serif; letter-spacing: 1.2px; }
+    .nav { fill: #3a413c; font: 500 14px 'Instrument Sans', 'Microsoft YaHei', sans-serif; }
+    .kicker { fill: #5c837d; font: 600 12px 'Instrument Sans', 'Microsoft YaHei', sans-serif; letter-spacing: 1.75px; }
+    .display { fill: #1b2522; font: 500 75px 'Newsreader', 'Noto Serif SC', 'Songti SC', serif; }
+    .mobile-display { fill: #1b2522; font: 500 42px 'Newsreader', 'Noto Serif SC', 'Songti SC', serif; }
+    .body { fill: #525950; font: 400 17px 'Instrument Sans', 'Microsoft YaHei', sans-serif; }
+    .small { fill: #626960; font: 400 14px 'Instrument Sans', 'Microsoft YaHei', sans-serif; }
+    .micro { fill: #6b7169; font: 500 11px 'Instrument Sans', 'Microsoft YaHei', sans-serif; letter-spacing: 1px; }
+    .button-dark { fill: #f8f3e9; font: 600 15px 'Instrument Sans', 'Microsoft YaHei', sans-serif; }
+    .button-light { fill: #293733; font: 600 14px 'Instrument Sans', 'Microsoft YaHei', sans-serif; }
+    .question { fill: #1e2a26; font: 500 31px 'Newsreader', 'Noto Serif SC', 'Songti SC', serif; }
+    .mobile-question { fill: #1e2a26; font: 500 27px 'Newsreader', 'Noto Serif SC', 'Songti SC', serif; }
+    .footer-copy { fill: #443a2e; font: 500 26px 'Newsreader', 'Noto Serif SC', 'Songti SC', serif; }
+  </style>
+  <defs>
+    <g id="site-signature" fill="none" stroke="#5c99a4" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="10" d="M 90 150 C 110 110, 150 100, 170 120 C 180 130, 160 160, 140 170 C 170 170, 190 190, 170 240 C 150 280, 80 290, 70 250 C 60 210, 130 200, 170 190 C 200 185, 210 140, 220 100 C 225 80, 215 120, 210 150 C 205 190, 190 230, 220 235" />
+      <path stroke-width="10" d="M 220 235 C 241 240, 294 186, 284 154 C 277 132, 242 143, 233 179 C 225 214, 241 235, 264 226" />
+      <path stroke-width="10" d="M 264 226 C 285 225, 310 170, 305 165 C 300 160, 275 180, 280 210 C 285 230, 315 225, 315 190" />
+      <path stroke-width="10" d="M 315 190 C 315 203, 312 224, 324 225 C 332 225, 335 181, 347 181 C 360 181, 356 225, 363 225 C 370 225, 370 181, 382 181 C 395 181, 390 225, 401 225 C 409 225, 419 212, 423 195" />
+      <path stroke-width="10" d="M 184 140 C 201 137, 220 137, 235 135" />
+    </g>
+  </defs>
+
+  <rect width="2050" height="2100" fill="#ded7ca" />
+  <text x="72" y="68" class="canvas-label">ZTEAM / CONTACT PAGE / V3.1</text>
+  <text x="72" y="91" class="canvas-note">中文主语言 · 新项目咨询优先 · pared-back direction</text>
+  <text x="1560" y="68" class="canvas-label">ONE CLEAR NEXT STEP</text>
+  <text x="1560" y="91" class="canvas-note">no decorative stage · no redundant conversion paths</text>
+
+  <!-- Desktop artboard -->
+  <text x="72" y="142" class="frame-title">DESKTOP / 1440 × 1740</text>
+  <rect x="72" y="170" width="1440" height="1740" rx="4" fill="#f7f0e5" />
+  <rect x="72" y="170" width="1440" height="1740" rx="4" fill="none" stroke="#bbb2a4" />
+
+  <!-- Existing homepage navigation -->
+  <rect x="96" y="190" width="1392" height="62" rx="31" fill="#fff8eb" opacity=".7" />
+  <rect x="96" y="190" width="1392" height="62" rx="31" fill="none" stroke="#fffdf8" opacity=".9" />
+  <text x="119" y="230" fill="#171412" font-family="'Instrument Sans', 'Microsoft YaHei', sans-serif" font-size="25" font-weight="650">ZTEAM</text>
+  <text x="807" y="228" class="nav">Product</text>
+  <text x="921" y="228" class="nav">Field Notes</text>
+  <text x="1058" y="228" class="nav">Team</text>
+  <text x="1142" y="228" class="nav">Contact</text>
+  <line x1="1157" y1="238" x2="1205" y2="238" stroke="#604e32" stroke-width="1.5" opacity=".58" />
+
+  <!-- Simple full-bleed hero -->
+  <path d="M72 252H1512V872H72Z" fill="#f7f0e5" />
+  <path d="M872 722C1014 678 1154 699 1287 657C1370 632 1442 589 1512 560V872H72V792C325 786 563 762 872 722Z" fill="#e7ece2" opacity=".72" />
+  <text x="128" y="366" class="kicker">CONTACT / 新项目咨询</text>
+  <text x="128" y="480" class="display">从一个清晰的问题开始。</text>
+  <text x="132" y="552" class="body">不必准备完整 brief。告诉我们此刻最值得推进的一步，</text>
+  <text x="132" y="580" class="body">我们会一起判断它是否值得做、该从哪里开始。</text>
+  <rect x="128" y="657" width="172" height="52" rx="26" fill="#1f2d2a" />
+  <text x="153" y="689" class="button-dark">开始项目 brief  →</text>
+  <text x="337" y="688" class="button-light">预约 30 分钟探索通话  ↗</text>
+  <line x1="337" y1="702" x2="505" y2="702" stroke="#293733" stroke-width="1.1" />
+  <text x="128" y="757" class="small">也可以直接写信：hello@zteam.ai</text>
+  <text x="1267" y="759" class="micro">USUALLY REPLY WITHIN 2 WORKING DAYS</text>
+
+  <!-- Minimal but explicit email enquiry form -->
+  <path d="M72 872H1512V1427H72Z" fill="#f3ede2" />
+  <text x="128" y="964" class="kicker">PROJECT ENQUIRY / 约 1 分钟</text>
+  <text x="128" y="1027" class="question">向我们介绍一下。</text>
+  <text x="1187" y="964" class="micro">* 为必填项</text>
+  <line x1="128" y1="1081" x2="1415" y2="1081" stroke="#c3bdb2" stroke-width="1" />
+  <text x="128" y="1144" class="micro">你的称呼 *</text>
+  <text x="530" y="1144" class="small">例如：林晓</text>
+  <text x="786" y="1144" class="micro">工作邮箱 *</text>
+  <text x="1056" y="1144" class="small">name@company.com</text>
+  <line x1="128" y1="1170" x2="1415" y2="1170" stroke="#d2ccc1" stroke-width="1" />
+  <text x="128" y="1230" class="micro">项目简述 *</text>
+  <text x="530" y="1230" class="small">你想解决什么？现在进展如何？任何对理解项目有帮助的背景。</text>
+  <line x1="128" y1="1292" x2="1415" y2="1292" stroke="#d2ccc1" stroke-width="1" />
+  <line x1="128" y1="1335" x2="1415" y2="1335" stroke="#d2ccc1" stroke-width="1" />
+  <rect x="1243" y="1376" width="172" height="50" rx="25" fill="#1f2d2a" />
+  <text x="1266" y="1407" class="button-dark">发送项目咨询  →</text>
+
+  <!-- Existing footer system -->
+  <path d="M72 1427H1512V1910H72Z" fill="#f7f0e5" />
+  <ellipse cx="316" cy="1497" rx="340" ry="126" fill="#ecd393" opacity=".28" />
+  <ellipse cx="1171" cy="1498" rx="337" ry="128" fill="#b7d4d1" opacity=".27" />
+  <text x="128" y="1538" class="footer-copy">Human-centered AI product systems,</text>
+  <text x="128" y="1575" class="footer-copy">shaped with care from idea to usable interface.</text>
+  <text x="760" y="1518" class="micro">PRODUCT</text>
+  <text x="760" y="1549" class="small">Overview</text>
+  <text x="760" y="1577" class="small">Field Notes</text>
+  <text x="917" y="1518" class="micro">COMPANY</text>
+  <text x="917" y="1549" class="small">Contact</text>
+  <text x="917" y="1577" class="small">Team</text>
+  <text x="1069" y="1518" class="micro">CONNECT</text>
+  <text x="1069" y="1549" class="small">hello@zteam.ai</text>
+  <text x="1069" y="1577" class="small">GitHub</text>
+  <use href="#site-signature" transform="translate(1215 1454) scale(.5)" opacity=".8" />
+  <line x1="128" y1="1690" x2="1415" y2="1690" stroke="#c7bfb3" stroke-width="1" />
+  <text x="128" y="1728" class="small">© 2026 ZTEAM. All rights reserved.</text>
+  <text x="445" y="1728" class="small">Human-centered AI product systems.</text>
+
+  <!-- Mobile artboard -->
+  <text x="1580" y="142" class="frame-title">MOBILE / 390 × 1740</text>
+  <rect x="1580" y="170" width="390" height="1740" rx="28" fill="#f7f0e5" />
+  <rect x="1580" y="170" width="390" height="1740" rx="28" fill="none" stroke="#bbb2a4" />
+  <rect x="1722" y="184" width="106" height="26" rx="13" fill="#252c2a" />
+
+  <!-- Existing mobile navigation -->
+  <rect x="1594" y="224" width="362" height="90" rx="25" fill="#fff8eb" opacity=".74" />
+  <rect x="1594" y="224" width="362" height="90" rx="25" fill="none" stroke="#fffdf8" opacity=".86" />
+  <text x="1610" y="254" fill="#171412" font-family="'Instrument Sans', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="650">ZTEAM</text>
+  <text x="1610" y="292" class="nav">Product</text>
+  <text x="1680" y="292" class="nav">Field Notes</text>
+  <text x="1773" y="292" class="nav">Team</text>
+  <text x="1828" y="292" class="nav">Contact</text>
+  <line x1="1838" y1="300" x2="1881" y2="300" stroke="#604e32" stroke-width="1.3" opacity=".58" />
+
+  <!-- Mobile hero -->
+  <path d="M1581 314H1969V774H1581Z" fill="#f7f0e5" />
+  <path d="M1755 714C1830 696 1906 694 1969 670V774H1581V751C1644 742 1704 727 1755 714Z" fill="#e7ece2" opacity=".75" />
+  <text x="1608" y="378" class="kicker">CONTACT / 新项目咨询</text>
+  <text x="1608" y="451" class="mobile-display">从一个清晰的</text>
+  <text x="1608" y="503" class="mobile-display">问题开始。</text>
+  <text x="1608" y="559" class="small">不必准备完整 brief。告诉我们此刻</text>
+  <text x="1608" y="584" class="small">最值得推进的一步就好。</text>
+  <rect x="1608" y="638" width="164" height="48" rx="24" fill="#1f2d2a" />
+  <text x="1631" y="668" class="button-dark">开始项目 brief  →</text>
+  <text x="1608" y="724" class="button-light">预约 30 分钟探索通话  ↗</text>
+  <text x="1608" y="754" class="small">或直接写信：hello@zteam.ai</text>
+
+  <!-- Mobile email enquiry form -->
+  <path d="M1581 774H1969V1328H1581Z" fill="#f3ede2" />
+  <text x="1608" y="842" class="kicker">PROJECT ENQUIRY / 约 1 分钟</text>
+  <text x="1608" y="899" class="mobile-question">向我们介绍一下。</text>
+  <text x="1854" y="926" class="micro">* 必填</text>
+  <line x1="1608" y1="971" x2="1942" y2="971" stroke="#c3bdb2" stroke-width="1" />
+  <text x="1608" y="1025" class="micro">你的称呼 *</text>
+  <text x="1608" y="1053" class="small">例如：林晓</text>
+  <line x1="1608" y1="1080" x2="1942" y2="1080" stroke="#d2ccc1" stroke-width="1" />
+  <text x="1608" y="1132" class="micro">工作邮箱 *</text>
+  <text x="1608" y="1160" class="small">name@company.com</text>
+  <line x1="1608" y1="1187" x2="1942" y2="1187" stroke="#d2ccc1" stroke-width="1" />
+  <text x="1608" y="1239" class="micro">项目简述 *</text>
+  <text x="1608" y="1267" class="small">你想解决什么？现在进展如何？</text>
+  <rect x="1608" y="1280" width="164" height="48" rx="24" fill="#1f2d2a" />
+  <text x="1630" y="1310" class="button-dark">发送项目咨询  →</text>
+
+  <!-- Existing footer, adapted only for the smaller viewport -->
+  <path d="M1581 1328H1969V1910H1581Z" fill="#f7f0e5" />
+  <ellipse cx="1658" cy="1395" rx="133" ry="65" fill="#ecd393" opacity=".28" />
+  <ellipse cx="1913" cy="1404" rx="123" ry="66" fill="#b7d4d1" opacity=".27" />
+  <text x="1608" y="1434" fill="#443a2e" font-family="'Newsreader', 'Noto Serif SC', 'Songti SC', serif" font-size="19" font-weight="500">Human-centered AI product systems,</text>
+  <text x="1608" y="1459" fill="#443a2e" font-family="'Newsreader', 'Noto Serif SC', 'Songti SC', serif" font-size="19" font-weight="500">shaped with care.</text>
+  <text x="1608" y="1527" class="micro">PRODUCT</text>
+  <text x="1608" y="1554" class="small">Overview　·　Field Notes</text>
+  <text x="1608" y="1602" class="micro">COMPANY</text>
+  <text x="1608" y="1629" class="small">Contact　·　Team</text>
+  <text x="1608" y="1677" class="micro">CONNECT</text>
+  <text x="1608" y="1704" class="small">hello@zteam.ai　·　GitHub</text>
+  <use href="#site-signature" transform="translate(1820 1501) scale(.24)" opacity=".78" />
+  <line x1="1608" y1="1761" x2="1942" y2="1761" stroke="#c7bfb3" stroke-width="1" />
+  <text x="1608" y="1797" class="small">© 2026 ZTEAM. All rights reserved.</text>
+</svg>
