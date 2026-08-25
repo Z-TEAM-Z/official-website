@@ -1,3 +1,5 @@
+/* eslint-disable max-lines */
+
 const CHARACTER_SET = ' .:-=+*#%@';
 const FONT_STACK = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 interface AsciifyOptions {
@@ -16,9 +18,6 @@ interface AsciifyOptions {
   hoverRadius?: number;
   hoverEffect?: 'repel' | 'attract' | 'glitchText';
   hoverColor?: string;
-}
-interface AsciifyConfig {
-  options?: AsciifyOptions;
 }
 interface AsciiPoint {
   brightness: number;
@@ -78,13 +77,13 @@ function hexToRgb(color: string): [number, number, number] {
   if (!Number.isFinite(parsed)) {
     return [160, 232, 255];
   }
-
   return [(parsed >> 16) & 255, (parsed >> 8) & 255, parsed & 255];
 }
 function loadImage(source: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.decoding = 'async';
+    image.fetchPriority = 'high';
     image.onload = () => resolve(image);
     image.onerror = () => reject(new Error(`Unable to load ASCII source: ${source}`));
     image.src = source;
@@ -129,7 +128,11 @@ function sampleImage(
 
   return points;
 }
-export function asciify(source: string, canvas: HTMLCanvasElement, config: AsciifyConfig = {}): () => void {
+export function asciify(
+  source: string,
+  canvas: HTMLCanvasElement,
+  config: { options?: AsciifyOptions } = {},
+): () => void {
   const options = config.options ?? {};
   const requestedColumns = resolveRequestedColumns(options.columns);
   const requestedFontSize = clamp(options.fontSize ?? 9, 5, 32);
@@ -161,8 +164,6 @@ export function asciify(source: string, canvas: HTMLCanvasElement, config: Ascii
   let columns = requestedColumns ?? 0;
   let cellWidth = 0;
   let pixelRatio = 1;
-  const fontSize = requestedFontSize;
-  const lineHeight = requestedLineHeight;
 
   const resize = (): void => {
     if (!image) {
@@ -179,8 +180,11 @@ export function asciify(source: string, canvas: HTMLCanvasElement, config: Ascii
     const imageRatio = image.naturalWidth / image.naturalHeight;
     cssWidth = Math.round(displayWidth);
     cssHeight = Math.round(cssWidth / imageRatio);
-    columns = requestedColumns ?? clamp(Math.round(cssWidth / (fontSize * 0.6)), 48, 320);
-    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    columns = requestedColumns ?? clamp(Math.round(cssWidth / (requestedFontSize * 0.6)), 48, 320);
+    pixelRatio = Math.min(
+      window.devicePixelRatio || 1,
+      globalThis.matchMedia('(max-width: 680px)').matches ? 1.25 : 1.5,
+    );
 
     canvas.width = Math.round(cssWidth * pixelRatio);
     canvas.height = Math.round(cssHeight * pixelRatio);
@@ -188,8 +192,8 @@ export function asciify(source: string, canvas: HTMLCanvasElement, config: Ascii
     canvas.style.height = `${cssHeight}px`;
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     cellWidth = cssWidth / columns;
-    const rows = Math.max(1, Math.round(cssHeight / lineHeight));
-    points = sampleImage(image, columns, rows, cellWidth, lineHeight);
+    const rows = Math.max(1, Math.round(cssHeight / requestedLineHeight));
+    points = sampleImage(image, columns, rows, cellWidth, requestedLineHeight);
   };
 
   const render = (): void => {
@@ -200,7 +204,7 @@ export function asciify(source: string, canvas: HTMLCanvasElement, config: Ascii
     context.clearRect(0, 0, cssWidth, cssHeight);
     context.fillStyle = backgroundColor;
     context.fillRect(0, 0, cssWidth, cssHeight);
-    context.font = `${fontSize}px ${fontFamily}`;
+    context.font = `${requestedFontSize}px ${fontFamily}`;
     context.textBaseline = 'middle';
     context.textAlign = 'center';
 
@@ -242,6 +246,8 @@ export function asciify(source: string, canvas: HTMLCanvasElement, config: Ascii
       context.fillStyle = `rgb(${red} ${green} ${blue})`;
       context.fillText(character, x, y);
     });
+
+    canvas.classList.add('is-ready');
 
     animationFrame = 0;
   };

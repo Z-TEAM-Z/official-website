@@ -217,7 +217,10 @@ for (const field of document.querySelectorAll<HTMLElement>('[data-z-field]')) {
     continue;
   }
   const reduceMotion = globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pixelRatio = Math.min(globalThis.devicePixelRatio || 1, 1.75);
+  const pixelRatio = Math.min(
+    globalThis.devicePixelRatio || 1,
+    globalThis.matchMedia('(max-width: 680px)').matches ? 1.25 : 1.5,
+  );
   let animationFrame = 0;
   let isVisible = true;
   const draw = (time: number) => {

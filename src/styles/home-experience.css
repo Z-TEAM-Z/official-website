@@ -963,7 +963,7 @@ body:has(.zhome) {
   }
 
   .zhome-hero__title-break {
-    display: block;
+    display: none;
   }
 
   .zhome-hero__lede-break {
@@ -979,7 +979,7 @@ body:has(.zhome) {
 
   .zhome-hero__symbol {
     right: 50%;
-    bottom: -48px;
+    bottom: -12px;
     width: 440px;
     transform: translateX(50%);
   }

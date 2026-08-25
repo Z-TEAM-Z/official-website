@@ -36,6 +36,7 @@ export function AsciiImage({ src }: AsciiImageProps) {
   return (
     <canvas
       ref={canvasRef}
+      className="ascii-image-canvas"
       aria-label="ASCII 数字人动态效果"
       style={{ display: 'block', width: '100%', height: 'auto' }}
     />

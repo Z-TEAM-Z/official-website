@@ -42,6 +42,14 @@ import '@/styles/digital-human-product.css';
   <section class="digital-human-hero" aria-labelledby="digital-human-title">
     <h1 class="digital-human-eyebrow" id="digital-human-title" data-scroll-float>ZTEAM / AI DIGITAL HUMAN</h1>
     <div class="digital-human-hero__art">
+      <img
+        class="digital-human-hero__fallback"
+        src={withBase('/assets/projects/product.png')}
+        alt=""
+        aria-hidden="true"
+        fetchpriority="high"
+        decoding="async"
+      />
       <AsciiImage client:only="react" src={withBase('/assets/projects/product.png')} />
     </div>
     <div class="digital-human-hero__actions">

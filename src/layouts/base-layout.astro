@@ -52,6 +52,11 @@ const showMobileSiteNav =
       )
     }
     {
+      currentPath === '/' && (
+        <link rel="preload" href={withBase('/assets/projects/product.png')} as="image" fetchpriority="high" />
+      )
+    }
+    {
       loadRemoteFonts && (
         <>
           <link rel="preconnect" href="https://fonts.googleapis.com" />

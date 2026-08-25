@@ -9,10 +9,8 @@ interface Props {
 const { currentPath } = Astro.props;
 const isHome = currentPath === '/';
 const isProduct = currentPath.startsWith('/projects/');
-const isNotes = currentPath.startsWith('/field-notes/');
-const isTeam = currentPath.startsWith('/team-detail/');
 const isContact = currentPath.startsWith('/contact/');
-const insightHref = isHome ? withBase('/#philosophy') : withBase('/field-notes/');
+const insightHref = withBase('/#knowledge');
 const insightLabel = '洞察';
 ---
 
@@ -36,16 +34,10 @@ const insightLabel = '洞察';
           href={withBase('/#product')}
           aria-current={isProduct ? 'page' : undefined}>产品</a
         >
-        <a class:list={[{ 'is-active': isNotes }]} href={insightHref} aria-current={isNotes ? 'page' : undefined}
-          >{insightLabel}</a
-        >
+        <a href={insightHref}>{insightLabel}</a>
         <a href={knowledgeLinks.aiNews.href} target="_blank" rel="noreferrer">AI 资讯</a>
         <a href={knowledgeLinks.agentCourse.href} target="_blank" rel="noreferrer">Agent 课程</a>
-        <a
-          class:list={[{ 'is-active': isTeam }]}
-          href={withBase('/team-detail/')}
-          aria-current={isTeam ? 'page' : undefined}>团队</a
-        >
+        <a href={withBase('/#team-field')}>团队</a>
         <a
           class:list={[{ 'is-active': isContact }]}
           href={withBase('/contact/')}
@@ -135,6 +127,7 @@ const insightLabel = '洞察';
       box-sizing: border-box;
       gap: 4px;
       flex-direction: column;
+      color: #fff;
       cursor: pointer;
       list-style: none;
     }

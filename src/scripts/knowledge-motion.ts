@@ -25,12 +25,11 @@ const setupMobileCardFocus = (root: HTMLElement) => {
     (entries) => {
       entries.forEach((entry) => {
         const card = entry.target as HTMLElement;
-        card.classList.toggle('is-in-view', entry.isIntersecting && entry.intersectionRatio >= 0.55);
+        card.classList.toggle('is-in-view', entry.isIntersecting && entry.intersectionRatio >= 0.99);
       });
     },
     {
-      threshold: [0, 0.55, 1],
-      rootMargin: '-18% 0px -18% 0px',
+      threshold: [0, 0.99, 1],
     },
   );
 

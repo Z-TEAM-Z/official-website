@@ -169,6 +169,32 @@
   transform: translateY(-50%);
 }
 
+.digital-human-hero__fallback {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.82;
+  filter: saturate(0.58) contrast(1.06) brightness(0.83);
+  transform: translateY(-50%);
+  transition: opacity 180ms ease-out;
+}
+
+.digital-human-hero__art .ascii-image-canvas {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.digital-human-hero__art .ascii-image-canvas.is-ready {
+  opacity: 1;
+}
+
+.digital-human-hero__art:has(.ascii-image-canvas.is-ready) .digital-human-hero__fallback {
+  opacity: 0;
+}
+
 .digital-human-hero__actions {
   position: absolute;
   z-index: 3;
@@ -734,6 +760,12 @@
   }
 
   .digital-human-hero__art canvas {
+    left: 50%;
+    width: 140%;
+    transform: translate(-50%, -50%);
+  }
+
+  .digital-human-hero__fallback {
     left: 50%;
     width: 140%;
     transform: translate(-50%, -50%);
