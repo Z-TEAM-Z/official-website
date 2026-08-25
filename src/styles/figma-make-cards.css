@@ -87,7 +87,7 @@
   }
 
   .fkm-stage__title {
-    top: 58px;
+    top: 22px;
     left: 20px;
     max-width: calc(100% - 40px);
   }
@@ -669,38 +669,40 @@
 @keyframes fkm-pulse { 50% { transform: scale(0.7); opacity: 0.6; } }
 @keyframes fkm-ping { 75%, 100% { opacity: 0; transform: scale(2); } }
 
-@media (hover: hover) and (pointer: fine) {
-  .fkm-card:hover { background: var(--fkm-card-hover); }
-  .fkm-card:hover .fkm-news-image { opacity: 0.6; transform: scale(1.05); }
-  .fkm-card:hover .fkm-news-meta > span:last-child { color: rgb(255 255 255 / 0.7); }
-  .fkm-card:hover .fkm-news-content strong,
-  .fkm-card:hover .fkm-action { color: var(--fkm-hover-text); }
-  .fkm-card:hover .fkm-course-orb { background: rgb(59 130 246 / 0.2); transform: translate(-50%, -50%) scale(1.25); }
-  .fkm-card:hover .fkm-network { opacity: 1; }
-  .fkm-card:hover .fkm-network-pulse { animation: fkm-dash-march 2s linear infinite; }
-  .fkm-card:hover .fkm-network-packet { opacity: 1; }
-  .fkm-card:hover .fkm-node--llm { color: #3b82f6; filter: drop-shadow(0 0 12px rgb(59 130 246 / 0.8)); }
-  .fkm-card:hover .fkm-node--db { color: #a855f7; filter: drop-shadow(0 0 12px rgb(168 85 247 / 0.8)); }
-  .fkm-card:hover .fkm-node--api { color: #10b981; filter: drop-shadow(0 0 12px rgb(16 185 129 / 0.8)); }
-  .fkm-card:hover .fkm-node--flow { color: #f59e0b; filter: drop-shadow(0 0 12px rgb(245 158 11 / 0.8)); }
-  .fkm-card:hover .fkm-node--memory { color: #ec4899; filter: drop-shadow(0 0 12px rgb(236 72 153 / 0.8)); }
-  .fkm-card:hover .fkm-node--vision { color: #06b6d4; filter: drop-shadow(0 0 12px rgb(6 182 212 / 0.8)); }
-  .fkm-card:hover .fkm-core { transform: translate(-50%, -50%) scale(1.1); }
-  .fkm-card:hover .fkm-core-glow { background: rgb(59 130 246 / 0.3); }
-  .fkm-card:hover .fkm-core-crosshair { opacity: 0.8; }
-  .fkm-card:hover .fkm-core-eye { border-color: var(--fkm-accent); box-shadow: 0 0 40px rgb(59 130 246 / 0.7); }
-  .fkm-card:hover .fkm-core-iris { opacity: 0.5; }
-  .fkm-card:hover .fkm-core-pupil { border-color: var(--fkm-accent); background: rgb(59 130 246 / 0.3); transform: scale(1.1); }
-  .fkm-card:hover .fkm-neural-link { opacity: 1; }
+@media (hover: hover) and (pointer: fine), (max-width: 767px) {
+  .fkm-card:is(:hover, .is-in-view) { background: var(--fkm-card-hover); }
+  .fkm-card:is(:hover, .is-in-view) .fkm-news-image { opacity: 0.6; transform: scale(1.05); }
+  .fkm-card:is(:hover, .is-in-view) .fkm-news-meta > span:last-child { color: rgb(255 255 255 / 0.7); }
+  .fkm-card:is(:hover, .is-in-view) .fkm-news-content strong,
+  .fkm-card:is(:hover, .is-in-view) .fkm-action { color: var(--fkm-hover-text); }
+  .fkm-card:is(:hover, .is-in-view) .fkm-course-orb { background: rgb(59 130 246 / 0.2); transform: translate(-50%, -50%) scale(1.25); }
+  .fkm-card:is(:hover, .is-in-view) .fkm-network { opacity: 1; }
+  .fkm-card:is(:hover, .is-in-view) .fkm-network-pulse { animation: fkm-dash-march 2s linear infinite; }
+  .fkm-card:is(:hover, .is-in-view) .fkm-network-packet { opacity: 1; }
+  .fkm-card:is(:hover, .is-in-view) .fkm-node--llm { color: #3b82f6; filter: drop-shadow(0 0 12px rgb(59 130 246 / 0.8)); }
+  .fkm-card:is(:hover, .is-in-view) .fkm-node--db { color: #a855f7; filter: drop-shadow(0 0 12px rgb(168 85 247 / 0.8)); }
+  .fkm-card:is(:hover, .is-in-view) .fkm-node--api { color: #10b981; filter: drop-shadow(0 0 12px rgb(16 185 129 / 0.8)); }
+  .fkm-card:is(:hover, .is-in-view) .fkm-node--flow { color: #f59e0b; filter: drop-shadow(0 0 12px rgb(245 158 11 / 0.8)); }
+  .fkm-card:is(:hover, .is-in-view) .fkm-node--memory { color: #ec4899; filter: drop-shadow(0 0 12px rgb(236 72 153 / 0.8)); }
+  .fkm-card:is(:hover, .is-in-view) .fkm-node--vision { color: #06b6d4; filter: drop-shadow(0 0 12px rgb(6 182 212 / 0.8)); }
+  .fkm-card:is(:hover, .is-in-view) .fkm-core { transform: translate(-50%, -50%) scale(1.1); }
+  .fkm-card:is(:hover, .is-in-view) .fkm-core-glow { background: rgb(59 130 246 / 0.3); }
+  .fkm-card:is(:hover, .is-in-view) .fkm-core-crosshair { opacity: 0.8; }
+  .fkm-card:is(:hover, .is-in-view) .fkm-core-eye { border-color: var(--fkm-accent); box-shadow: 0 0 40px rgb(59 130 246 / 0.7); }
+  .fkm-card:is(:hover, .is-in-view) .fkm-core-iris { opacity: 0.5; }
+  .fkm-card:is(:hover, .is-in-view) .fkm-core-pupil { border-color: var(--fkm-accent); background: rgb(59 130 246 / 0.3); transform: scale(1.1); }
+  .fkm-card:is(:hover, .is-in-view) .fkm-neural-link { opacity: 1; }
 }
 
 @media (max-width: 767px) {
   .fkm-stage {
     min-height: 100svh;
-    padding: 32px 16px;
+    align-items: flex-start;
+    padding: 76px 16px 32px;
   }
 
   .fkm-grid {
     grid-template-columns: minmax(0, 1fr);
+    margin-top: 18px;
   }
 }

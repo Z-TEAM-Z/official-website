@@ -14,11 +14,39 @@ const postSettleHoldDuration = 0.24;
 const gridReadyTime = cardStart + (cardOrigins.length - 1) * cardStagger + cardDuration;
 const timelineEndTime = Math.max(cardStart + dividerDuration, gridReadyTime + postSettleHoldDuration);
 const settledTriggerProgress = gridReadyTime / timelineEndTime;
+
+const setupMobileCardFocus = (root: HTMLElement) => {
+  const cards = [...root.querySelectorAll<HTMLElement>('.fkm-card')];
+  if (cards.length === 0 || !('IntersectionObserver' in globalThis)) {
+    return () => undefined;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const card = entry.target as HTMLElement;
+        card.classList.toggle('is-in-view', entry.isIntersecting && entry.intersectionRatio >= 0.55);
+      });
+    },
+    {
+      threshold: [0, 0.55, 1],
+      rootMargin: '-18% 0px -18% 0px',
+    },
+  );
+
+  cards.forEach((card) => observer.observe(card));
+
+  return () => {
+    observer.disconnect();
+    cards.forEach((card) => card.classList.remove('is-in-view'));
+  };
+};
+
 const enhance = (root: HTMLElement) => {
   const stage = root.querySelector<HTMLElement>('[data-knowledge-stage]');
   const grid = root.querySelector<HTMLElement>('[data-knowledge-grid]');
-  const indexLabel = root.querySelector<HTMLElement>('[data-knowledge-index]');
   const title = root.querySelector<HTMLElement>('[data-knowledge-title]');
+  const indexLabel = root.querySelector<HTMLElement>('[data-knowledge-index]') ?? title;
   const cards = [...root.querySelectorAll<HTMLElement>('[data-knowledge-card-slot]')];
   const words = [...root.querySelectorAll<HTMLElement>('[data-knowledge-word]')];
   if (!stage || !grid || !indexLabel || !title || cards.length !== cardOrigins.length) {
@@ -40,21 +68,26 @@ const enhance = (root: HTMLElement) => {
     xPercent: (index) => cardOrigins[index].xPercent,
     yPercent: (index) => cardOrigins[index].yPercent,
   });
+  const sharedTitleLabel = indexLabel === title;
   gsap.set(indexLabel, { opacity: 0 });
-  gsap.set(title, { autoAlpha: 0, y: 12 });
+  if (!sharedTitleLabel) {
+    gsap.set(title, { autoAlpha: 0, y: 12 });
+  }
   const labelRevealTween = gsap.to(indexLabel, {
     opacity: 1,
     duration: 0.5,
     ease: 'power2.out',
     paused: true,
   });
-  const titleRevealTween = gsap.to(title, {
-    autoAlpha: 1,
-    duration: 0.56,
-    ease: 'power3.out',
-    paused: true,
-    y: 0,
-  });
+  const titleRevealTween = sharedTitleLabel
+    ? undefined
+    : gsap.to(title, {
+        autoAlpha: 1,
+        duration: 0.56,
+        ease: 'power3.out',
+        paused: true,
+        y: 0,
+      });
   const divider = { progress: 0 };
   let settled = false;
   let labelRevealed = false;
@@ -78,14 +111,14 @@ const enhance = (root: HTMLElement) => {
       return;
     }
     titleRevealed = true;
-    titleRevealTween.play();
+    titleRevealTween?.play();
   };
   const hideTitle = () => {
     if (!titleRevealed) {
       return;
     }
     titleRevealed = false;
-    titleRevealTween.reverse();
+    titleRevealTween?.reverse();
   };
   const updateStatus = (progress: number) => {
     const nextSettled = progress >= settledTriggerProgress;
@@ -206,7 +239,11 @@ const initialize = () => {
         const { desktop, reduceMotion } = conditions ?? {};
         if (!desktop || reduceMotion) {
           root.classList.add('is-static');
-          return () => root.classList.remove('is-static');
+          const disposeMobileCardFocus = !desktop && !reduceMotion ? setupMobileCardFocus(root) : () => undefined;
+          return () => {
+            disposeMobileCardFocus();
+            root.classList.remove('is-static');
+          };
         }
         return enhance(root);
       },

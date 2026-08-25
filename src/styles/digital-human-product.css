@@ -729,7 +729,14 @@
 
   .digital-human-hero__actions {
     width: calc(100% - 32px);
-    bottom: 24px;
+    top: 67%;
+    bottom: auto;
+  }
+
+  .digital-human-hero__art canvas {
+    left: 50%;
+    width: 140%;
+    transform: translate(-50%, -50%);
   }
 
   .digital-human-orbit h2,
