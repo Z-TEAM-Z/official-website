@@ -53,6 +53,7 @@ const insightLabel = '洞察';
 
   mobileMenus.forEach((menu) => {
     const summary = menu.querySelector('summary');
+    const links = menu.querySelectorAll('a');
 
     if (!summary) {
       return;
@@ -65,6 +66,12 @@ const insightLabel = '洞察';
     };
 
     menu.addEventListener('toggle', syncMenuState);
+    links.forEach((link) => {
+      link.addEventListener('click', () => {
+        menu.removeAttribute('open');
+        syncMenuState();
+      });
+    });
     syncMenuState();
   });
 </script>

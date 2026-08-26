@@ -1,6 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { setupHomeHeroField } from './home-hero-field.ts';
+import { setupHomeMobileSectionNavigation } from './home-mobile-section-navigation.js';
 import { initializeHomePhilosophySmoke } from './home-philosophy-smoke.ts';
 import { createShapeBlur } from './shape-blur-reveal.js';
 
@@ -52,6 +53,8 @@ if (page instanceof HTMLElement) {
       onToggle: ({ isActive }) => link.classList.toggle('is-active', isActive),
     });
   }
+
+  setupHomeMobileSectionNavigation();
 
   setupHomeHeroField(heroCanvas, reduceMotion);
 
