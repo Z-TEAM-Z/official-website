@@ -1,15 +1,10 @@
 ---
 import BaseLayout from '@/layouts/base-layout.astro';
 import SiteFooter from '@/components/astro/site-footer/index.astro';
-import SplashCursor from '@/components/vue/splash-cursor/index.vue';
+import Silk from '@/components/vue/silk/index.vue';
 import '@/styles/home.css';
 import '@/styles/contact.css';
 import { withBase } from '@/utils/url';
-
-const splashCursorProps = {
-  COLOR: '#35799e',
-  RAINBOW_MODE: false,
-};
 ---
 
 <BaseLayout
@@ -17,6 +12,8 @@ const splashCursorProps = {
   description="和 ZTEAM 开始一次关于 AI 产品、数字体验与未来工作的对话。"
   hideDefaultNav
   lang="zh-CN"
+  loadRemoteFonts={false}
+  preloadLocalFonts
 >
   <div class="page-shell contact-page">
     <header class="site-header" aria-label="主导航">
@@ -31,8 +28,10 @@ const splashCursorProps = {
       </div>
     </header>
 
-    <main class="contact-main">
-      <SplashCursor {...splashCursorProps} client:media="(prefers-reduced-motion: no-preference)" />
+    <main class="contact-main" data-silk-host>
+      <div class="contact-silk" aria-hidden="true">
+        <Silk client:load speed={5} scale={1} color="#3E465D" noiseIntensity={1.5} rotation={0} />
+      </div>
 
       <section class="contact-scene" aria-labelledby="contact-title">
         <div class="contact-scene__meta" aria-label="联系状态">
@@ -41,8 +40,7 @@ const splashCursorProps = {
         </div>
 
         <div class="contact-scene__title">
-          <!-- <p>从一个真实的问题开始。</p> -->
-          <h1 id="contact-title">CONTACT</h1>
+          <h1 id="contact-title">CONTACT US</h1>
         </div>
 
         <div class="contact-scene__footer">
