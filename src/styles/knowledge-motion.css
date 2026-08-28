@@ -1117,7 +1117,7 @@ body:has(.knowledge-motion-demo) {
   }
 }
 
-@media (max-width: 1180px) and (min-width: 768px) {
+@media (max-width: 1180px) and (min-width: 821px) {
   .knowledge-motion__word {
     font-size: 7rem;
   }
@@ -1140,7 +1140,7 @@ body:has(.knowledge-motion-demo) {
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 820px) {
   .knowledge-motion__stage {
     height: auto;
     min-height: 100svh;
@@ -1518,7 +1518,7 @@ body:has(.knowledge-motion-demo) {
   padding: 0;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 820px) {
   .knowledge-card__art {
     top: 22px;
     right: 22px;
@@ -1546,7 +1546,7 @@ body:has(.knowledge-motion-demo) {
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 820px) {
   .knowledge-motion__grid,
   .knowledge-motion.is-enhanced .knowledge-motion__grid {
     position: relative;
@@ -1960,7 +1960,7 @@ body:has(.knowledge-motion-demo) {
 
 @keyframes knowledge-network-flow { to { stroke-dashoffset: -20; } }
 
-@media (max-width: 767px) {
+@media (max-width: 820px) {
   .knowledge-motion__grid,
   .knowledge-motion.is-enhanced .knowledge-motion__grid { grid-template-columns: 1fr; grid-template-rows: none; }
   .knowledge-card { min-height: 405px; }
@@ -2217,7 +2217,7 @@ body:has(.knowledge-motion-demo) {
   .knowledge-card:hover .knowledge-card__action { color: #3b82f6; }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 820px) {
   .knowledge-card__cover { flex-basis: 320px; height: 320px; min-height: 320px; }
   .knowledge-card__body { min-height: 208px; padding: 24px; }
   .knowledge-motion__grid,
@@ -2281,7 +2281,7 @@ body:has(.knowledge-motion-demo) {
   left: 48px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 821px) {
   .knowledge-motion__grid,
   .knowledge-motion.is-enhanced .knowledge-motion__grid {
     top: 50%;
@@ -2665,7 +2665,7 @@ body:has(.knowledge-motion-demo) {
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 820px) {
   .knowledge-card {
     height: auto !important;
     min-height: 0 !important;

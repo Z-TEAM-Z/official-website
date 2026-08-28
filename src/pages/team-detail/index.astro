@@ -1,7 +1,7 @@
 ---
 import TeamDirectoryDemo from '@/components/vue/team-directory-demo/index.vue';
 import SiteFooter from '@/components/astro/site-footer/index.astro';
-import { directoryDemoMembers } from '@/data/team-directory-demo';
+import { avatarLoopMembers } from '@/data/team-avatar-loop-demo';
 import BaseLayout from '@/layouts/base-layout.astro';
 import '@/styles/team-directory-transition.css';
 import { withBase } from '@/utils/url';
@@ -9,7 +9,7 @@ import { withBase } from '@/utils/url';
 
 <BaseLayout
   title="ZTEAM | 团队名录"
-  description="ZTEAM 团队名录：按姓名、能力方向、所在地点或项目关注点浏览完整团队。"
+  description="ZTEAM 团队名录：浏览 39 位公开成员的 GitHub 资料。"
   hideDefaultNav
   lang="zh-CN"
   loadRemoteFonts={false}
@@ -20,7 +20,7 @@ import { withBase } from '@/utils/url';
     productHref={withBase('/#product')}
     fieldNotesHref={withBase('/field-notes/')}
     contactHref={withBase('/contact/')}
-    members={directoryDemoMembers}
+    members={avatarLoopMembers}
     client:load
   />
   <SiteFooter />

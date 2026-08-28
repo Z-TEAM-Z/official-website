@@ -22,7 +22,7 @@ import { withBase } from '@/utils/url';
         <nav class="main-nav" aria-label="主要导航">
           <a href={withBase('/#product')}>产品</a>
           <a href={withBase('/#knowledge')}>洞察</a>
-          <a href={withBase('/#team')}>团队</a>
+          <a href={withBase('/#team-field')}>团队</a>
           <a class="is-active" href={withBase('/contact/')} aria-current="page">联系</a>
         </nav>
       </div>
@@ -30,13 +30,13 @@ import { withBase } from '@/utils/url';
 
     <main class="contact-main" data-silk-host>
       <div class="contact-silk" aria-hidden="true">
-        <Silk client:load speed={5} scale={1} color="#3E465D" noiseIntensity={1.5} rotation={0} />
+        <Silk client:idle speed={5} scale={1} color="#3E465D" noiseIntensity={1.5} rotation={0} />
       </div>
 
       <section class="contact-scene" aria-labelledby="contact-title">
         <div class="contact-scene__meta" aria-label="联系状态">
-          <span>OPEN TO NEW PROJECTS</span>
-          <span>GUANGZHOU / REMOTE</span>
+          <span>CONTACT / EMAIL</span>
+          <span>REPLY / 1-2 WORKING DAYS</span>
         </div>
 
         <div class="contact-scene__title">

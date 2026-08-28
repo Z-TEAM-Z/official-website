@@ -56,7 +56,7 @@ const getTopicFilterHref = (value: string) => {
         <nav class="field-notes-nav" aria-label="主导航">
           <a href={withBase('/')}>首页</a>
           <a href={withBase('/#product')}>产品</a>
-          <a href={withBase('/#team')}>团队</a>
+          <a href={withBase('/#team-field')}>团队</a>
           <a href={withBase('/contact/')}>联系</a>
         </nav>
       </div>
@@ -153,6 +153,7 @@ const getTopicFilterHref = (value: string) => {
       </section>
 
       <section class="field-notes-stream" aria-labelledby="field-notes-stream-title">
+        <h2 class="field-notes-sr-only" id="field-notes-stream-title">全部洞察</h2>
         <div class="field-notes-stream-list" role="list">
           {
             notes.map((note) => (

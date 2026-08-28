@@ -3,15 +3,16 @@ import { computed, defineComponent, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { PropType } from 'vue';
 
 interface DirectoryMember {
-  capability: string;
-  focus: string[];
+  avatar: string;
   id: string;
-  image: string;
-  location: string;
   name: string;
   profile: string;
-  role: string;
-  status: '核心成员' | '顾问' | '合作伙伴';
+  capability?: string;
+  focus?: string[];
+  image?: string;
+  location?: string;
+  role?: string;
+  status?: string;
 }
 
 interface FilterGroup {
@@ -37,7 +38,9 @@ const filterGroups: FilterGroup[] = [
 const collator = new Intl.Collator('zh-Hans-CN');
 
 const getUniqueValues = (members: DirectoryMember[], key: FilterGroup['id']) =>
-  Array.from(new Set(members.map((member) => member[key]))).sort((left, right) => collator.compare(left, right));
+  Array.from(new Set(members.map((member) => member[key]).filter((value): value is string => Boolean(value)))).sort(
+    (left, right) => collator.compare(left, right),
+  );
 
 export default defineComponent({
   name: 'TeamDirectoryDemo',
@@ -73,6 +76,8 @@ export default defineComponent({
     const visibleLimit = ref(12);
     let toolbarObserver: IntersectionObserver | undefined;
 
+    const memberCount = computed(() => props.members.length);
+
     const selectedMap = {
       capability: selectedCapabilities,
       location: selectedLocations,
@@ -80,13 +85,15 @@ export default defineComponent({
     };
 
     const filterOptions = computed(() =>
-      filterGroups.map((group) => ({
-        ...group,
-        options: getUniqueValues(props.members, group.id).map((value) => ({
-          count: props.members.filter((member) => member[group.id] === value).length,
-          value,
-        })),
-      })),
+      filterGroups
+        .map((group) => ({
+          ...group,
+          options: getUniqueValues(props.members, group.id).map((value) => ({
+            count: props.members.filter((member) => member[group.id] === value).length,
+            value,
+          })),
+        }))
+        .filter((group) => group.options.length > 0),
     );
 
     const activeFilterCount = computed(
@@ -99,7 +106,7 @@ export default defineComponent({
       return props.members.filter((member) => {
         const matchesQuery =
           normalizedQuery.length === 0 ||
-          [member.name, member.role, member.capability, member.location, member.status, ...member.focus]
+          [member.name, member.id, member.role, member.capability, member.location, member.status, ...(member.focus ?? [])]
             .join(' ')
             .toLowerCase()
             .includes(normalizedQuery);
@@ -172,6 +179,7 @@ export default defineComponent({
       filterOptions,
       filteredMembers,
       isSelected,
+      memberCount,
       query,
       resetFilters,
       resultSummary,
@@ -202,29 +210,27 @@ export default defineComponent({
 
     <main aria-labelledby="people-directory-title">
       <section class="people-directory__hero" aria-describedby="people-directory-summary">
-        <p class="people-directory__eyebrow" data-scroll-float>团队 / 完整目录</p>
+        <p class="people-directory__eyebrow" data-scroll-float>团队 / 公开成员</p>
         <div class="people-directory__hero-copy">
-          <h1 id="people-directory-title">把专业能力，组织成可靠交付。</h1>
-          <p id="people-directory-summary">
-            我们让策略、产品体验、AI 工程与长期运营在同一套工作标准中协作，为复杂业务交付可验证、可持续的产品系统。
-          </p>
+          <h1 id="people-directory-title">{{ memberCount }} 位公开成员。</h1>
+          <p id="people-directory-summary">成员资料以 GitHub 公开信息为准。可按姓名或 GitHub ID 查找。</p>
         </div>
       </section>
       <div ref="toolbarSentinel" class="people-directory__toolbar-sentinel" aria-hidden="true"></div>
 
       <section class="people-directory__toolbar" :class="{ 'is-stuck': toolbarIsStuck }" aria-label="成员搜索">
         <label class="people-directory__search">
-          <!-- <span>搜索成员</span> -->
-          <input v-model="query" autocomplete="off" placeholder="试试“策略”、“上海”、“动态”或“顾问”..." type="search" />
+          <span class="people-directory__sr-only">搜索成员</span>
+          <input v-model="query" autocomplete="off" placeholder="试试成员姓名或 GitHub ID..." type="search" />
         </label>
 
         <div class="people-directory__stats" aria-live="polite">
           <strong>{{ resultSummary }}</strong>
-          <span>已启用 {{ activeFilterCount }} 项筛选</span>
+          <span v-if="filterOptions.length > 0">已启用 {{ activeFilterCount }} 项筛选</span>
         </div>
       </section>
 
-      <details class="people-directory__mobile-filters">
+      <details v-if="filterOptions.length > 0" class="people-directory__mobile-filters">
         <summary>
           <span>筛选成员</span>
           <small>{{ activeFilterCount > 0 ? `已选 ${activeFilterCount} 项` : '全部成员' }}</small>
@@ -252,7 +258,7 @@ export default defineComponent({
       </details>
 
       <section class="people-directory__content">
-        <aside class="people-directory__filters" aria-label="筛选成员">
+        <aside v-if="filterOptions.length > 0" class="people-directory__filters" aria-label="筛选成员">
           <div class="people-directory__filter-heading">
             <h2>按条件筛选</h2>
             <button type="button" @click="resetFilters">重置</button>
@@ -276,21 +282,23 @@ export default defineComponent({
           <div v-if="visibleMembers.length > 0" class="people-directory__grid" aria-live="polite">
             <article v-for="member in visibleMembers" :key="member.id" class="people-card">
               <div class="people-card__image" aria-hidden="true">
-                <img alt="" :src="member.image" loading="lazy" decoding="async" />
+                <img alt="" :src="member.avatar ?? member.image" loading="lazy" decoding="async" />
               </div>
 
               <div class="people-card__body">
                 <div>
-                  <p class="people-card__meta">{{ member.capability }} / {{ member.status }}</p>
+                  <p v-if="member.capability || member.status" class="people-card__meta">
+                    {{ [member.capability, member.status].filter(Boolean).join(' / ') }}
+                  </p>
                   <h3>
                     <a :href="member.profile">{{ member.name }}</a>
                   </h3>
-                  <p>{{ member.role }}</p>
+                  <p v-if="member.role">{{ member.role }}</p>
                 </div>
 
-                <div class="people-card__footer">
-                  <span>{{ member.location }}</span>
-                  <ul>
+                <div v-if="member.location || member.focus?.length" class="people-card__footer">
+                  <span v-if="member.location">{{ member.location }}</span>
+                  <ul v-if="member.focus?.length">
                     <li v-for="focus in member.focus.slice(0, 2)" :key="focus">{{ focus }}</li>
                   </ul>
                 </div>
@@ -1623,6 +1631,28 @@ export default defineComponent({
   .people-card__image img,
   .people-directory__main-nav a::after {
     transition: none;
+  }
+}
+
+/* Adaptation: preserve comfortable targets when the directory is used by touch. */
+.people-directory__main-nav a,
+.people-directory__filter-heading button,
+.people-directory__empty button,
+.people-directory__more {
+  min-height: 44px;
+}
+
+.people-directory__main-nav a {
+  text-wrap: pretty;
+}
+
+@media (max-width: 46em) {
+  .people-directory__main-nav {
+    gap: 4px 8px;
+  }
+
+  .people-directory__main-nav a {
+    padding-inline: 10px;
   }
 }
 </style>

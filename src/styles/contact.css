@@ -19,11 +19,6 @@
   min-height: max(620px, calc(100svh - 60px));
   overflow: clip;
   isolation: isolate;
-  visibility: hidden;
-}
-
-.contact-main[data-silk-ready='true'] {
-  visibility: visible;
 }
 
 .contact-silk {

@@ -1339,3 +1339,27 @@ body {
     border-bottom-color: var(--detail-accent);
   }
 }
+
+/* Adaptation: keep inner-page actions usable with touch and keyboard input. */
+.project-detail-nav-links a,
+.detail-contact-link,
+.detail-next a {
+  min-height: 44px;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .project-detail-nav-links {
+    gap: 8px 12px;
+  }
+
+  .project-detail-nav-links a {
+    padding-inline: 8px;
+    text-wrap: pretty;
+  }
+
+  .detail-contact-link,
+  .detail-next a {
+    text-wrap: pretty;
+  }
+}

@@ -1,12 +1,19 @@
 ---
 import { withBase } from '@/utils/url';
 import { AsciiImage } from '@/components/react/ascii-image';
+import type { projects } from '@/data/project-details';
+
+type Project = (typeof projects)[number];
 
 interface Props {
   embedded?: boolean;
+  nextProject?: Project;
+  project?: Project;
 }
 
-const { embedded = false } = Astro.props;
+const { embedded = false, nextProject, project } = Astro.props;
+const Heading = embedded ? 'h2' : 'h1';
+const evidence = project?.evidence[0];
 
 import '@/styles/digital-human-product.css';
 ---
@@ -21,13 +28,10 @@ import '@/styles/digital-human-product.css';
         <nav aria-label="产品页导航">
           <a href={withBase('/#product')}>产品</a>
           <a href={withBase('/field-notes/')}>洞察</a>
-          <a href={withBase('/team-detail/')}>团队</a>
+          <a href={withBase('/#team-field')}>团队</a>
           <a href={withBase('/contact/')}>联系</a>
         </nav>
         <div class="digital-human-product__nav-actions">
-          <a class="digital-human-product__nav-link" href={withBase('/contact/')}>
-            登录
-          </a>
           <a
             class="digital-human-product__nav-cta"
             href="mailto:hello@zteam.ai?subject=AI%20%E6%95%B0%E5%AD%97%E4%BA%BA%E6%96%B9%E6%A1%88"
@@ -40,7 +44,9 @@ import '@/styles/digital-human-product.css';
   }
 
   <section class="digital-human-hero" aria-labelledby="digital-human-title">
-    <h1 class="digital-human-eyebrow" id="digital-human-title" data-scroll-float>ZTEAM / AI DIGITAL HUMAN</h1>
+    <Heading class="digital-human-eyebrow" id="digital-human-title" data-scroll-float>
+      {project?.title ?? 'ZTEAM / AI DIGITAL HUMAN'}
+    </Heading>
     <div class="digital-human-hero__art">
       <img
         class="digital-human-hero__fallback"
@@ -61,4 +67,139 @@ import '@/styles/digital-human-product.css';
       </a>
     </div>
   </section>
+
+  {
+    project && evidence && !embedded && (
+      <div class="digital-human-product__detail-content">
+        <section class="detail-evidence detail-evidence--avatar" aria-labelledby="digital-human-evidence-title">
+          <div class="detail-evidence-heading">
+            <p class="detail-kicker" data-scroll-float lang="en">
+              {evidence.label}
+            </p>
+            <h2 id="digital-human-evidence-title">{evidence.title}</h2>
+            <p>{evidence.description}</p>
+            <dl class="detail-hero-meta">
+              <div>
+                <dt>当前阶段</dt>
+                <dd>{project.status}</dd>
+              </div>
+              <div>
+                <dt>展示范围</dt>
+                <dd>{project.scope}</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="detail-evidence-grid">
+            <div class="evidence-surface">
+              <div class="evidence-surface-bar" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+                <strong lang="en">ZTEAM / {evidence.version}</strong>
+              </div>
+              <div class="evidence-workbench evidence-workbench--avatar">
+                <p class="detail-kicker" lang="en">
+                  SCOPE / {evidence.source}
+                </p>
+                <ul class="detail-system-track" aria-label="数字人验证范围">
+                  {evidence.nodes.map((node, index) => (
+                    <li class="detail-system-item">
+                      <span>{String(index + 1).padStart(2, '0')}</span>
+                      <strong>{node}</strong>
+                    </li>
+                  ))}
+                </ul>
+                <p class="evidence-validation">
+                  <strong>治理边界：</strong>
+                  {evidence.governance}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-system" aria-labelledby="digital-human-system-title">
+          <p class="detail-kicker" data-scroll-float lang="en">
+            SYSTEM / DESIGN DECISIONS
+          </p>
+          <div class="detail-section-heading">
+            <h2 id="digital-human-system-title">{project.systemTitle}</h2>
+            <p>{project.systemIntro}</p>
+          </div>
+          <div class="detail-system-track" aria-label={`${project.title} system layers`}>
+            {project.systemItems.map((item, index) => (
+              <div class="detail-system-item">
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <strong>{item}</strong>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="detail-modules" aria-label={`${project.title} 设计判断`}>
+          {project.modules.map((item) => (
+            <article class="detail-module">
+              <p class="detail-kicker" data-scroll-float lang="en">
+                {item.eyebrow}
+              </p>
+              <h2>{item.title}</h2>
+              <p>{item.body}</p>
+              <ul class="detail-module-tags">
+                {item.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </section>
+
+        <section class="detail-flow" aria-labelledby="digital-human-flow-title">
+          <div>
+            <p class="detail-kicker" data-scroll-float lang="en">
+              FLOW / VALIDATION PATH
+            </p>
+            <h2 id="digital-human-flow-title">{project.flowTitle}</h2>
+          </div>
+          <ol class="detail-flow-list">
+            {project.flowSteps.map((step) => (
+              <li>{step}</li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="detail-milestone" aria-labelledby="digital-human-milestone-title">
+          <p class="detail-kicker" data-scroll-float lang="en">
+            NEXT VALIDATION / COLLABORATION
+          </p>
+          <div class="detail-section-heading">
+            <h2 id="digital-human-milestone-title">{project.nextMilestone.title}</h2>
+            <div class="detail-milestone-content">
+              <p>{project.nextMilestone.body}</p>
+              <ol class="detail-milestone-list">
+                {project.nextMilestone.checkpoints.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ol>
+              <a
+                class="detail-contact-link"
+                href="mailto:hello@zteam.ai?subject=AI%20%E6%95%B0%E5%AD%97%E4%BA%BA%E6%96%B9%E6%A1%88"
+              >
+                讨论数字人方案 <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {nextProject && (
+          <section class="detail-next" aria-label="下一个产品系统">
+            <a href={withBase('/#product')}>返回产品系统索引</a>
+            <a href={withBase(`/projects/${nextProject.slug}/`)}>
+              <span lang="en">Next system</span>
+              <strong>{nextProject.title}</strong>
+            </a>
+          </section>
+        )}
+      </div>
+    )
+  }
 </div>

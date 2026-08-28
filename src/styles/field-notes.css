@@ -1358,3 +1358,21 @@ body {
     padding-top: 4px;
   }
 }
+
+/* Adaptation: keep navigation and filter controls comfortable on touch screens. */
+.field-notes-nav a,
+.field-notes-pill,
+.field-notes-project-pill {
+  min-height: 44px;
+}
+
+@media (max-width: 560px) {
+  .field-notes-nav {
+    gap: 4px 8px;
+  }
+
+  .field-notes-nav a {
+    padding-inline: 8px;
+    text-wrap: pretty;
+  }
+}

@@ -11,7 +11,7 @@ const ACCESS_META = {
     label: '预览',
     singular: '预览笔记',
     eyebrow: '预览',
-    description: '公开页面会呈现背景与开篇，其余内容面向已登录的成员开放。',
+    description: '当前页面公开背景与开篇；完整内容尚未在官网公开。',
   },
   member: {
     label: '仅限成员',

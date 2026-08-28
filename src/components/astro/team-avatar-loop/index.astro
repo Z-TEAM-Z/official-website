@@ -34,7 +34,15 @@ const railGroups = [
               <div class="avatar-loop-rail__sequence" aria-hidden={sequenceIndex === 1 ? 'true' : undefined}>
                 {rail.members.map((member) => (
                   <span class="avatar-loop-rail__avatar">
-                    <img src={member.avatar} alt="" width="80" height="80" decoding="async" />
+                    <img
+                      src={member.avatar}
+                      alt=""
+                      width="80"
+                      height="80"
+                      loading="lazy"
+                      fetchpriority="low"
+                      decoding="async"
+                    />
                   </span>
                 ))}
               </div>

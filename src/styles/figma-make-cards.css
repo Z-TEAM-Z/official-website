@@ -669,7 +669,7 @@
 @keyframes fkm-pulse { 50% { transform: scale(0.7); opacity: 0.6; } }
 @keyframes fkm-ping { 75%, 100% { opacity: 0; transform: scale(2); } }
 
-@media (hover: hover) and (pointer: fine), (max-width: 767px) {
+@media (hover: hover) and (pointer: fine), (max-width: 820px) {
   .fkm-card:is(:hover, .is-in-view) { background: var(--fkm-card-hover); }
   .fkm-card:is(:hover, .is-in-view) .fkm-news-image { opacity: 0.6; transform: scale(1.05); }
   .fkm-card:is(:hover, .is-in-view) .fkm-news-meta > span:last-child { color: rgb(255 255 255 / 0.7); }
@@ -694,7 +694,7 @@
   .fkm-card:is(:hover, .is-in-view) .fkm-neural-link { opacity: 1; }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 820px) {
   .fkm-stage {
     min-height: 100svh;
     align-items: flex-start;
@@ -704,5 +704,23 @@
   .fkm-grid {
     grid-template-columns: minmax(0, 1fr);
     margin-top: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fkm-card,
+  .fkm-card * ,
+  .fkm-card *::before,
+  .fkm-card *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .fkm-network-packet {
+    opacity: 0 !important;
+  }
+
+  .fkm-network-pulse {
+    opacity: 0.6;
   }
 }

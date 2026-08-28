@@ -31,7 +31,7 @@ const heroCover = withBase(project.cover);
   >
     {
       project.visual === 'avatar' ? (
-        <DigitalHumanProduct project={project} />
+        <DigitalHumanProduct project={project} nextProject={nextProject} />
       ) : (
         <>
           <nav class="project-detail-nav" aria-label="产品系统导航">
@@ -39,9 +39,9 @@ const heroCover = withBase(project.cover);
               ZTEAM
             </a>
             <div class="project-detail-nav-links">
-              <a href={withBase('/#product')}>产品系统</a>
-              <a href={withBase('/field-notes/')}>Field Notes</a>
-              <a href={withBase('/#contact')}>联系</a>
+              <a href={withBase('/#product')}>产品</a>
+              <a href={withBase('/field-notes/')}>洞察</a>
+              <a href={withBase('/contact/')}>联系</a>
             </div>
           </nav>
 
@@ -62,7 +62,7 @@ const heroCover = withBase(project.cover);
                   <dd lang="en">{project.updatedAt}</dd>
                 </div>
               </dl>
-              <ul class="detail-tags" aria-label={`${project.title} key capabilities`}>
+              <ul class="detail-tags" aria-label={`${project.title} 展示标签`}>
                 {project.tags.map((tag) => (
                   <li>{tag}</li>
                 ))}

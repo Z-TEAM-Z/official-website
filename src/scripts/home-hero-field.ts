@@ -12,11 +12,15 @@ export const setupHomeHeroField = (canvas: unknown, reduceMotion: boolean) => {
   let height = 0;
   let width = 0;
   let isVisible = true;
+  const compactViewport = globalThis.matchMedia('(max-width: 680px)');
+  let particleCount = compactViewport.matches ? 96 : 220;
 
   const resize = () => {
-    const ratio = Math.min(globalThis.devicePixelRatio || 1, 2);
+    const pixelRatioCap = compactViewport.matches ? 1.25 : 2;
+    const ratio = Math.min(globalThis.devicePixelRatio || 1, pixelRatioCap);
     width = canvas.clientWidth;
     height = canvas.clientHeight;
+    particleCount = compactViewport.matches ? 96 : 220;
     canvas.width = Math.floor(width * ratio);
     canvas.height = Math.floor(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -36,7 +40,7 @@ export const setupHomeHeroField = (canvas: unknown, reduceMotion: boolean) => {
     context.fillRect(0, 0, width, height);
 
     context.globalCompositeOperation = 'screen';
-    for (let index = 0; index < 220; index += 1) {
+    for (let index = 0; index < particleCount; index += 1) {
       const seed = index * 47.293;
       const drift = reduceMotion ? 0 : time * 0.000_07;
       const normalizedX = (Math.sin(seed * 0.41 + drift * 4) + 1) / 2;

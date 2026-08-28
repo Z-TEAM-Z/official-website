@@ -230,7 +230,7 @@ const initialize = () => {
     const media = gsap.matchMedia();
     media.add(
       {
-        desktop: '(min-width: 768px)',
+        desktop: '(min-width: 821px)',
         reduceMotion: '(prefers-reduced-motion: reduce)',
       },
       (context) => {
