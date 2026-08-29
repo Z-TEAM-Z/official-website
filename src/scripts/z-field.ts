@@ -1,3 +1,5 @@
+import { registerRouteCleanup } from './route-lifecycle';
+
 const vertexShaderSource = `
   attribute vec2 a_position;
   varying vec2 v_uv;
@@ -89,6 +91,7 @@ const fragmentShaderSource = `
 interface MaterialRenderer {
   draw: (time: number) => void;
   resize: (width: number, height: number, pixelRatio: number) => void;
+  dispose: () => void;
 }
 
 function createShader(context: WebGLRenderingContext, type: number, source: string): WebGLShader | null {
@@ -203,76 +206,91 @@ function createMaterialRenderer(canvas: HTMLCanvasElement): MaterialRenderer | n
       context.uniform1f(timeLocation, time * 0.001);
       context.drawArrays(context.TRIANGLES, 0, 6);
     },
+    dispose() {
+      context.deleteTexture(texture);
+      context.deleteBuffer(buffer);
+      context.deleteProgram(program);
+    },
   };
 }
 
-for (const field of document.querySelectorAll<HTMLElement>('[data-z-field]')) {
-  const canvas = field.querySelector<HTMLCanvasElement>('[data-z-field-canvas]');
-  if (!(canvas instanceof HTMLCanvasElement) || !(canvas.parentElement instanceof HTMLElement)) {
-    continue;
-  }
-  const visual = canvas.parentElement;
-  const renderer = createMaterialRenderer(canvas);
-  if (!renderer) {
-    continue;
-  }
-  const reduceMotion = globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pixelRatio = Math.min(
-    globalThis.devicePixelRatio || 1,
-    globalThis.matchMedia('(max-width: 680px)').matches ? 1.25 : 1.5,
-  );
-  let animationFrame = 0;
-  let isVisible = true;
-  const draw = (time: number) => {
-    animationFrame = 0;
-    renderer.draw(time);
-    if (!reduceMotion && isVisible && !document.hidden) {
-      animationFrame = requestAnimationFrame(draw);
+const initialize = () => {
+  for (const field of document.querySelectorAll<HTMLElement>('[data-z-field]')) {
+    if (field.dataset.zFieldReady === 'true') {
+      continue;
     }
-  };
-  const startAnimation = () => {
-    if (!reduceMotion && isVisible && !document.hidden && !animationFrame) {
-      animationFrame = requestAnimationFrame(draw);
-    }
-  };
-  const stopAnimation = () => {
-    cancelAnimationFrame(animationFrame);
-    animationFrame = 0;
-  };
-  const resize = () => {
-    renderer.resize(visual.clientWidth, visual.clientHeight, pixelRatio);
-    renderer.draw(0);
-  };
-  const observer = new IntersectionObserver(([entry]) => {
-    isVisible = Boolean(entry?.isIntersecting);
-    if (!isVisible) {
-      stopAnimation();
-      return;
-    }
-    startAnimation();
-  });
-  const resizeObserver = new ResizeObserver(resize);
-  const syncDocumentVisibility = () => {
-    if (document.hidden) {
-      stopAnimation();
-      return;
-    }
-    startAnimation();
-  };
 
-  resize();
-  observer.observe(visual);
-  resizeObserver.observe(visual);
-  document.addEventListener('visibilitychange', syncDocumentVisibility);
-  startAnimation();
-  globalThis.addEventListener(
-    'pagehide',
-    () => {
+    const canvas = field.querySelector<HTMLCanvasElement>('[data-z-field-canvas]');
+    if (!(canvas instanceof HTMLCanvasElement) || !(canvas.parentElement instanceof HTMLElement)) {
+      continue;
+    }
+    const visual = canvas.parentElement;
+    const renderer = createMaterialRenderer(canvas);
+    if (!renderer) {
+      continue;
+    }
+    field.dataset.zFieldReady = 'true';
+    const reduceMotion = globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pixelRatio = Math.min(
+      globalThis.devicePixelRatio || 1,
+      globalThis.matchMedia('(max-width: 680px)').matches ? 1.25 : 1.5,
+    );
+    let animationFrame = 0;
+    let isVisible = true;
+    const draw = (time: number) => {
+      animationFrame = 0;
+      renderer.draw(time);
+      if (!reduceMotion && isVisible && !document.hidden) {
+        animationFrame = requestAnimationFrame(draw);
+      }
+    };
+    const startAnimation = () => {
+      if (!reduceMotion && isVisible && !document.hidden && !animationFrame) {
+        animationFrame = requestAnimationFrame(draw);
+      }
+    };
+    const stopAnimation = () => {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+    };
+    const resize = () => {
+      renderer.resize(visual.clientWidth, visual.clientHeight, pixelRatio);
+      renderer.draw(0);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = Boolean(entry?.isIntersecting);
+      if (!isVisible) {
+        stopAnimation();
+        return;
+      }
+      startAnimation();
+    });
+    const resizeObserver = new ResizeObserver(resize);
+    const syncDocumentVisibility = () => {
+      if (document.hidden) {
+        stopAnimation();
+        return;
+      }
+      startAnimation();
+    };
+
+    resize();
+    observer.observe(visual);
+    resizeObserver.observe(visual);
+    document.addEventListener('visibilitychange', syncDocumentVisibility);
+    startAnimation();
+
+    registerRouteCleanup(() => {
       stopAnimation();
+      globalThis.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', syncDocumentVisibility);
       observer.disconnect();
       resizeObserver.disconnect();
-    },
-    { once: true },
-  );
-}
+      renderer.dispose();
+      delete field.dataset.zFieldReady;
+    });
+  }
+};
+
+document.addEventListener('astro:page-load', initialize);
+initialize();

@@ -4,6 +4,8 @@ import homeSansFont from '@/assets/fonts/zteam-home-sans.woff2';
 import homeSerifFont from '@/assets/fonts/zteam-home-serif.woff2';
 import MobileSiteNav from '@/components/astro/mobile-site-nav/index.astro';
 import '@/styles/scroll-float.css';
+import '@/styles/route-transitions.css';
+import { ClientRouter } from 'astro:transitions';
 
 interface Props {
   title?: string;
@@ -37,6 +39,7 @@ const showMobileSiteNav =
 <!doctype html>
 <html lang={lang}>
   <head>
+    <ClientRouter fallback="animate" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
@@ -70,7 +73,7 @@ const showMobileSiteNav =
     }
     <title>{title}</title>
   </head>
-  <body>
+  <body data-route-root data-route-base={basePath} data-route-path={currentPath}>
     {showMobileSiteNav && <MobileSiteNav currentPath={currentPath} />}
     {
       !hideDefaultNav && (
@@ -85,6 +88,7 @@ const showMobileSiteNav =
     <slot />
     <script>
       import '@/scripts/scroll-float';
+      import '@/scripts/route-transitions';
     </script>
   </body>
 </html>

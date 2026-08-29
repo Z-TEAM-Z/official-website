@@ -1,14 +1,24 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { registerRouteCleanup } from './route-lifecycle.ts';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const page = document.querySelector('[data-zhome]');
-const teamLoop = page?.querySelector('[data-avatar-loop]');
-const teamRails = teamLoop ? gsap.utils.toArray('[data-avatar-rail]', teamLoop) : [];
-const teamCenter = teamLoop?.querySelector('.avatar-loop-stage__center');
+const initialize = () => {
+  const page = document.querySelector('[data-zhome]');
+  const teamLoop = page?.querySelector('[data-avatar-loop]');
+  const teamRails = teamLoop ? gsap.utils.toArray('[data-avatar-rail]', teamLoop) : [];
+  const teamCenter = teamLoop?.querySelector('.avatar-loop-stage__center');
 
-if (teamLoop instanceof HTMLElement && teamRails.length > 0) {
+  if (
+    !(teamLoop instanceof HTMLElement) ||
+    teamRails.length === 0 ||
+    teamLoop.dataset.scrollLifecycleReady === 'true'
+  ) {
+    return;
+  }
+
+  teamLoop.dataset.scrollLifecycleReady = 'true';
   const media = gsap.matchMedia();
 
   media.add(
@@ -52,4 +62,12 @@ if (teamLoop instanceof HTMLElement && teamRails.length > 0) {
       return () => teamLoop.removeAttribute('data-scroll-motion');
     },
   );
-}
+
+  registerRouteCleanup(() => {
+    media.revert();
+    delete teamLoop.dataset.scrollLifecycleReady;
+  });
+};
+
+document.addEventListener('astro:page-load', initialize);
+initialize();

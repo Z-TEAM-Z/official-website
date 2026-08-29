@@ -95,7 +95,10 @@ const railGroups = [
   </section>
 </section>
 
-<script>
+<script data-astro-rerun>
+  import { registerRouteCleanup } from '@/scripts/route-lifecycle';
+
+  const loopCleanups = [];
   for (const avatarLoop of document.querySelectorAll<HTMLElement>('[data-avatar-loop]')) {
     const syncDocumentState = () => {
       const paused = document.hidden;
@@ -108,5 +111,11 @@ const railGroups = [
 
     visibilityObserver.observe(avatarLoop);
     document.addEventListener('visibilitychange', syncDocumentState);
+    loopCleanups.push(() => {
+      document.removeEventListener('visibilitychange', syncDocumentState);
+      visibilityObserver.disconnect();
+    });
   }
+
+  registerRouteCleanup(() => loopCleanups.forEach((cleanup) => cleanup()));
 </script>

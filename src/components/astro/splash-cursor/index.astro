@@ -22,8 +22,9 @@ const { COLOR = '#35799e', RAINBOW_MODE = false, SIM_RESOLUTION, DYE_RESOLUTION,
   data-splat-force={SPLAT_FORCE}
   aria-hidden="true"></canvas>
 
-<script>
+<script data-astro-rerun>
   import { createSplashCursor } from '@/libs/splash-cursor';
+  import { registerRouteCleanup } from '@/scripts/route-lifecycle';
 
   const canvas = document.querySelector('[data-splash-cursor]');
   if (canvas instanceof HTMLCanvasElement) {
@@ -37,7 +38,10 @@ const { COLOR = '#35799e', RAINBOW_MODE = false, SIM_RESOLUTION, DYE_RESOLUTION,
       SPLAT_FORCE: numberOption(canvas.dataset.splatForce),
     };
     const cleanup = createSplashCursor(canvas, options);
-    window.addEventListener('pagehide', cleanup, { once: true });
+    registerRouteCleanup(cleanup);
+    const handlePageHide = () => cleanup();
+    window.addEventListener('pagehide', handlePageHide, { once: true });
+    registerRouteCleanup(() => window.removeEventListener('pagehide', handlePageHide));
   }
 </script>
 

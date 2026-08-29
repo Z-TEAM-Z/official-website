@@ -79,4 +79,15 @@ export const setupHomeMobileSectionNavigation = () => {
   } else {
     globalThis.addEventListener('load', handleHash, { once: true });
   }
+
+  return () => {
+    globalThis.cancelAnimationFrame(anchorAlignmentFrame);
+    globalThis.clearTimeout(anchorAlignmentTimer);
+    document.querySelectorAll('.mobile-site-nav a').forEach((link) => {
+      link.removeEventListener('click', handleNavigation);
+    });
+    globalThis.removeEventListener('hashchange', handleHash);
+    globalThis.removeEventListener('popstate', handleHash);
+    globalThis.removeEventListener('load', handleHash);
+  };
 };

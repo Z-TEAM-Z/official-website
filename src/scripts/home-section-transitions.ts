@@ -1,9 +1,8 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { registerRouteCleanup } from './route-lifecycle';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const home = document.querySelector<HTMLElement>('[data-zhome]');
 
 const createSceneHandoff = ({
   outgoing,
@@ -79,9 +78,16 @@ const createKnowledgeHandoff = ({
 };
 
 const initialize = () => {
+  const home = document.querySelector<HTMLElement>('[data-zhome]');
   if (!(home instanceof HTMLElement)) {
     return;
   }
+
+  if (home.dataset.sectionTransitionsReady === 'true') {
+    return;
+  }
+
+  home.dataset.sectionTransitionsReady = 'true';
 
   const hero = home.querySelector<HTMLElement>('#hero');
   const heroCopy = hero?.querySelector<HTMLElement>('.zhome-hero__copy');
@@ -130,10 +136,12 @@ const initialize = () => {
       home.removeAttribute('data-section-transitions');
     };
   });
+
+  registerRouteCleanup(() => {
+    media.revert();
+    delete home.dataset.sectionTransitionsReady;
+  });
 };
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initialize, { once: true });
-} else {
-  initialize();
-}
+document.addEventListener('astro:page-load', initialize);
+initialize();

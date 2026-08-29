@@ -1,11 +1,11 @@
 export const setupHomeHeroField = (canvas: unknown, reduceMotion: boolean) => {
   if (!(canvas instanceof HTMLCanvasElement)) {
-    return;
+    return () => undefined;
   }
 
   const context = canvas.getContext('2d');
   if (!context) {
-    return;
+    return () => undefined;
   }
 
   let animationFrame = 0;
@@ -81,4 +81,10 @@ export const setupHomeHeroField = (canvas: unknown, reduceMotion: boolean) => {
     animationFrame = requestAnimationFrame(draw);
   }
   globalThis.addEventListener('resize', resize, { passive: true });
+
+  return () => {
+    globalThis.cancelAnimationFrame(animationFrame);
+    visibilityObserver.disconnect();
+    globalThis.removeEventListener('resize', resize);
+  };
 };
