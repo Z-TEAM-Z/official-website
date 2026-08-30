@@ -5,13 +5,29 @@
   background: transparent;
 }
 
-.contact-page .site-header,
-.contact-page .site-header-shell {
-  background: rgba(5, 8, 16, 0.86);
+html:has(.contact-page) {
+  scrollbar-color: #9aacff #05070b;
+  scrollbar-width: thin;
 }
 
-.contact-page .site-header-shell {
-  border-bottom-color: transparent;
+html:has(.contact-page)::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+html:has(.contact-page)::-webkit-scrollbar-track {
+  background: #05070b;
+}
+
+html:has(.contact-page)::-webkit-scrollbar-thumb {
+  min-height: 42px;
+  border: 2px solid #05070b;
+  border-radius: 0;
+  background: #9aacff;
+}
+
+html:has(.contact-page)::-webkit-scrollbar-thumb:hover {
+  background: #b4c2ff;
 }
 
 .contact-main {
@@ -19,6 +35,12 @@
   min-height: max(620px, calc(100svh - 60px));
   overflow: clip;
   isolation: isolate;
+}
+
+@media (min-width: 821px) {
+  .contact-main {
+    padding-top: 72px;
+  }
 }
 
 .contact-silk {
@@ -161,7 +183,11 @@
 }
 
 .contact-response {
-  justify-self: end;
+  position: absolute;
+  right: 0;
+  bottom: 44px;
+  width: max-content;
+  max-width: 100%;
   padding-bottom: 0;
   text-align: right;
 }
@@ -207,9 +233,10 @@
   }
 
   .contact-response {
+    position: static;
     grid-column: 2;
-    justify-self: start;
-    text-align: left;
+    justify-self: end;
+    text-align: right;
   }
 }
 
@@ -259,10 +286,11 @@
   }
 
   .contact-response {
+    position: static;
     grid-column: auto;
-    justify-self: start;
+    justify-self: end;
     padding-bottom: 0;
-    text-align: left;
+    text-align: right;
   }
 }
 

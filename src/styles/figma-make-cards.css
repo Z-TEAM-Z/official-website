@@ -18,6 +18,15 @@
   opacity: var(--km-navigation-arrival-opacity, 0) !important;
 }
 
+.knowledge-motion.is-fade-ready .fkm-card {
+  opacity: 0;
+  transition: opacity 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.knowledge-motion.is-fade-ready .fkm-card.is-visible {
+  opacity: 1;
+}
+
 .fkm-stage {
   position: relative;
   display: flex;
@@ -708,6 +717,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .knowledge-motion.is-fade-ready .fkm-card,
+  .knowledge-motion.is-fade-ready .fkm-card.is-visible {
+    opacity: 1;
+  }
+
   .fkm-card,
   .fkm-card * ,
   .fkm-card *::before,

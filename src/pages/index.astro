@@ -3,10 +3,11 @@ import SiteFooter from '@/components/astro/site-footer/index.astro';
 import KnowledgeMotion from '@/components/astro/knowledge-motion/index.astro';
 import TeamAvatarLoop from '@/components/astro/team-avatar-loop/index.astro';
 import DigitalHumanProduct from '@/components/astro/digital-human-product/index.astro';
+import SiteNav from '@/components/astro/site-nav/index.astro';
 import BaseLayout from '@/layouts/base-layout.astro';
-import { withBase } from '@/utils/url';
 
 import '@/styles/home-experience.css';
+import '@/styles/site-nav.css';
 
 const principles = [
   {
@@ -41,17 +42,7 @@ const principles = [
   <div class="zhome" data-zhome>
     <a class="zhome-skip-link" href="#main-content">跳到主要内容</a>
 
-    <header class="zhome-nav" data-zhome-nav aria-label="主页导航">
-      <div class="zhome-nav__shell">
-        <a class="zhome-brand" href={withBase('/')} aria-label="返回 ZTEAM 首页">ZTEAM</a>
-        <nav aria-label="主要导航">
-          <a href="#product" data-nav-section="product">产品</a>
-          <a href="#knowledge" data-nav-section="knowledge">洞察</a>
-          <a href="#team-field" data-nav-section="team-field">团队</a>
-          <a href={withBase('/contact/')}>联系</a>
-        </nav>
-      </div>
-    </header>
+    <SiteNav currentPath="/" />
 
     <main id="main-content" tabindex="-1">
       <section class="zhome-hero" id="hero" aria-labelledby="zhome-title">

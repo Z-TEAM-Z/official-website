@@ -188,8 +188,6 @@ export function asciify(
 
     canvas.width = Math.round(cssWidth * pixelRatio);
     canvas.height = Math.round(cssHeight * pixelRatio);
-    canvas.style.width = `${cssWidth}px`;
-    canvas.style.height = `${cssHeight}px`;
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     cellWidth = cssWidth / columns;
     const rows = Math.max(1, Math.round(cssHeight / requestedLineHeight));

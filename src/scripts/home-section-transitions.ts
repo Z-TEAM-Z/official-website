@@ -5,15 +5,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const home = document.querySelector<HTMLElement>('[data-zhome]');
 
-const createSceneHandoff = ({
-  outgoing,
-  incoming,
-  trigger,
-}: {
-  outgoing: Element[];
-  incoming: HTMLElement;
-  trigger: HTMLElement;
-}) => {
+const createSceneHandoff = ({ outgoing, trigger }: { outgoing: Element[]; trigger: HTMLElement }) => {
   const timeline = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
@@ -25,22 +17,12 @@ const createSceneHandoff = ({
     },
   });
 
-  timeline
-    .fromTo(incoming, { clipPath: 'inset(10% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)' }, 0)
-    .to(outgoing, { autoAlpha: 0.28, filter: 'blur(2px)', scale: 0.985, y: -36 }, 0);
+  timeline.to(outgoing, { autoAlpha: 0.28, filter: 'blur(2px)', scale: 0.985, y: -36 }, 0);
 
   return timeline;
 };
 
-const createKnowledgeHandoff = ({
-  knowledge,
-  incoming,
-  trigger,
-}: {
-  knowledge: HTMLElement;
-  incoming: HTMLElement;
-  trigger: HTMLElement;
-}) => {
+const createKnowledgeHandoff = ({ knowledge, trigger }: { knowledge: HTMLElement; trigger: HTMLElement }) => {
   const title = knowledge.querySelector<HTMLElement>('[data-knowledge-title]');
   const index = knowledge.querySelector<HTMLElement>('[data-knowledge-index]');
   const words = [...knowledge.querySelectorAll<HTMLElement>('[data-knowledge-word]')];
@@ -58,8 +40,6 @@ const createKnowledgeHandoff = ({
     },
   });
 
-  timeline.fromTo(incoming, { clipPath: 'inset(10% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)' }, 0);
-
   if (typographicElements.length > 0) {
     timeline.to(typographicElements, { autoAlpha: 0.28, filter: 'blur(2px)', y: -24 }, 0);
   }
@@ -69,7 +49,6 @@ const createKnowledgeHandoff = ({
       cards,
       {
         autoAlpha: 0.42,
-        xPercent: (index) => (index === 0 ? -4 : 4),
       },
       0,
     );
@@ -85,7 +64,6 @@ const initialize = () => {
 
   const hero = home.querySelector<HTMLElement>('#hero');
   const heroCopy = hero?.querySelector<HTMLElement>('.zhome-hero__copy');
-  const heroSymbol = hero?.querySelector<HTMLElement>('.zhome-hero__symbol');
   const product = home.querySelector<HTMLElement>('[data-product-section]');
   const productArt = product?.querySelector<HTMLElement>('.digital-human-hero__art');
   const productActions = product?.querySelector<HTMLElement>('.digital-human-hero__actions');
@@ -104,23 +82,21 @@ const initialize = () => {
 
     const transitions = [
       createSceneHandoff({
-        outgoing: [heroCopy, heroSymbol].filter((element): element is HTMLElement => Boolean(element)),
-        incoming: product,
+        // Keep the hero symbol at full clarity while the product scene enters.
+        // The symbol is the persistent brand anchor users return to when scrolling upward.
+        outgoing: [heroCopy].filter((element): element is HTMLElement => Boolean(element)),
         trigger: product,
       }),
       createSceneHandoff({
         outgoing: [productArt, productActions].filter((element): element is HTMLElement => Boolean(element)),
-        incoming: knowledge,
         trigger: knowledge,
       }),
       createKnowledgeHandoff({
         knowledge,
-        incoming: team,
         trigger: team,
       }),
       createSceneHandoff({
         outgoing: [team],
-        incoming: footer,
         trigger: footer,
       }),
     ];

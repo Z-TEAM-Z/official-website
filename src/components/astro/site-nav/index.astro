@@ -1,0 +1,31 @@
+---
+import { withBase } from '@/utils/url';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const isHome = currentPath === '/';
+const isContact = currentPath.startsWith('/contact/');
+---
+
+<header class="zhome-nav" data-zhome-nav aria-label="主导航">
+  <div class="zhome-nav__shell">
+    <a class="zhome-brand" href={withBase('/')} aria-label="返回 ZTEAM 首页">ZTEAM</a>
+    <nav aria-label="主要导航">
+      <a href={isHome ? '#product' : withBase('/#product')} data-nav-section={isHome ? 'product' : undefined}>产品</a>
+      <a href={isHome ? '#knowledge' : withBase('/#knowledge')} data-nav-section={isHome ? 'knowledge' : undefined}
+        >洞察</a
+      >
+      <a href={isHome ? '#team-field' : withBase('/#team-field')} data-nav-section={isHome ? 'team-field' : undefined}
+        >团队</a
+      >
+      <a
+        class:list={[{ 'is-active': isContact }]}
+        href={withBase('/contact/')}
+        aria-current={isContact ? 'page' : undefined}>联系</a
+      >
+    </nav>
+  </div>
+</header>

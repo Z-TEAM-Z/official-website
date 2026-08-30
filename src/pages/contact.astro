@@ -1,10 +1,11 @@
 ---
 import BaseLayout from '@/layouts/base-layout.astro';
 import SiteFooter from '@/components/astro/site-footer/index.astro';
+import SiteNav from '@/components/astro/site-nav/index.astro';
 import Silk from '@/components/vue/silk/index.vue';
 import '@/styles/home.css';
 import '@/styles/contact.css';
-import { withBase } from '@/utils/url';
+import '@/styles/site-nav.css';
 ---
 
 <BaseLayout
@@ -16,17 +17,7 @@ import { withBase } from '@/utils/url';
   preloadLocalFonts
 >
   <div class="page-shell contact-page">
-    <header class="site-header" aria-label="主导航">
-      <div class="site-header-shell">
-        <a class="brand" href={withBase('/')} aria-label="返回 ZTEAM 首页">ZTEAM</a>
-        <nav class="main-nav" aria-label="主要导航">
-          <a href={withBase('/#product')}>产品</a>
-          <a href={withBase('/#knowledge')}>洞察</a>
-          <a href={withBase('/#team-field')}>团队</a>
-          <a class="is-active" href={withBase('/contact/')} aria-current="page">联系</a>
-        </nav>
-      </div>
-    </header>
+    <SiteNav currentPath="/contact/" />
 
     <main class="contact-main" data-silk-host>
       <div class="contact-silk" aria-hidden="true">
