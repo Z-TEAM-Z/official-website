@@ -49,7 +49,31 @@ const insightLabel = '洞察';
 </nav>
 
 <script>
-  import '@/scripts/mobile-site-nav';
+  const mobileMenus = document.querySelectorAll('.mobile-site-nav__menu');
+
+  mobileMenus.forEach((menu) => {
+    const summary = menu.querySelector('summary');
+    const links = menu.querySelectorAll('a');
+
+    if (!summary) {
+      return;
+    }
+
+    const syncMenuState = () => {
+      const isOpen = menu.hasAttribute('open');
+      summary.setAttribute('aria-expanded', String(isOpen));
+      summary.setAttribute('aria-label', isOpen ? '关闭主导航' : '打开主导航');
+    };
+
+    menu.addEventListener('toggle', syncMenuState);
+    links.forEach((link) => {
+      link.addEventListener('click', () => {
+        menu.removeAttribute('open');
+        syncMenuState();
+      });
+    });
+    syncMenuState();
+  });
 </script>
 
 <style is:global>

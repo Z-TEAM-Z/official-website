@@ -1,6 +1,5 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { registerRouteCleanup } from './route-lifecycle';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -42,9 +41,8 @@ function prepareElement(element: HTMLElement): HTMLElement[] {
   return [...element.querySelectorAll<HTMLElement>('.scroll-float-char')];
 }
 
-function initScrollFloat(): () => void {
+function initScrollFloat(): void {
   const reducedMotion = globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const animations: gsap.core.Tween[] = [];
 
   document.querySelectorAll<HTMLElement>(selector).forEach((element) => {
     // News/course cards have their own entrance timeline; keep ScrollFloat on section labels only.
@@ -72,36 +70,27 @@ function initScrollFloat(): () => void {
       transformOrigin: '50% 100%',
     });
 
-    animations.push(
-      gsap.to(characters, {
-        opacity: 1,
-        y: 0,
-        rotateX: 0,
-        filter: 'blur(0px)',
-        duration: 0.9,
-        ease: 'power3.out',
-        stagger: { each: 0.035, from: 'start' },
-        scrollTrigger: {
-          trigger: element,
-          start: 'top 88%',
-          end: 'top 62%',
-          scrub: 0.85,
-          invalidateOnRefresh: true,
-        },
-      }),
-    );
-  });
-
-  return () => {
-    animations.forEach((animation) => {
-      animation.scrollTrigger?.kill();
-      animation.kill();
+    gsap.to(characters, {
+      opacity: 1,
+      y: 0,
+      rotateX: 0,
+      filter: 'blur(0px)',
+      duration: 0.9,
+      ease: 'power3.out',
+      stagger: { each: 0.035, from: 'start' },
+      scrollTrigger: {
+        trigger: element,
+        start: 'top 88%',
+        end: 'top 62%',
+        scrub: 0.85,
+        invalidateOnRefresh: true,
+      },
     });
-  };
+  });
 }
 
 function boot(): void {
-  registerRouteCleanup(initScrollFloat());
+  initScrollFloat();
   ScrollTrigger.refresh();
 }
 

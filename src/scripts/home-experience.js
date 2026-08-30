@@ -1,6 +1,5 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { registerRouteCleanup } from './route-lifecycle.ts';
 import { setupHomeHeroField } from './home-hero-field.ts';
 import { setupHomeMobileSectionNavigation } from './home-mobile-section-navigation.js';
 import { initializeHomePhilosophySmoke } from './home-philosophy-smoke.ts';
@@ -8,13 +7,9 @@ import { createShapeBlur } from './shape-blur-reveal.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const initializeHomeExperience = () => {
-  const page = document.querySelector('[data-zhome]');
-  if (!(page instanceof HTMLElement) || page.dataset.homeExperienceReady === 'true') {
-    return;
-  }
+const page = document.querySelector('[data-zhome]');
 
-  page.dataset.homeExperienceReady = 'true';
+if (page instanceof HTMLElement) {
   const reduceMotion = globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isTransitionLab = page.matches('[data-z-transition-lab]');
   const nav = page.querySelector('[data-zhome-nav]');
@@ -27,18 +22,9 @@ const initializeHomeExperience = () => {
   const productClosing = page.querySelector('[data-product-closing]');
   const principles = gsap.utils.toArray('[data-principle]', page);
   const media = gsap.matchMedia();
-  const triggers = [];
-  const animations = [];
-  const shapeBlurCleanups = [];
-
-  const createTrigger = (options) => {
-    const trigger = ScrollTrigger.create(options);
-    triggers.push(trigger);
-    return trigger;
-  };
 
   page.classList.add('is-motion-ready');
-  const philosophySmokeCleanup = initializeHomePhilosophySmoke(page);
+  initializeHomePhilosophySmoke(page);
 
   const setNavState = () => {
     if (nav instanceof HTMLElement) {
@@ -60,7 +46,7 @@ const initializeHomeExperience = () => {
       continue;
     }
 
-    createTrigger({
+    ScrollTrigger.create({
       trigger: section,
       start: 'top 48%',
       end: 'bottom 48%',
@@ -68,8 +54,9 @@ const initializeHomeExperience = () => {
     });
   }
 
-  const mobileCleanup = setupHomeMobileSectionNavigation();
-  const heroCleanup = setupHomeHeroField(heroCanvas, reduceMotion);
+  setupHomeMobileSectionNavigation();
+
+  setupHomeHeroField(heroCanvas, reduceMotion);
 
   const setProductStepState = (activeIndex) => {
     productSteps.forEach((step, index) => {
@@ -100,41 +87,35 @@ const initializeHomeExperience = () => {
   }
 
   if (!reduceMotion && !isTransitionLab) {
-    animations.push(
-      gsap.from('[data-hero-reveal]', {
-        autoAlpha: 0,
-        delay: 0.12,
-        duration: 1.05,
-        ease: 'power3.out',
-        stagger: 0.12,
-        y: 34,
-      }),
-    );
+    gsap.from('[data-hero-reveal]', {
+      autoAlpha: 0,
+      delay: 0.12,
+      duration: 1.05,
+      ease: 'power3.out',
+      stagger: 0.12,
+      y: 34,
+    });
 
-    animations.push(
-      gsap.from(heroSymbol, {
-        autoAlpha: 0,
-        delay: 0.08,
-        duration: 1.45,
-        ease: 'power3.out',
-        scale: 0.92,
-        x: 54,
-      }),
-    );
+    gsap.from(heroSymbol, {
+      autoAlpha: 0,
+      delay: 0.08,
+      duration: 1.45,
+      ease: 'power3.out',
+      scale: 0.92,
+      x: 54,
+    });
 
     if (hero instanceof HTMLElement && heroSymbol instanceof HTMLElement) {
-      animations.push(
-        gsap.to(heroSymbol, {
-          ease: 'none',
-          scrollTrigger: {
-            trigger: hero,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.8,
-          },
-          yPercent: 12,
-        }),
-      );
+      gsap.to(heroSymbol, {
+        ease: 'none',
+        scrollTrigger: {
+          trigger: hero,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.8,
+        },
+        yPercent: 12,
+      });
     }
   }
 
@@ -165,7 +146,7 @@ const initializeHomeExperience = () => {
       .from(productClosing, { autoAlpha: 0, ease: 'power2.out', y: 24 }, 0.44)
       .to('.zhome-product__portrait', { ease: 'none', yPercent: -3 }, 0.6);
 
-    createTrigger({
+    ScrollTrigger.create({
       id: 'home-product-step-state',
       trigger: productSection,
       start: 'top 70%',
@@ -182,7 +163,7 @@ const initializeHomeExperience = () => {
       return;
     }
 
-    createTrigger({
+    ScrollTrigger.create({
       id: 'home-product-step-state-mobile',
       trigger: productSection,
       start: 'top 80%',
@@ -201,7 +182,7 @@ const initializeHomeExperience = () => {
 
     const canvas = item.querySelector('[data-shape-blur]');
     if (canvas instanceof HTMLCanvasElement) {
-      shapeBlurCleanups.push(createShapeBlur(canvas, item));
+      createShapeBlur(canvas, item);
     }
 
     if (reduceMotion) {
@@ -222,48 +203,25 @@ const initializeHomeExperience = () => {
       y: index === 2 ? 70 : 26,
     };
 
-    createTrigger({
+    ScrollTrigger.create({
       trigger: item,
       start: 'top 82%',
       once: true,
       onEnter: () => {
         item.classList.add('is-visible');
-        animations.push(
-          gsap.to(reveal, {
-            duration: 1.35,
-            ease: 'power3.out',
-            progress: 1,
-            onUpdate: () => {
-              item.style.setProperty('--shape-reveal-progress', `${reveal.progress}`);
-              item.style.setProperty('--shape-reveal-size', `${reveal.progress * 170}%`);
-              item.style.setProperty('--shape-reveal-x', `${reveal.x}%`);
-              item.style.setProperty('--shape-reveal-y', `${reveal.y}%`);
-            },
-          }),
-        );
+        gsap.to(reveal, {
+          duration: 1.35,
+          ease: 'power3.out',
+          progress: 1,
+          onUpdate: () => {
+            item.style.setProperty('--shape-reveal-progress', `${reveal.progress}`);
+            item.style.setProperty('--shape-reveal-size', `${reveal.progress * 170}%`);
+            item.style.setProperty('--shape-reveal-x', `${reveal.x}%`);
+            item.style.setProperty('--shape-reveal-y', `${reveal.y}%`);
+          },
+        });
       },
     });
   });
-
-  const refreshTimer = globalThis.setTimeout(() => ScrollTrigger.refresh(), 120);
-  registerRouteCleanup(() => {
-    globalThis.clearTimeout(refreshTimer);
-    globalThis.removeEventListener('scroll', setNavState);
-    mobileCleanup?.();
-    heroCleanup?.();
-    philosophySmokeCleanup?.();
-    shapeBlurCleanups.forEach((cleanup) => cleanup());
-    media.revert();
-    animations.forEach((animation) => {
-      animation.scrollTrigger?.kill();
-      animation.kill();
-    });
-    triggers.forEach((trigger) => trigger.kill());
-    gsap.killTweensOf(page.querySelectorAll('*'));
-    page.classList.remove('is-motion-ready');
-    delete page.dataset.homeExperienceReady;
-  });
-};
-
-document.addEventListener('astro:page-load', initializeHomeExperience);
-initializeHomeExperience();
+  globalThis.setTimeout(() => ScrollTrigger.refresh(), 120);
+}

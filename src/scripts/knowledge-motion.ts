@@ -1,7 +1,6 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { setupKnowledgeNavigation } from './knowledge-navigation.ts';
-import { registerRouteCleanup } from './route-lifecycle';
 gsap.registerPlugin(ScrollTrigger);
 const cardOrigins = [
   { xPercent: -72, yPercent: 0 },
@@ -228,11 +227,6 @@ const enhance = (root: HTMLElement) => {
 
 const initialize = () => {
   for (const root of document.querySelectorAll<HTMLElement>('[data-knowledge-motion]')) {
-    if (root.dataset.knowledgeLifecycleReady === 'true') {
-      continue;
-    }
-
-    root.dataset.knowledgeLifecycleReady = 'true';
     const media = gsap.matchMedia();
     media.add(
       {
@@ -253,13 +247,11 @@ const initialize = () => {
         return enhance(root);
       },
     );
-
-    registerRouteCleanup(() => {
-      media.revert();
-      delete root.dataset.knowledgeLifecycleReady;
-    });
   }
 };
 
-document.addEventListener('astro:page-load', initialize);
-initialize();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initialize, { once: true });
+} else {
+  initialize();
+}

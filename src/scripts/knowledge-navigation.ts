@@ -17,24 +17,6 @@ export const setupKnowledgeNavigation = ({
   updateStatus,
 }: KnowledgeNavigationOptions) => {
   let navigationArrivalTween: gsap.core.Tween | undefined;
-  const timeoutIds = new Set<ReturnType<typeof globalThis.setTimeout>>();
-  const frameIds = new Set<number>();
-
-  const scheduleTimeout = (callback: () => void, delay: number): void => {
-    const timeoutId = globalThis.setTimeout(() => {
-      timeoutIds.delete(timeoutId);
-      callback();
-    }, delay);
-    timeoutIds.add(timeoutId);
-  };
-
-  const scheduleFrame = (callback: () => void): void => {
-    const frameId = globalThis.requestAnimationFrame(() => {
-      frameIds.delete(frameId);
-      callback();
-    });
-    frameIds.add(frameId);
-  };
 
   const revealNavigationArrival = (): void => {
     navigationArrivalTween?.kill();
@@ -58,7 +40,7 @@ export const setupKnowledgeNavigation = ({
 
     if (!trigger || trigger.end <= trigger.start) {
       if (attempt < 12) {
-        scheduleTimeout(() => fastForwardToGrid(attempt + 1, reveal), 50);
+        globalThis.setTimeout(() => fastForwardToGrid(attempt + 1, reveal), 50);
       }
       return;
     }
@@ -71,14 +53,14 @@ export const setupKnowledgeNavigation = ({
     updateStatus(targetProgress);
     ScrollTrigger.update();
     if (reveal) {
-      scheduleFrame(revealNavigationArrival);
+      globalThis.requestAnimationFrame(revealNavigationArrival);
     }
   };
 
   const hasKnowledgeHash = () => Boolean(root.id) && globalThis.location.hash === `#${root.id}`;
   const scheduleFastForward = (reveal = false) => {
-    scheduleFrame(() => {
-      scheduleFrame(() => fastForwardToGrid(0, reveal));
+    globalThis.requestAnimationFrame(() => {
+      globalThis.requestAnimationFrame(() => fastForwardToGrid(0, reveal));
     });
   };
 
@@ -112,7 +94,7 @@ export const setupKnowledgeNavigation = ({
   };
   const handleInitialHash = () => {
     if (hasKnowledgeHash()) {
-      scheduleTimeout(scheduleFastForward, 0);
+      globalThis.setTimeout(scheduleFastForward, 0);
     }
   };
 
@@ -128,8 +110,6 @@ export const setupKnowledgeNavigation = ({
     knowledgeNavLinks.forEach((link) => link.removeEventListener('click', handleKnowledgeNavigation));
     globalThis.removeEventListener('hashchange', handleHashChange);
     globalThis.removeEventListener('load', handleInitialHash);
-    timeoutIds.forEach((timeoutId) => globalThis.clearTimeout(timeoutId));
-    frameIds.forEach((frameId) => globalThis.cancelAnimationFrame(frameId));
     navigationArrivalTween?.kill();
   };
 };
