@@ -134,7 +134,7 @@ const insightLabel = '洞察';
       box-sizing: border-box;
       gap: 4px;
       flex-direction: column;
-      color: #fff;
+      color: #fff !important;
       cursor: pointer;
       list-style: none;
     }
@@ -147,7 +147,9 @@ const insightLabel = '洞察';
       width: 20px;
       height: 1px;
       display: block;
-      background: currentColor;
+      background: #fff !important;
+      opacity: 1;
+      mix-blend-mode: normal;
       transition: transform 160ms ease-out;
     }
 
