@@ -267,7 +267,7 @@ body:has(.zhome) {
   z-index: 3;
   top: 53%;
   right: max(0vw, calc((100vw - 1460px) / 2));
-  width: min(52vw, 805px);
+  width: clamp(420px, min(52vw, 76svh), 760px);
   aspect-ratio: 0.92;
   transform: translateY(-47%);
 }
@@ -748,8 +748,8 @@ body:has(.zhome) {
   }
 
   .zhome-hero__symbol {
-    right: -3vw;
-    width: min(56vw, 735px);
+    right: clamp(48px, 6vw, 84px);
+    width: clamp(420px, min(52vw, 76svh), 700px);
   }
 
   .zhome-principles__heading h2 {
@@ -788,7 +788,7 @@ body:has(.zhome) {
     top: auto;
     right: -8vw;
     bottom: -55px;
-    width: 535px;
+    width: min(535px, 62vw);
     transform: none;
   }
 

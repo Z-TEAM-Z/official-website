@@ -271,7 +271,7 @@
 .digital-human-orbit__stage {
   position: relative;
   isolation: isolate;
-  min-height: clamp(700px, 73vw, 900px);
+  min-height: clamp(640px, min(73vw, 78svh), 900px);
   overflow: hidden;
   border: 1px solid var(--dh-rule);
   border-radius: 8px;
@@ -761,13 +761,13 @@
 
   .digital-human-hero__art canvas {
     left: 50%;
-    width: 140%;
+    width: clamp(100%, 112vw, 118%);
     transform: translate(-50%, -50%);
   }
 
   .digital-human-hero__fallback {
     left: 50%;
-    width: 140%;
+    width: clamp(100%, 112vw, 118%);
     transform: translate(-50%, -50%);
   }
 

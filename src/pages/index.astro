@@ -8,27 +8,6 @@ import BaseLayout from '@/layouts/base-layout.astro';
 
 import '@/styles/home-experience.css';
 import '@/styles/site-nav.css';
-
-const principles = [
-  {
-    index: '01',
-    title: '先理解，\n再生成。',
-    body: '每一项能力都要先落在真实工作中。我们先看清问题、角色与边界，再决定模型、界面和自动化如何进入。',
-    signal: '理解人的处境，也理解系统的责任。',
-  },
-  {
-    index: '02',
-    title: '让技术\n保持可感。',
-    body: '复杂的系统不该制造新的理解成本。清晰的语气、反馈和责任边界，决定一项 AI 能力是否真的会被使用。',
-    signal: '能力可以复杂，体验必须平静。',
-  },
-  {
-    index: '03',
-    title: '交付不是\n最后一幕。',
-    body: '上线之后的对话、问题和数据，才是下一轮产品判断的开始。我们把持续校正和运营也纳入设计。',
-    signal: '每次真实使用，都是下一次迭代的输入。',
-  },
-] as const;
 ---
 
 <BaseLayout
@@ -78,36 +57,6 @@ const principles = [
       <KnowledgeMotion sectionId="knowledge" />
 
       <TeamAvatarLoop sectionId="team-field" />
-
-      <!-- <section class="zhome-principles" id="philosophy" aria-labelledby="principles-title">
-        <div class="zhome-principles__heading">
-          <p class="zhome-kicker">THE WAY WE WORK</p>
-          <h2 id="principles-title" data-home-philosophy-smoke>
-            <span class="zhome-principles__smoke-fragment" data-home-smoke-fragment>
-              <span class="zhome-principles__smoke-ghost" aria-hidden="true">和技术一起，</span>
-              <span class="zhome-principles__smoke-text">和技术一起，</span>
-            </span>
-            <span class="zhome-principles__smoke-fragment" data-home-smoke-fragment>
-              <span class="zhome-principles__smoke-ghost" aria-hidden="true">也和人一起。</span>
-              <span class="zhome-principles__smoke-text">也和人一起。</span>
-            </span>
-          </h2>
-        </div>
-
-        <div class="zhome-principles__list">
-          {
-            principles.map((principle, index) => (
-              <article class:list={['zhome-principle', `zhome-principle--${index + 1}`]} data-principle>
-                <canvas class="zhome-principle__blur" data-shape-blur aria-hidden="true" />
-                <span>{principle.index}</span>
-                <h3>{principle.title}</h3>
-                <p>{principle.body}</p>
-                <strong>{principle.signal}</strong>
-              </article>
-            ))
-          }
-        </div>
-      </section> -->
 
       <SiteFooter />
     </main>

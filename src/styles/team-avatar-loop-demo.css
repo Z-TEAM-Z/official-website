@@ -23,6 +23,8 @@ body:has(.avatar-loop-page) {
   --loop-quiet: rgba(210, 221, 241, 0.34);
   --loop-line: rgba(180, 199, 235, 0.22);
   --loop-accent: #8eafe6;
+  --loop-avatar-size: clamp(82px, min(7.5vw, 15svh), 108px);
+  --loop-avatar-gap: clamp(18px, min(2vw, 3svh), 28px);
   min-height: 100dvh;
   overflow: clip;
   background: var(--loop-canvas);
@@ -128,7 +130,7 @@ body:has(.avatar-loop-page) {
   align-content: center;
   justify-items: center;
   min-height: 0;
-  padding: 80px 24px;
+  padding: clamp(56px, min(5.5vw, 8svh), 80px) 24px;
   pointer-events: none;
   text-align: center;
 }
@@ -140,12 +142,12 @@ body:has(.avatar-loop-page) {
 .avatar-loop-stage__title {
   position: relative;
   width: min(900px, 100%);
-  height: clamp(15rem, 25vw, 22rem);
+  height: clamp(12rem, min(25vw, 32svh), 22rem);
   margin: 0;
   transform: translateY(clamp(1.5rem, 2vw, 2rem));
   color: var(--loop-ink);
   font-family: var(--font-display, 'ZTEAM Home Serif', serif);
-  font-size: clamp(3.8rem, 9.6vw, 10rem);
+  font-size: clamp(3.4rem, min(9.6vw, 15svh), 10rem);
   font-weight: 600;
   line-height: 0.78;
   pointer-events: none;
@@ -261,16 +263,16 @@ body:has(.avatar-loop-page) {
 .avatar-loop-rail__sequence {
   display: inline-flex;
   align-items: center;
-  gap: 28px;
-  padding-right: 28px;
+  gap: var(--loop-avatar-gap);
+  padding-right: var(--loop-avatar-gap);
 }
 
 .avatar-loop-rail__avatar {
   position: relative;
   display: grid;
   flex: 0 0 auto;
-  width: 108px;
-  height: 108px;
+  width: var(--loop-avatar-size);
+  height: var(--loop-avatar-size);
   overflow: hidden;
   border: 1px solid rgba(212, 225, 252, 0.46);
   border-radius: 50%;
@@ -306,6 +308,11 @@ body:has(.avatar-loop-page) {
 }
 
 @media (max-width: 720px) {
+  .avatar-loop-page {
+    --loop-avatar-size: 82px;
+    --loop-avatar-gap: 18px;
+  }
+
   .avatar-loop-stage::after {
     right: 16px;
     left: 16px;
@@ -352,16 +359,6 @@ body:has(.avatar-loop-page) {
 
   .avatar-loop-rail--south {
     bottom: 14%;
-  }
-
-  .avatar-loop-rail__sequence {
-    gap: 18px;
-    padding-right: 18px;
-  }
-
-  .avatar-loop-rail__avatar {
-    width: 82px;
-    height: 82px;
   }
 
 }
